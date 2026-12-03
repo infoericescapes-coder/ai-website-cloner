@@ -1,6 +1,6 @@
 ---
 title: 'Visual Diary: Hong Kong Runner'
-date: 2026-11-04
+date: 2026-12-04
 author: Eric Kowalczyk
 categories:
   - Visual Diary
