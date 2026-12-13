@@ -19,7 +19,7 @@ Cities like Hong Kong or Tokyo give me that same feeling. Love it.
 
 Capturing feelings is what photography is all about to me. And capturing that feeling seems to come naturally. Going back through my 2025 frames from Hong Kong, it kept turning up. One small person, and a whole lot of empty space around them.
 
-So here are five of them. The people are tiny. That's kind of the point.
+So here are a few of them. The people are tiny. That's kind of the point.
 
 ![](/images/blog/HK-Marketafternoon-20.jpg)
 
