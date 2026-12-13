@@ -6,7 +6,7 @@ categories:
   - Photography
 tags:
   - Story
-excerpt: ''
+excerpt: That feeling of the great infinite puts things into perspective.
 featured: /images/blog/HK-Sunsets-01.jpg
 slug: SPBC
 ---
