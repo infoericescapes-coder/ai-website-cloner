@@ -22,6 +22,10 @@ Well, as an example when you use the generative AI remove tool in Lightroom, at 
 
 ![](/images/blog/The%20cigarette%20butt.png)
 
+But here’s the weirdest part: adding those pixels took something away too. That cigarette butt was part of the street. The grit, the feeling of a world people actually live in. Clean it up and the photo looks tidier, sure. It’s also a little less real.
+
+I had the same epiphany a long time ago, processing a whole bunch of hiking photos from the Dolomites. My lens had spots all over it, and the further into the trip I got, the worse the photos looked. Normally I’d clean every one of them up with the spot removal tool in Lightroom. But those dirt spots were a marker of the trip I took to get those photos. Leaving them in gave me something close to a journal entry from the hike itself.
+
 Other more obvious ones like sky replacements are just weird to me.
 
 ## Extend and Reframe
