@@ -1,6 +1,6 @@
 ---
 title: Small people, big city
-date: 2027-12-14
+date: 2026-12-14
 author: Eric Kowalczyk
 categories:
   - Photography
