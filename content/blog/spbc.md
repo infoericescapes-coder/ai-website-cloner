@@ -52,5 +52,3 @@ A stairwell at night, grey slabs stacked on grey slabs. One window is lit and so
 That feeling of the great infinite puts things into perspective. Our problems are kind of meaningless when you realise we are a fraction of the universe.
 
 Enjoy the process.
-
-Eric
