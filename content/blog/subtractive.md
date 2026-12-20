@@ -34,6 +34,8 @@ The most mainstream versions of this have been Apple's implementation of this in
 
 Then in iOS 27, the “Reframe” AI tool is just weird. You can essentially shift the angle the image was taken.
 
+![](/images/blog/Reframe.gif)
+
 Both these features are literally reprocessing the image and generating artificial pixels into the photo. Further breaking the photography rule of subtraction.
 
 ## Authenticity
