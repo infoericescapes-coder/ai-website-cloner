@@ -1,0 +1,28 @@
+{
+  "photos": [
+    { "src": "/images/gallery/hongkong/01.jpg", "alt": "Hong Kong photograph 1" },
+    { "src": "/images/gallery/hongkong/02.jpg", "alt": "Hong Kong photograph 2" },
+    { "src": "/images/gallery/hongkong/03.jpg", "alt": "Hong Kong photograph 3" },
+    { "src": "/images/gallery/hongkong/04.jpg", "alt": "Hong Kong photograph 4" },
+    { "src": "/images/gallery/hongkong/05.jpg", "alt": "Hong Kong photograph 5" },
+    { "src": "/images/gallery/hongkong/06.jpg", "alt": "Hong Kong photograph 6" },
+    { "src": "/images/gallery/hongkong/07.jpg", "alt": "Hong Kong photograph 7" },
+    { "src": "/images/gallery/hongkong/08.jpg", "alt": "Hong Kong photograph 8" },
+    { "src": "/images/gallery/hongkong/09.jpg", "alt": "Hong Kong photograph 9" },
+    { "src": "/images/gallery/hongkong/10.jpg", "alt": "Hong Kong photograph 10" },
+    { "src": "/images/gallery/hongkong/11.jpg", "alt": "Hong Kong photograph 11" },
+    { "src": "/images/gallery/hongkong/12.jpg", "alt": "Hong Kong photograph 12" },
+    { "src": "/images/gallery/hongkong/13.jpg", "alt": "Hong Kong photograph 13" },
+    { "src": "/images/gallery/hongkong/14.jpg", "alt": "Hong Kong photograph 14" },
+    { "src": "/images/gallery/hongkong/15.jpg", "alt": "Hong Kong photograph 15" },
+    { "src": "/images/gallery/hongkong/16.jpg", "alt": "Hong Kong photograph 16" },
+    { "src": "/images/gallery/hongkong/17.jpg", "alt": "Hong Kong photograph 17" },
+    { "src": "/images/gallery/hongkong/18.jpg", "alt": "Hong Kong photograph 18" },
+    { "src": "/images/gallery/hongkong/19.jpg", "alt": "Hong Kong photograph 19" },
+    { "src": "/images/gallery/hongkong/20.jpg", "alt": "Hong Kong photograph 20" },
+    { "src": "/images/gallery/hongkong/21.jpg", "alt": "Hong Kong photograph 21" },
+    { "src": "/images/gallery/hongkong/22.jpg", "alt": "Hong Kong photograph 22" },
+    { "src": "/images/gallery/hongkong/23.jpg", "alt": "Hong Kong photograph 23" },
+    { "src": "/images/gallery/hongkong/24.jpg", "alt": "Hong Kong photograph 24" }
+  ]
+}

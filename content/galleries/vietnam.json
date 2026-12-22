@@ -1,0 +1,25 @@
+{
+  "photos": [
+    { "src": "/images/gallery/vietnam/01.jpg", "alt": "Vietnam photograph 1" },
+    { "src": "/images/gallery/vietnam/02.jpg", "alt": "Vietnam photograph 2" },
+    { "src": "/images/gallery/vietnam/03.jpg", "alt": "Vietnam photograph 3" },
+    { "src": "/images/gallery/vietnam/04.jpg", "alt": "Vietnam photograph 4" },
+    { "src": "/images/gallery/vietnam/05.jpg", "alt": "Vietnam photograph 5" },
+    { "src": "/images/gallery/vietnam/06.jpg", "alt": "Vietnam photograph 6" },
+    { "src": "/images/gallery/vietnam/07.jpg", "alt": "Vietnam photograph 7" },
+    { "src": "/images/gallery/vietnam/08.jpg", "alt": "Vietnam photograph 8" },
+    { "src": "/images/gallery/vietnam/09.jpg", "alt": "Vietnam photograph 9" },
+    { "src": "/images/gallery/vietnam/10.jpg", "alt": "Vietnam photograph 10" },
+    { "src": "/images/gallery/vietnam/11.jpg", "alt": "Vietnam photograph 11" },
+    { "src": "/images/gallery/vietnam/12.jpg", "alt": "Vietnam photograph 12" },
+    { "src": "/images/gallery/vietnam/13.jpg", "alt": "Vietnam photograph 13" },
+    { "src": "/images/gallery/vietnam/14.jpg", "alt": "Vietnam photograph 14" },
+    { "src": "/images/gallery/vietnam/15.jpg", "alt": "Vietnam photograph 15" },
+    { "src": "/images/gallery/vietnam/16.jpg", "alt": "Vietnam photograph 16" },
+    { "src": "/images/gallery/vietnam/17.jpg", "alt": "Vietnam photograph 17" },
+    { "src": "/images/gallery/vietnam/18.jpg", "alt": "Vietnam photograph 18" },
+    { "src": "/images/gallery/vietnam/19.jpg", "alt": "Vietnam photograph 19" },
+    { "src": "/images/gallery/vietnam/20.jpg", "alt": "Vietnam photograph 20" },
+    { "src": "/images/gallery/vietnam/21.jpg", "alt": "Vietnam photograph 21" }
+  ]
+}

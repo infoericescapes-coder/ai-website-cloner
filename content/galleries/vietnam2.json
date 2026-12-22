@@ -1,0 +1,17 @@
+{
+  "photos": [
+    { "src": "/images/gallery/vietnam2/01.jpg", "alt": "Vietnam 2 photograph 1" },
+    { "src": "/images/gallery/vietnam2/02.jpg", "alt": "Vietnam 2 photograph 2" },
+    { "src": "/images/gallery/vietnam2/03.jpg", "alt": "Vietnam 2 photograph 3" },
+    { "src": "/images/gallery/vietnam2/04.jpg", "alt": "Vietnam 2 photograph 4" },
+    { "src": "/images/gallery/vietnam2/05.jpg", "alt": "Vietnam 2 photograph 5" },
+    { "src": "/images/gallery/vietnam2/06.jpg", "alt": "Vietnam 2 photograph 6" },
+    { "src": "/images/gallery/vietnam2/07.jpg", "alt": "Vietnam 2 photograph 7" },
+    { "src": "/images/gallery/vietnam2/08.jpg", "alt": "Vietnam 2 photograph 8" },
+    { "src": "/images/gallery/vietnam2/09.jpg", "alt": "Vietnam 2 photograph 9" },
+    { "src": "/images/gallery/vietnam2/10.jpg", "alt": "Vietnam 2 photograph 10" },
+    { "src": "/images/gallery/vietnam2/11.jpg", "alt": "Vietnam 2 photograph 11" },
+    { "src": "/images/gallery/vietnam2/12.jpg", "alt": "Vietnam 2 photograph 12" },
+    { "src": "/images/gallery/vietnam2/13.jpg", "alt": "Vietnam 2 photograph 13" }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "photos": [
+    { "src": "/images/gallery/sapphirecoast/01.jpg", "alt": "Sapphire Coast photograph 1" },
+    { "src": "/images/gallery/sapphirecoast/02.jpg", "alt": "Sapphire Coast photograph 2" },
+    { "src": "/images/gallery/sapphirecoast/03.jpg", "alt": "Sapphire Coast photograph 3" },
+    { "src": "/images/gallery/sapphirecoast/04.jpg", "alt": "Sapphire Coast photograph 4" },
+    { "src": "/images/gallery/sapphirecoast/05.jpg", "alt": "Sapphire Coast photograph 5" },
+    { "src": "/images/gallery/sapphirecoast/06.jpg", "alt": "Sapphire Coast photograph 6" },
+    { "src": "/images/gallery/sapphirecoast/07.jpg", "alt": "Sapphire Coast photograph 7" },
+    { "src": "/images/gallery/sapphirecoast/08.jpg", "alt": "Sapphire Coast photograph 8" },
+    { "src": "/images/gallery/sapphirecoast/09.jpg", "alt": "Sapphire Coast photograph 9" },
+    { "src": "/images/gallery/sapphirecoast/10.jpg", "alt": "Sapphire Coast photograph 10" },
+    { "src": "/images/gallery/sapphirecoast/11.jpg", "alt": "Sapphire Coast photograph 11" },
+    { "src": "/images/gallery/sapphirecoast/12.jpg", "alt": "Sapphire Coast photograph 12" },
+    { "src": "/images/gallery/sapphirecoast/13.jpg", "alt": "Sapphire Coast photograph 13" },
+    { "src": "/images/gallery/sapphirecoast/14.jpg", "alt": "Sapphire Coast photograph 14" },
+    { "src": "/images/gallery/sapphirecoast/15.jpg", "alt": "Sapphire Coast photograph 15" },
+    { "src": "/images/gallery/sapphirecoast/16.jpg", "alt": "Sapphire Coast photograph 16" },
+    { "src": "/images/gallery/sapphirecoast/17.jpg", "alt": "Sapphire Coast photograph 17" },
+    { "src": "/images/gallery/sapphirecoast/18.jpg", "alt": "Sapphire Coast photograph 18" }
+  ]
+}

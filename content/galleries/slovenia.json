@@ -1,0 +1,30 @@
+{
+  "photos": [
+    { "src": "/images/gallery/slovenia/01.jpg", "alt": "Slovenia photograph 1" },
+    { "src": "/images/gallery/slovenia/02.jpg", "alt": "Slovenia photograph 2" },
+    { "src": "/images/gallery/slovenia/03.jpg", "alt": "Slovenia photograph 3" },
+    { "src": "/images/gallery/slovenia/04.jpg", "alt": "Slovenia photograph 4" },
+    { "src": "/images/gallery/slovenia/05.jpg", "alt": "Slovenia photograph 5" },
+    { "src": "/images/gallery/slovenia/06.jpg", "alt": "Slovenia photograph 6" },
+    { "src": "/images/gallery/slovenia/07.jpg", "alt": "Slovenia photograph 7" },
+    { "src": "/images/gallery/slovenia/08.jpg", "alt": "Slovenia photograph 8" },
+    { "src": "/images/gallery/slovenia/09.jpg", "alt": "Slovenia photograph 9" },
+    { "src": "/images/gallery/slovenia/10.jpg", "alt": "Slovenia photograph 10" },
+    { "src": "/images/gallery/slovenia/11.jpg", "alt": "Slovenia photograph 11" },
+    { "src": "/images/gallery/slovenia/12.jpg", "alt": "Slovenia photograph 12" },
+    { "src": "/images/gallery/slovenia/13.jpg", "alt": "Slovenia photograph 13" },
+    { "src": "/images/gallery/slovenia/14.jpg", "alt": "Slovenia photograph 14" },
+    { "src": "/images/gallery/slovenia/15.jpg", "alt": "Slovenia photograph 15" },
+    { "src": "/images/gallery/slovenia/16.jpg", "alt": "Slovenia photograph 16" },
+    { "src": "/images/gallery/slovenia/17.jpg", "alt": "Slovenia photograph 17" },
+    { "src": "/images/gallery/slovenia/18.jpg", "alt": "Slovenia photograph 18" },
+    { "src": "/images/gallery/slovenia/19.jpg", "alt": "Slovenia photograph 19" },
+    { "src": "/images/gallery/slovenia/20.jpg", "alt": "Slovenia photograph 20" },
+    { "src": "/images/gallery/slovenia/21.jpg", "alt": "Slovenia photograph 21" },
+    { "src": "/images/gallery/slovenia/22.jpg", "alt": "Slovenia photograph 22" },
+    { "src": "/images/gallery/slovenia/23.jpg", "alt": "Slovenia photograph 23" },
+    { "src": "/images/gallery/slovenia/24.jpg", "alt": "Slovenia photograph 24" },
+    { "src": "/images/gallery/slovenia/25.jpg", "alt": "Slovenia photograph 25" },
+    { "src": "/images/gallery/slovenia/26.jpg", "alt": "Slovenia photograph 26" }
+  ]
+}

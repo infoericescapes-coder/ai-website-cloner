@@ -151,7 +151,7 @@
     "note_diaries": "These 5 diary rows are prototype placeholders. The REAL Visual Diaries index is driven by src/lib/blog.ts getAllPosts() (70 posts). The prototype titles happen to match real posts: 'The Cure to GAS' (the-cure-to-gas), 'Same chaos, different light' (same-chaos-different-light), 'Visual Diary: Kamakura' (visual-diary-kamakura) all exist. Use real posts, not this array."
   },
   "reconciled_final": {
-    "_note": "This is the list the Archive home place grid and gallery routes should actually use. Coords/years/code carried from the prototype where the place matches; frame counts are REAL from SITE-INVENTORY. Slug is the real existing route (IA decision: keep existing URLs).",
+    "_note": "This is the list the Archive home place grid and gallery routes should actually use. Coords/years/code carried from the prototype where the place matches; frame counts are no longer kept here: the site counts each list in content/galleries, and any count still in this file is a historical note. Slug is the real existing route (IA decision: keep existing URLs).",
     "primary_tiles": [
       {
         "slot": "01",
@@ -160,7 +160,6 @@
         "code": "SYD",
         "coords": "33.87°S 151.21°E",
         "years": "2023–2026",
-        "frames": 69,
         "pos": "50% 50%",
         "source": "prototype SYDNEY frames=69 EXACTLY matches /sydney2 (69). Confident map."
       },
@@ -171,7 +170,6 @@
         "code": "JPN",
         "coords": "35.68°N 139.69°E",
         "years": "2023–2026",
-        "frames": 43,
         "pos": "50% 45%",
         "source": "prototype JAPAN frames=43 EXACTLY matches /japan (43). Confident map."
       },
@@ -182,7 +180,6 @@
         "code": "VNM",
         "coords": "10.78°N 106.70°E",
         "years": "2024–2025",
-        "frames": 21,
         "pos": "72% 55%",
         "source": "prototype VIETNAM frames=21 EXACTLY matches /vietnam (21). Confident map."
       },
@@ -193,7 +190,6 @@
         "code": "AUT",
         "coords": "47.56°N 13.65°E",
         "years": "2022–2024",
-        "frames": 58,
         "pos": "82% 40%",
         "source": "prototype AUSTRIA frames=58 EXACTLY matches /austria (58). Confident map."
       },
@@ -204,7 +200,6 @@
         "code": "ITA",
         "coords": "45.44°N 12.33°E",
         "years": "2022–2025",
-        "frames": 59,
         "pos": "50% 42%",
         "source": "prototype ITALY frames=60 ~ /italy1 (59). Count corrected to real 59."
       },
@@ -215,7 +210,6 @@
         "code": "HKG",
         "coords": "22.28°N 114.16°E",
         "years": "2025",
-        "frames": 24,
         "pos": "50% 42%",
         "source": "Eric decision (locked 2026-07-06): 6th tile = HONG KONG. New gallery imported at public/images/gallery/hongkong/ (cover.jpg + 01-24.jpg, 24 frames; rebuilt to final 24-image sequence 2026-07-19). Tile cover uses gallery/hongkong/cover.jpg."
       }

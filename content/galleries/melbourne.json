@@ -1,0 +1,17 @@
+{
+  "photos": [
+    { "src": "/images/gallery/melbourne/01.jpg", "alt": "Melbourne photograph 1" },
+    { "src": "/images/gallery/melbourne/02.jpg", "alt": "Melbourne photograph 2" },
+    { "src": "/images/gallery/melbourne/03.jpg", "alt": "Melbourne photograph 3" },
+    { "src": "/images/gallery/melbourne/04.jpg", "alt": "Melbourne photograph 4" },
+    { "src": "/images/gallery/melbourne/05.jpg", "alt": "Melbourne photograph 5" },
+    { "src": "/images/gallery/melbourne/06.jpg", "alt": "Melbourne photograph 6" },
+    { "src": "/images/gallery/melbourne/07.jpg", "alt": "Melbourne photograph 7" },
+    { "src": "/images/gallery/melbourne/08.jpg", "alt": "Melbourne photograph 8" },
+    { "src": "/images/gallery/melbourne/09.jpg", "alt": "Melbourne photograph 9" },
+    { "src": "/images/gallery/melbourne/10.jpg", "alt": "Melbourne photograph 10" },
+    { "src": "/images/gallery/melbourne/11.jpg", "alt": "Melbourne photograph 11" },
+    { "src": "/images/gallery/melbourne/12.jpg", "alt": "Melbourne photograph 12" },
+    { "src": "/images/gallery/melbourne/13.jpg", "alt": "Melbourne photograph 13" }
+  ]
+}

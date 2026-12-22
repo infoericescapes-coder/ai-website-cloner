@@ -1,0 +1,33 @@
+{
+  "photos": [
+    { "src": "/images/gallery/salzburg/01.jpg", "alt": "Salzburg photograph 1" },
+    { "src": "/images/gallery/salzburg/02.jpg", "alt": "Salzburg photograph 2" },
+    { "src": "/images/gallery/salzburg/03.jpg", "alt": "Salzburg photograph 3" },
+    { "src": "/images/gallery/salzburg/04.jpg", "alt": "Salzburg photograph 4" },
+    { "src": "/images/gallery/salzburg/05.jpg", "alt": "Salzburg photograph 5" },
+    { "src": "/images/gallery/salzburg/06.jpg", "alt": "Salzburg photograph 6" },
+    { "src": "/images/gallery/salzburg/07.jpg", "alt": "Salzburg photograph 7" },
+    { "src": "/images/gallery/salzburg/08.jpg", "alt": "Salzburg photograph 8" },
+    { "src": "/images/gallery/salzburg/09.jpg", "alt": "Salzburg photograph 9" },
+    { "src": "/images/gallery/salzburg/10.jpg", "alt": "Salzburg photograph 10" },
+    { "src": "/images/gallery/salzburg/11.jpg", "alt": "Salzburg photograph 11" },
+    { "src": "/images/gallery/salzburg/12.jpg", "alt": "Salzburg photograph 12" },
+    { "src": "/images/gallery/salzburg/13.jpg", "alt": "Salzburg photograph 13" },
+    { "src": "/images/gallery/salzburg/14.jpg", "alt": "Salzburg photograph 14" },
+    { "src": "/images/gallery/salzburg/15.jpg", "alt": "Salzburg photograph 15" },
+    { "src": "/images/gallery/salzburg/16.jpg", "alt": "Salzburg photograph 16" },
+    { "src": "/images/gallery/salzburg/17.jpg", "alt": "Salzburg photograph 17" },
+    { "src": "/images/gallery/salzburg/18.jpg", "alt": "Salzburg photograph 18" },
+    { "src": "/images/gallery/salzburg/19.jpg", "alt": "Salzburg photograph 19" },
+    { "src": "/images/gallery/salzburg/20.jpg", "alt": "Salzburg photograph 20" },
+    { "src": "/images/gallery/salzburg/21.jpg", "alt": "Salzburg photograph 21" },
+    { "src": "/images/gallery/salzburg/22.jpg", "alt": "Salzburg photograph 22" },
+    { "src": "/images/gallery/salzburg/23.jpg", "alt": "Salzburg photograph 23" },
+    { "src": "/images/gallery/salzburg/24.jpg", "alt": "Salzburg photograph 24" },
+    { "src": "/images/gallery/salzburg/25.jpg", "alt": "Salzburg photograph 25" },
+    { "src": "/images/gallery/salzburg/26.jpg", "alt": "Salzburg photograph 26" },
+    { "src": "/images/gallery/salzburg/27.jpg", "alt": "Salzburg photograph 27" },
+    { "src": "/images/gallery/salzburg/28.jpg", "alt": "Salzburg photograph 28" },
+    { "src": "/images/gallery/salzburg/29.jpg", "alt": "Salzburg photograph 29" }
+  ]
+}

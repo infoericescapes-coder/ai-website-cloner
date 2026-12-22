@@ -7,9 +7,9 @@ import { hiddenFrameFor } from "@/lib/places";
 /**
  * GalleryV2: the location gallery used by all 17 gallery routes.
  *
- * Server component. It takes the same props it always has (so no gallery page
- * had to change), reads each photo's true shape at build time, and hands over
- * to PlaceGallery for the 3D ring, the full view and the grid.
+ * Server component. It takes its photos from the page (lib/galleries.ts), reads
+ * each photo's true shape at build time, and hands over to PlaceGallery for the
+ * 3D ring, the full view and the grid.
  */
 export type GalleryImage = {
   src: string;
@@ -17,6 +17,8 @@ export type GalleryImage = {
 };
 
 type GalleryV2Props = {
+  /** Route name, e.g. "japan". Finds the hidden frame, whichever photo is first. */
+  slug: string;
   images: GalleryImage[];
   /** Display place name, e.g. "JAPAN" (rendered uppercase). */
   place: string;
@@ -32,11 +34,10 @@ type GalleryV2Props = {
   frames?: "full-bleed" | "mounted";
 };
 
-export default function GalleryV2({ images, place, code, coords, years, columns = 3 }: GalleryV2Props) {
+export default function GalleryV2({ slug, images, place, code, coords, years, columns = 3 }: GalleryV2Props) {
   const name = place.toUpperCase();
-  const slug = images[0]?.src.split("/")[3];
   const frames: Frame[] = images.map((im, i) => ({ src: im.src, alt: im.alt, n: i + 1, ...photoSize(im.src) }));
-  const extra = slug ? hiddenFrameFor(slug) : null;
+  const extra = hiddenFrameFor(slug);
   const hidden: Frame | null = extra
     ? { src: extra, alt: `${place} hidden frame`, n: images.length + 1, latent: true, ...photoSize(extra) }
     : null;

@@ -15,7 +15,8 @@ import { PLACES, PLACE_COVER } from "@/lib/places";
  *
  * Server component. Data sources:
  *  - Place grid  → place-data.json reconciled_final.primary_tiles (6 tiles,
- *    slot 06 = HONG KONG per Eric's locked 2026-07-06 decision).
+ *    slot 06 = HONG KONG per Eric's locked 2026-07-06 decision). Frame counts
+ *    come from each place's gallery list (content/galleries).
  *  - IG strip / subscribe bar → client components (Behold feed / MailerLite).
  *
  * Hover interactivity (image scale, CRT tint, corner brackets, arrows) is

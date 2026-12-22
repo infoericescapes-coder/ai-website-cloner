@@ -1,0 +1,25 @@
+{
+  "photos": [
+    { "src": "/images/gallery/verona/01.jpg", "alt": "Verona photograph 1" },
+    { "src": "/images/gallery/verona/02.jpg", "alt": "Verona photograph 2" },
+    { "src": "/images/gallery/verona/03.jpg", "alt": "Verona photograph 3" },
+    { "src": "/images/gallery/verona/04.jpg", "alt": "Verona photograph 4" },
+    { "src": "/images/gallery/verona/05.jpg", "alt": "Verona photograph 5" },
+    { "src": "/images/gallery/verona/06.jpg", "alt": "Verona photograph 6" },
+    { "src": "/images/gallery/verona/07.jpg", "alt": "Verona photograph 7" },
+    { "src": "/images/gallery/verona/08.jpg", "alt": "Verona photograph 8" },
+    { "src": "/images/gallery/verona/09.jpg", "alt": "Verona photograph 9" },
+    { "src": "/images/gallery/verona/10.jpg", "alt": "Verona photograph 10" },
+    { "src": "/images/gallery/verona/11.jpg", "alt": "Verona photograph 11" },
+    { "src": "/images/gallery/verona/12.jpg", "alt": "Verona photograph 12" },
+    { "src": "/images/gallery/verona/13.jpg", "alt": "Verona photograph 13" },
+    { "src": "/images/gallery/verona/14.jpg", "alt": "Verona photograph 14" },
+    { "src": "/images/gallery/verona/15.jpg", "alt": "Verona photograph 15" },
+    { "src": "/images/gallery/verona/16.jpg", "alt": "Verona photograph 16" },
+    { "src": "/images/gallery/verona/17.jpg", "alt": "Verona photograph 17" },
+    { "src": "/images/gallery/verona/18.jpg", "alt": "Verona photograph 18" },
+    { "src": "/images/gallery/verona/19.jpg", "alt": "Verona photograph 19" },
+    { "src": "/images/gallery/verona/20.jpg", "alt": "Verona photograph 20" },
+    { "src": "/images/gallery/verona/21.jpg", "alt": "Verona photograph 21" }
+  ]
+}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import GalleryV2, { type GalleryImage } from "@/components/v2/GalleryV2";
+import GalleryV2 from "@/components/v2/GalleryV2";
+import { GALLERIES } from "@/lib/galleries";
 import { resolveGalleryMeta } from "@/lib/gallery-meta";
 import { designConfig } from "@/lib/design-config";
 
@@ -9,21 +10,13 @@ export const metadata: Metadata = {
 
 const SLUG = "salzburg";
 const LOCATION = "Salzburg";
-const IMAGE_COUNT = 29;
-
-const images: GalleryImage[] = Array.from({ length: IMAGE_COUNT }, (_, i) => {
-  const num = String(i + 1).padStart(2, "0");
-  return {
-    src: `/images/gallery/salzburg/${num}.jpg`,
-    alt: `${LOCATION} photograph ${i + 1}`,
-  };
-});
 
 export default function SalzburgPage() {
   const meta = resolveGalleryMeta(SLUG, LOCATION);
   return (
     <GalleryV2
-      images={images}
+      slug={SLUG}
+      images={GALLERIES[SLUG].photos}
       place={meta.name}
       code={meta.code}
       coords={meta.coords}
