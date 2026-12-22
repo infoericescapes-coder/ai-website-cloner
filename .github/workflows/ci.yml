@@ -8,6 +8,10 @@ on:
     branches:
       - master
 
+# Read the code, nothing else.
+permissions:
+  contents: read
+
 jobs:
   quality:
     runs-on: ubuntu-latest

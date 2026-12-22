@@ -54,3 +54,19 @@
   to = "https://www.ericescapes.com/:splat"
   status = 301
   force = true
+
+# ─── Security headers for files Netlify serves itself (not through Next) ─────
+# Same values as headers() in next.config.ts, which covers the pages.
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    Content-Security-Policy = "frame-ancestors 'self'"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/brand/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    Content-Security-Policy = "frame-ancestors 'self'"
+    Referrer-Policy = "strict-origin-when-cross-origin"

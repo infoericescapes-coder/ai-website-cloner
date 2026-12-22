@@ -22,6 +22,10 @@ type PostPageProps = {
 
 const SITE = "https://www.ericescapes.com";
 
+// Every post is built ahead of time, so an unknown address is a plain 404 and
+// never makes the server render or store anything.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }));
 }
