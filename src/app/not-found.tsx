@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Page not found — ERIC ESCAPES",
+  title: "Page not found · ERIC ESCAPES",
 };
 
 const MUTED = "#8B8F86";

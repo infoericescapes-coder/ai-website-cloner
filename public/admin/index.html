@@ -10,9 +10,10 @@
     <!--
       Sveltia CMS — official CDN distribution.
       Plain classic script (NOT type="module"): the current build is not shipped
-      as an ES module, and adding type="module" breaks the JS API. Pinned to the
-      unpkg @sveltia/cms latest dist; see docs/research/sveltia-setup.md.
+      as an ES module, and adding type="module" breaks the JS API. Pinned to one
+      version, so a bad release upstream cannot break editing. To update: change
+      the number, open /admin, check a post opens and saves; see docs/research/sveltia-setup.md.
     -->
-    <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+    <script src="https://unpkg.com/@sveltia/cms@5.18.0/dist/sveltia-cms.js"></script>
   </body>
 </html>

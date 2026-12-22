@@ -1,17 +1,25 @@
-import Link from "next/link";
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getAllPosts, getAllSlugs, getPostBySlug } from "@/lib/blog";
-import Reveal from "@/components/v2/chrome/Reveal";
-import ArticleBody from "@/components/v2/blog/ArticleBody";
-import PresetSpecimenCard from "@/components/v2/blog/PresetSpecimenCard";
-import { segmentArticle, countImages } from "@/lib/article-segments";
+import ArticleBody, { isGif } from "@/components/v2/blog/ArticleBody";
+import ArticleViewer from "@/components/v2/signal/ArticleViewer";
+import PhotoRing from "@/components/v2/signal/PhotoRing";
+import TearIn from "@/components/v2/signal/TearIn";
+import type { Frame } from "@/components/v2/signal/frame";
+import SubscribeBar from "@/components/v2/SubscribeBar";
+import { segmentArticle } from "@/lib/article-segments";
+import { describePost, getAllPosts, getAllSlugs, getPostBySlug } from "@/lib/blog";
+import { gearForPost } from "@/lib/gear";
+import { noBreak } from "@/lib/no-break";
+import { photoSize } from "@/lib/photo-size";
+import { kindOf, postDay } from "@/lib/post-kind";
 
 type PostPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-const MUTED = "#8B8F86";
+const SITE = "https://www.ericescapes.com";
 
 export function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }));
@@ -20,230 +28,163 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
+  if (!post) return { title: "Post not found · ERIC ESCAPES" };
 
-  if (!post) {
-    return { title: "Post not found — ERIC ESCAPES" };
-  }
-
+  // Posts that share a title get their date added, for search results only.
+  const twin = getAllPosts().some((p) => p.slug !== post.slug && p.title === post.title);
+  const when = twin ? postDay(post.date) : "";
+  const description = describePost(post);
   return {
-    title: `${post.title} — ERIC ESCAPES`,
-    description: post.excerpt,
+    title: `${post.title}${when ? ` (${when})` : ""} · ERIC ESCAPES`,
+    description,
     openGraph: {
+      type: "article",
       title: post.title,
-      description: post.excerpt,
+      description,
+      publishedTime: post.date || undefined,
       images: post.featured ? [post.featured] : undefined,
     },
   };
 }
 
-/** "12 Jan 2026" — DD MMM YYYY, matching the prototype data line. */
-function formatFullDate(dateString: string): string {
-  if (!dateString) return "";
-  const date = new Date(dateString);
-  if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
-}
+const toFrames = (list: { src: string; alt: string }[]): Frame[] => list.map((p, i) => ({ ...p, n: i + 1, ...photoSize(p.src) }));
 
 export default async function BlogPostPage({ params }: PostPageProps) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
+  if (!post) notFound();
 
-  if (!post) {
-    notFound();
-  }
+  const kind = kindOf(post);
+  const day = postDay(post.date);
+  const all = segmentArticle(post.content);
 
-  const fullDate = formatFullDate(post.date);
-  const primaryCategory = post.categories[0] ?? "Diary";
+  // The cover opens the page, so when the text also starts with that same photo
+  // it is not shown twice in a row. Deeper in the article it stays put.
+  const firstPhoto = all.findIndex((s) => s.kind === "image");
+  const first = all[firstPhoto];
+  const repeats = firstPhoto >= 0 && firstPhoto <= 2 && first?.kind === "image" && first.src === post.featured;
+  const segments = repeats ? all.filter((_, i) => i !== firstPhoto) : all;
 
-  // Kicker: "Diary · {category} · {date}".
-  const kickerParts = ["Diary", primaryCategory, fullDate].filter(Boolean);
+  const photos = segments.flatMap((s) =>
+    s.kind === "image" && s.src.startsWith("/") && !isGif(s.src)
+      ? [{ src: s.src, alt: s.alt.trim() || `${post.title}, photo ${s.index}`, index: s.index }]
+      : [],
+  );
+  const shotOf = new Map(photos.map((p, i) => [p.index, i]));
+  const body = toFrames(photos.map(({ src, alt }) => ({ src, alt })));
 
-  // Data line — degraded (no fabricated coords/frame-count): the signature
-  // richness only exists for travel diaries in the prototype; ours builds from
-  // real data only. "{category} · {date} · {N} images" (frames only when >0).
-  const imageCount = countImages(segmentArticle(post.content));
-  const dataLineParts = [
-    primaryCategory,
-    fullDate,
-    imageCount > 0 ? `${imageCount} frame${imageCount === 1 ? "" : "s"}` : "",
-  ].filter(Boolean);
+  // Gear reviews lead with photos: the ones taken with that piece of kit when
+  // we have them, otherwise the review's own.
+  const gear = kind === "Gear" ? gearForPost(post.slug) : undefined;
+  const taken = gear?.samples.length ? toFrames(gear.samples.map((src, i) => ({ src, alt: `Shot on ${gear.short}, photo ${i + 1}` }))) : null;
+  const ring = kind === "Gear" ? (taken ?? (body.length >= 5 ? body : null)) : null;
+  const top = ring?.slice(0, 4) ?? null;
+  const set = taken ? "taken" : "body";
 
-  // Prev / next by date order. getAllPosts() is newest-first, so the OLDER
-  // neighbour (prev) is at index+1 and the NEWER (next) is at index-1.
-  const all = getAllPosts();
-  const idx = all.findIndex((p) => p.slug === post.slug);
-  const prev = idx >= 0 && idx + 1 < all.length ? all[idx + 1] : null;
-  const next = idx > 0 ? all[idx - 1] : null;
+  // Newest first, so the older neighbour is the next one along.
+  const posts = getAllPosts();
+  const at = posts.findIndex((p) => p.slug === post.slug);
+  const older = posts[at + 1] ?? null;
+  const newer = at > 0 ? posts[at - 1] : null;
+
+  const url = `${SITE}/blog-1/${post.slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: describePost(post),
+    datePublished: post.date || undefined,
+    image: post.featured ? [new URL(post.featured, SITE).href] : undefined,
+    mainEntityOfPage: url,
+    url,
+    author: { "@type": "Person", name: "Eric", url: `${SITE}/about` },
+    publisher: { "@type": "Organization", name: "Eric Escapes", url: SITE },
+  };
 
   return (
-    <article className="ee-article" style={{ position: "relative", zIndex: 1 }}>
-      {/* Header block */}
-      <div
-        style={{
-          maxWidth: 860,
-          margin: "0 auto",
-          padding: "64px var(--ee-gutter, 40px) 0",
-        }}
-      >
-        <Reveal>
-          <Link
-            href="/blog-1"
-            className="ee-artnav-back"
-            style={{
-              display: "inline-block",
-              fontSize: 11.5,
-              letterSpacing: "0.16em",
-              textTransform: "uppercase",
-              color: MUTED,
-              textDecoration: "none",
-              transition: "color 120ms ease",
-            }}
-          >
-            ← Visual Diaries
-          </Link>
-
-          <div
-            style={{
-              marginTop: 42,
-              fontSize: 12,
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
-              color: MUTED,
-            }}
-          >
-            {kickerParts.join(" · ")}
-          </div>
-
-          <h1
-            className="ee-article-title"
-            style={{
-              marginTop: 18,
-              marginBottom: 0,
-              fontWeight: 600,
-              lineHeight: 1.02,
-              letterSpacing: "-0.01em",
-              textWrap: "balance",
-            }}
-          >
-            {post.title}
-          </h1>
-
-          {dataLineParts.length > 0 ? (
-            <div
-              style={{
-                marginTop: 20,
-                fontSize: 12,
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                color: MUTED,
-              }}
-            >
-              {dataLineParts.join(" · ")}
-            </div>
+    <article className="eg-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <ArticleViewer sets={{ body, ...(taken ? { taken } : {}) }} title={post.title}>
+        <header className="eg-wrap eg-top">
+          <p className="eg-m">{[kind, day].filter(Boolean).join(", ")}</p>
+          <h1 className="eg-h1 is-big eg-arthead">{noBreak(post.title)}</h1>
+          {top ? (
+            <>
+              <div className="eg-shots">
+                {top.map((f, i) => (
+                  <button key={f.src} type="button" data-shot={i} data-set={set} aria-label={`Open full screen: ${f.alt}`}>
+                    <Image src={f.src} alt={f.alt} fill sizes="(max-width: 760px) 25vw, 24vw" />
+                  </button>
+                ))}
+              </div>
+              <p className="eg-m eg-shotline">
+                <b>{gear && taken ? `Shot on ${gear.short}.` : "From this review."}</b> Tap one, or{" "}
+                <Link href="/sydney2" className="eg-link">
+                  see the Sydney gallery
+                </Link>
+              </p>
+            </>
           ) : null}
-        </Reveal>
-      </div>
-
-      {/* Prose panels + full-bleed photo breaks */}
-      <ArticleBody content={post.content} />
-
-      {/* Sign-off */}
-      <div style={{ maxWidth: 860, margin: "0 auto", padding: "0 var(--ee-gutter, 40px) 40px" }}>
-        <div
-          style={{
-            marginTop: 34,
-            fontSize: 12,
-            letterSpacing: "0.18em",
-            textTransform: "uppercase",
-            color: MUTED,
-          }}
-        >
-          Eric
+        </header>
+        {post.featured ? (
+          <TearIn now className="eg-cover">
+            <Image src={post.featured} alt={`${post.title}, cover photo`} fill priority sizes="100vw" />
+          </TearIn>
+        ) : null}
+        <div className="eg-wrap">
+          <ArticleBody segments={segments} title={post.title} shotOf={shotOf} />
+          <p className="eg-m eg-sign">Eric</p>
         </div>
-      </div>
+      </ArticleViewer>
 
-      {/* Gear reviews only: the preset cross-link (specimen card) */}
-      {post.categories.includes("Gear") ? <PresetSpecimenCard /> : null}
-
-      {/* Prev / next */}
-      {prev || next ? (
-        <div
-          style={{ maxWidth: 860, margin: "40px auto 110px", padding: "0 var(--ee-gutter, 40px)" }}
-        >
-          <Reveal
-            className="ee-artnav-grid"
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              borderTop: "1px solid rgba(242,239,230,0.13)",
-              borderBottom: "1px solid rgba(242,239,230,0.13)",
-            }}
-          >
-            <div
-              className="ee-artnav-cell ee-artnav-prev"
-              style={{
-                padding: "26px 28px 26px 0",
-                borderRight: "1px solid rgba(242,239,230,0.09)",
-              }}
-            >
-              {prev ? (
-                <Link
-                  href={`/blog-1/${prev.slug}`}
-                  style={{ textDecoration: "none", color: "inherit", display: "block" }}
-                >
-                  <div
-                    className="ee-artnav-label"
-                    style={{
-                      fontSize: 11,
-                      letterSpacing: "0.18em",
-                      textTransform: "uppercase",
-                      color: MUTED,
-                      transition: "color 120ms ease",
-                    }}
-                  >
-                    ← Prev
-                  </div>
-                  <div style={{ marginTop: 10, fontSize: 20, fontWeight: 500, lineHeight: 1.2 }}>
-                    {prev.title}
-                  </div>
-                </Link>
-              ) : null}
-            </div>
-
-            <div
-              className="ee-artnav-cell ee-artnav-next"
-              style={{ padding: "26px 0 26px 28px", textAlign: "right" }}
-            >
-              {next ? (
-                <Link
-                  href={`/blog-1/${next.slug}`}
-                  style={{ textDecoration: "none", color: "inherit", display: "block" }}
-                >
-                  <div
-                    className="ee-artnav-label"
-                    style={{
-                      fontSize: 11,
-                      letterSpacing: "0.18em",
-                      textTransform: "uppercase",
-                      color: MUTED,
-                      transition: "color 120ms ease",
-                    }}
-                  >
-                    Next →
-                  </div>
-                  <div style={{ marginTop: 10, fontSize: 20, fontWeight: 500, lineHeight: 1.2 }}>
-                    {next.title}
-                  </div>
-                </Link>
-              ) : null}
-            </div>
-          </Reveal>
-        </div>
+      {ring ? (
+        <section className="eg-sec">
+          <div className="eg-wrap">
+            <h2 className="eg-h2 eg-ringhead">{gear && taken ? `Shot on ${gear.short}` : "Photos from this review"}</h2>
+          </div>
+          <PhotoRing frames={ring} label={gear && taken ? gear.name : post.title} total={ring.length} />
+        </section>
       ) : null}
+
+      {kind === "Gear" ? (
+        <section className="eg-wrap eg-sec eg-bag">
+          <div className="eg-bag-ph">
+            <Image
+              src={gear?.photo || "/images/blog/this-camera-is-not-for-you/07.jpg"}
+              alt={gear ? gear.name : "Eric’s kit laid out"}
+              fill
+              sizes="(max-width: 760px) 100vw, 44vw"
+            />
+          </div>
+          <div>
+            <h2 className="eg-h2">{gear ? "It’s still in the bag" : "What I carry now"}</h2>
+            <p>{gear?.still || "The kit changes. This is what’s in the bag today."}</p>
+            <Link className="eg-btn" href="/my-gear">
+              See my kit
+            </Link>
+          </div>
+        </section>
+      ) : null}
+
+      <nav className="eg-wrap eg-sec eg-nextprev" aria-label="More diaries">
+        {older ? (
+          <Link href={`/blog-1/${older.slug}`}>
+            <span className="eg-m">Older</span>
+            <span className="eg-h3">{noBreak(older.title)}</span>
+          </Link>
+        ) : (
+          <span />
+        )}
+        {newer ? (
+          <Link href={`/blog-1/${newer.slug}`}>
+            <span className="eg-m">Newer</span>
+            <span className="eg-h3">{noBreak(newer.title)}</span>
+          </Link>
+        ) : null}
+      </nav>
+      <div className="eg-sub">
+        <SubscribeBar />
+      </div>
     </article>
   );
 }

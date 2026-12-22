@@ -11,7 +11,7 @@ import Reveal from "@/components/v2/chrome/Reveal";
  * retired v1 page. Only the presentation is re-skinned to v2.
  */
 export const metadata: Metadata = {
-  title: "Prints — ERIC ESCAPES",
+  title: "Prints · ERIC ESCAPES",
   description:
     "Fine art prints from Eric Escapes — street and travel photography, printed on request.",
 };

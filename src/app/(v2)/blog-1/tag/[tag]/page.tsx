@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getAllPosts } from "@/lib/blog";
-import Reveal from "@/components/v2/chrome/Reveal";
-import DiaryList from "@/components/v2/blog/DiaryList";
+import DiaryDeck from "@/components/v2/signal/DiaryDeck";
+import { toCard } from "@/lib/diary-cards";
 
 /**
  * Authoritative tag archive names, taken verbatim from the live sitemap
@@ -25,8 +25,6 @@ const TAG_ARCHIVES = [
   "iPad",
   "iPadOS",
 ] as const;
-
-const MUTED = "#8B8F86";
 
 type TagPageProps = {
   params: Promise<{ tag: string }>;
@@ -52,7 +50,7 @@ export async function generateMetadata({
   // does NOT convert '+', so normalise it explicitly.
   const name = decodeURIComponent(tag).replace(/\+/g, " ");
   return {
-    title: `${name} — Photography Blog — ERIC ESCAPES`,
+    title: `Posts tagged ${name} · ERIC ESCAPES`,
     description: `Photography stories and notes tagged ${name}.`,
   };
 }
@@ -72,66 +70,16 @@ export default async function TagArchivePage({ params }: TagPageProps) {
   );
 
   return (
-    <div
-      className="ee-diaries"
-      style={{
-        position: "relative",
-        zIndex: 1,
-        maxWidth: 1180,
-        margin: "0 auto",
-        padding: "52px var(--ee-diaries-gutter, 40px) 110px",
-      }}
-    >
-      <Reveal>
-        <div
-          style={{
-            fontSize: 12,
-            letterSpacing: "0.18em",
-            textTransform: "uppercase",
-            color: MUTED,
-          }}
-        >
-          Tag
-        </div>
-        <h1
-          className="ee-diaries-title"
-          style={{
-            marginTop: 14,
-            marginBottom: 0,
-            fontWeight: 600,
-            lineHeight: 1,
-            letterSpacing: "-0.01em",
-            paddingBottom: 30,
-            borderBottom: "1px solid rgba(242,239,230,0.13)",
-          }}
-        >
-          {name}
-        </h1>
-      </Reveal>
-
-      {posts.length === 0 ? (
-        <p style={{ marginTop: 48, color: MUTED, fontSize: 15 }}>No entries yet.</p>
-      ) : (
-        <div style={{ marginTop: 20 }}>
-          <DiaryList posts={posts} />
-        </div>
-      )}
-
-      <div style={{ marginTop: 48 }}>
-        <Link
-          href="/blog-1"
-          className="ee-diaries-pagelink"
-          style={{
-            fontSize: 11.5,
-            letterSpacing: "0.16em",
-            textTransform: "uppercase",
-            color: MUTED,
-            textDecoration: "none",
-            transition: "color 120ms ease",
-          }}
-        >
-          ← All entries
-        </Link>
+    <div className="eg-page">
+      <div className="eg-wrap eg-top">
+        <p className="eg-m">Tag</p>
+        <h1 className="eg-h1 is-big eg-arthead eg-archive">{name}</h1>
+        {posts.length ? <DiaryDeck cards={posts.map(toCard)} /> : <p>No entries yet.</p>}
+        <p>
+          <Link href="/blog-1" className="eg-link">
+            All entries
+          </Link>
+        </p>
       </div>
     </div>
   );

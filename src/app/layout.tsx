@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { spaceGrotesk } from "@/lib/fonts";
+import { plexMono, spaceGrotesk } from "@/lib/fonts";
 import "./globals.css";
+import "./signal.css";
 
 /**
  * ROOT layout — deliberately BARE.
@@ -60,7 +61,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${plexMono.variable} h-full antialiased`}
     >
       <body className="min-h-full">{children}</body>
     </html>

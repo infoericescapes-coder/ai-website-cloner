@@ -118,3 +118,21 @@ export function getPostBySlug(slug: string): Post | null {
 export function getAllSlugs(): string[] {
   return readMarkdownFiles().map((file) => file.replace(/\.md$/, ""));
 }
+
+/**
+ * Search description for a post: its excerpt, or the opening of the text when
+ * the excerpt was left empty in the CMS.
+ */
+export function describePost(post: Post): string {
+  if (post.excerpt.trim()) return post.excerpt.trim();
+  const text = post.content
+    .split(/\r?\n/)
+    .filter((l) => l.trim() && !/^\s*(!\[|#|>|-{3,}|<)/.test(l))
+    .join(" ")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[*_`]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (text.length <= 158) return text;
+  return `${text.slice(0, 155).replace(/\s+\S*$/, "")}...`;
+}

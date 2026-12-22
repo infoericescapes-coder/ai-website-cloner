@@ -21,7 +21,7 @@ import PresetPackFormV2 from "@/components/v2/PresetPackFormV2";
  * landing (scratchpad/visualdiary-rebrand/index.html).
  */
 export const metadata: Metadata = {
-  title: "Visual Diary Collection — ERIC ESCAPES",
+  title: "Visual Diary Collection · ERIC ESCAPES",
   description:
     "Three looks, built around light. Free. Three film-inspired Lightroom presets — First Light, Quiet Streets, After Dark — with XMP for Lightroom Classic, desktop and Mobile.",
 };

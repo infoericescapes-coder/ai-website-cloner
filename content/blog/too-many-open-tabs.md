@@ -41,4 +41,4 @@ Because if everything stays open, nothing really moves. The grand project never 
 
 ![](/images/blog/too-many-open-tabs/04.jpg)
 
-The free **Visual Diary Collection** is my attempt at bottling the feeling of the places I shoot. Have a wander if that's your thing [**\[Link to free →\]**](https://ericescapes.com.au/visualdiary/)
+The free **Visual Diary Collection** is my attempt at bottling the feeling of the places I shoot. Have a wander if that's your thing [**\[Link to free →\]**](/visualdiary)

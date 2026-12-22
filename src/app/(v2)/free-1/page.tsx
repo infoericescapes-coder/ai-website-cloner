@@ -5,6 +5,7 @@ import Reveal from "@/components/v2/chrome/Reveal";
 import LedDot from "@/components/v2/chrome/LedDot";
 import PresetPackFormV2 from "@/components/v2/PresetPackFormV2";
 import GearRow from "@/components/v2/GearRow";
+import { GEAR as KIT } from "@/lib/gear";
 import InstaStrip from "@/components/v2/InstaStrip";
 
 /**
@@ -12,37 +13,19 @@ import InstaStrip from "@/components/v2/InstaStrip";
  *
  * CONTENT + WIRING LOCK: the signup keeps the EXACT MailerLite/Gumroad wiring
  * via PresetPackFormV2 (same form id + Gumroad redirect as the retired v1
- * page). Gear hrefs and IG feed are carried over verbatim. Only the skin is
+ * page). Gear comes from content/gear.json; the IG feed is unchanged. Only the skin is
  * re-language'd to v2: mono kickers, hairlines, Space Grotesk, clean photos.
  */
 export const metadata: Metadata = {
-  title: "Free — ERIC ESCAPES",
+  title: "Free · ERIC ESCAPES",
   description:
-    "Free Visual Diary Preset Pack — drop your email and get the Visual Diary Collection free.",
+    "Free Visual Diary Preset Pack: drop your email and get the Visual Diary Collection free.",
 };
 
 const MUTED = "#8B8F86";
 
-const GEAR = [
-  {
-    kicker: "EDC Camera",
-    name: "Fujifilm X-T5",
-    image: "/images/free/camera-xt5.jpg",
-    href: "https://amzn.to/4u2HNEg",
-  },
-  {
-    kicker: "Establishing Lens",
-    name: "Fujifilm 23mm F2.8 WRX",
-    image: "/images/free/lens-23mm.jpg",
-    href: "https://amzn.to/4sll44M",
-  },
-  {
-    kicker: "Detail Lens",
-    name: "Fujifilm XF 50mm F/2",
-    image: "/images/free/lens-50f2.jpg",
-    href: "https://amzn.to/4clcQVu",
-  },
-] as const;
+// The everyday three, straight from content/gear.json.
+const GEAR = KIT.filter((g) => ["xt5", "23", "50"].includes(g.id)).map((g) => ({ kicker: g.role, name: g.name, image: g.photo, href: g.buy }));
 
 export default function FreePage() {
   return (

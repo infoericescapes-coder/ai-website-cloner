@@ -1,0 +1,116 @@
+{
+  "_about": "Everything on /my-gear. 'main' items get a big photo (path from the public folder, or empty for 'photo to come'). 'review' is a post's file name in content/blog. 'samples' are photos taken with that item; they show on the gear page and in the ring on its review.",
+  "intro": "I prefer to be very minimal. As I am always on the go, my gear reflects this.",
+  "main": [
+    {
+      "id": "xt5",
+      "name": "Fujifilm X-T5",
+      "short": "the X-T5",
+      "role": "Everyday camera",
+      "photo": "/images/blog/fujifilm-x-t5-review/06.jpg",
+      "text": "The body everything else on this page is built around. 40 megapixels, and small enough to actually bring.",
+      "facts": ["40 MP APS-C", "X mount"],
+      "review": "fujifilm-x-t5-review",
+      "still": "Everything else I carry is built around this body. See what goes on the front of it.",
+      "buy": "https://amzn.to/4u2HNEg",
+      "samples": ["/images/blog/fujifilm-xf-90mm-f2-review/07.jpg", "/images/blog/fujifilm-23mm-f2-review/05.jpg", "/images/blog/fujifilm-50mm-f2-review/09.jpg", "/images/blog/fujifilm-xf-90mm-f2-review/08.jpg"]
+    },
+    {
+      "id": "23",
+      "name": "XF 23mm f/2 R WR",
+      "short": "the 23mm f/2",
+      "role": "Everyday lens",
+      "photo": "/images/blog/fujifilm-23mm-f2-review/02.jpg",
+      "text": "The lens that lives on the camera. Sees close to what I see, and shrugs off rain.",
+      "facts": ["35mm equivalent", "Weather resistant"],
+      "review": "fujifilm-23mm-f2-review",
+      "still": "The 23 is the lens that lives on the camera. See what it sits next to.",
+      "buy": "https://www.amazon.com.au/dp/B01KZ4XBA6?tag=ericescapes-22&linkCode=sl1&language=en_AU",
+      "samples": ["/images/blog/fujifilm-23mm-f2-review/05.jpg", "/images/blog/fujifilm-23mm-f2-review/06.jpg", "/images/blog/fujifilm-23mm-f2-review/07.jpg", "/images/blog/fujifilm-23mm-f2-review/08.jpg", "/images/blog/fujifilm-23mm-f2-review/09.jpg"]
+    },
+    {
+      "id": "90",
+      "name": "XF 90mm f/2 R LM WR",
+      "short": "the 90mm f/2",
+      "role": "Telephoto",
+      "photo": "/images/blog/fujifilm-xf-90mm-f2-review/04.jpg",
+      "text": "For pulling one thing out of a busy street. Tight, sharp and a lot easier to carry than a zoom.",
+      "facts": ["137mm equivalent", "540 g"],
+      "review": "fujifilm-xf-90mm-f2-review",
+      "still": "The 90 is my telephoto. See what it sits next to, and what I carry when it’s too much.",
+      "buy": "https://www.amazon.com.au/dp/B00XTPE4AK?tag=ericescapes-22&linkCode=sl1&language=en_AU",
+      "samples": ["/images/blog/fujifilm-xf-90mm-f2-review/05.jpg", "/images/blog/fujifilm-xf-90mm-f2-review/06.jpg", "/images/blog/fujifilm-xf-90mm-f2-review/07.jpg", "/images/blog/fujifilm-xf-90mm-f2-review/08.jpg", "/images/blog/fujifilm-xf-90mm-f2-review/09.jpg", "/images/blog/fujifilm-xf-90mm-f2-review/10.jpg"]
+    },
+    {
+      "id": "50",
+      "name": "XF 50mm f/2 R WR",
+      "short": "the 50mm f/2",
+      "role": "Lightweight telephoto",
+      "photo": "/images/blog/fujifilm-50mm-f2-review/03.jpg",
+      "text": "When the 90 is too much to carry. Reach without the weight.",
+      "facts": ["76mm equivalent", "Weather resistant"],
+      "review": "fujifilm-50mm-f2-review",
+      "still": "The 50 is what I carry when the 90 is too much. See what it sits next to.",
+      "buy": "https://amzn.to/4clcQVu",
+      "samples": ["/images/blog/fujifilm-50mm-f2-review/07.jpg", "/images/blog/fujifilm-50mm-f2-review/08.jpg", "/images/blog/fujifilm-50mm-f2-review/09.jpg", "/images/blog/fujifilm-50mm-f2-review/10.jpg", "/images/blog/fujifilm-50mm-f2-review/11.jpg"]
+    },
+    {
+      "id": "gr",
+      "name": "Ricoh GR III",
+      "short": "the GR III",
+      "role": "Compact, every day",
+      "photo": "/images/blog/this-camera-is-not-for-you/05.jpg",
+      "text": "The one that fits in a pocket, so it comes along when the X-T5 stays home.",
+      "facts": ["28mm equivalent", "Fixed lens"],
+      "review": "this-camera-is-not-for-you",
+      "still": "The GR III comes along when the X-T5 stays home. See the rest of the bag.",
+      "buy": "",
+      "samples": []
+    },
+    {
+      "id": "duo",
+      "name": "iPhone Duo, 256GB",
+      "short": "the iPhone Duo",
+      "role": "Edit on the go",
+      "photo": "",
+      "text": "Shoot, cull, edit and post from one device that folds away. The on-the-go edit-all-you-can-do machine.",
+      "facts": ["Folding display", "48 MP main camera"],
+      "review": "",
+      "still": "",
+      "buy": "https://www.amazon.com.au/dp/B0HJB774XF?tag=ericescapes-22&linkCode=sl1&language=en_AU",
+      "samples": []
+    }
+  ],
+  "rest": [
+    {
+      "heading": "Drone and filters",
+      "items": [
+        { "name": "DJI Mini 4 Pro", "note": "Light enough to hike with", "buy": "https://amzn.to/47wxcoN" },
+        { "name": "Urth 82mm filter kit", "note": "UV, polariser, ND8, ND1000", "buy": "https://amzn.to/3XHi7wY" },
+        { "name": "Step-down ring set", "note": "", "buy": "https://amzn.to/3D07TOP" },
+        { "name": "Drone filters", "note": "", "buy": "https://www.amazon.com.au/dp/B0CKRFH8MW?tag=ericescapes-22&linkCode=sl1&language=en_AU" }
+      ]
+    },
+    {
+      "heading": "Carry",
+      "items": [
+        { "name": "Shimoda Action X 30L", "note": "Travel and hiking bag", "buy": "https://amzn.to/3D3pjtS" },
+        { "name": "Peak Design Everyday Sling 6L", "note": "Street sling", "buy": "https://www.amazon.com.au/dp/B0DHJ5L8ZH?tag=ericescapes-22&linkCode=sl1&language=en_AU" },
+        { "name": "Peak Design Capture Clip V3", "note": "Camera on the bag strap", "buy": "https://amzn.to/44Q6IO7" },
+        { "name": "Peak Design Cuff", "note": "Wrist strap", "buy": "https://amzn.to/44BDzGh" },
+        { "name": "Benro Tortoise 24C", "note": "Bigger tripod", "buy": "https://amzn.to/44uhVn9" },
+        { "name": "Ulanzi Zero Y", "note": "Travel tripod", "buy": "https://amzn.to/3XDhZyG" }
+      ]
+    },
+    {
+      "heading": "Travel tech",
+      "items": [
+        { "name": "MacBook Air (13-inch, M4)", "note": "2025 model", "buy": "https://www.amazon.com.au/dp/B0DZDQZ41P?tag=ericescapes-22&linkCode=sl1&language=en_AU" },
+        { "name": "SanDisk 2TB SSD", "note": "", "buy": "https://amzn.to/3pEoHYL" },
+        { "name": "Anker Nano II 65W", "note": "", "buy": "https://amzn.to/3XEbmw0" },
+        { "name": "Mini power bank", "note": "", "buy": "https://amzn.to/3PKpdPC" },
+        { "name": "AirPods Pro 3", "note": "", "buy": "https://www.amazon.com.au/dp/B0FQDRMVFV?tag=ericescapes-22&linkCode=sl1&language=en_AU" }
+      ]
+    }
+  ]
+}

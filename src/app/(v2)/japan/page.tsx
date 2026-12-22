@@ -4,7 +4,7 @@ import { resolveGalleryMeta } from "@/lib/gallery-meta";
 import { designConfig } from "@/lib/design-config";
 
 export const metadata: Metadata = {
-  title: "Japan — ERIC ESCAPES",
+  title: "Japan · ERIC ESCAPES",
   description:
     "Street and travel photography from Japan — Tokyo, Kyoto, Fujiyoshida, and beyond.",
 };

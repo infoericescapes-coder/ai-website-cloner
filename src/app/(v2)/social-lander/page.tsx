@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Social Lander — ERIC ESCAPES",
+  title: "Social Lander · ERIC ESCAPES",
 };
 
 /**

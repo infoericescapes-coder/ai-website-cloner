@@ -4,7 +4,7 @@ import { resolveGalleryMeta } from "@/lib/gallery-meta";
 import { designConfig } from "@/lib/design-config";
 
 export const metadata: Metadata = {
-  title: "Kosciuszko 25 — ERIC ESCAPES",
+  title: "Kosciuszko 25 · ERIC ESCAPES",
 };
 
 const SLUG = "kosciuszko-25";

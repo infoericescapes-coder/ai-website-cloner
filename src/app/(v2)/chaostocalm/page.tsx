@@ -14,7 +14,7 @@ import Reveal from "@/components/v2/chrome/Reveal";
  * over from the previous /chaostocalm page + the locked spec copy.
  */
 export const metadata: Metadata = {
-  title: "Chaos to Calm — ERIC ESCAPES",
+  title: "Chaos to Calm · ERIC ESCAPES",
   description:
     "Two Lightroom preset looks pulled off the streets of Japan: Neon & Grey for after dark, Warm Afternoon for the slow golden-hour days.",
 };

@@ -4,7 +4,7 @@ import { resolveGalleryMeta } from "@/lib/gallery-meta";
 import { designConfig } from "@/lib/design-config";
 
 export const metadata: Metadata = {
-  title: "Dolomites — ERIC ESCAPES",
+  title: "Dolomites · ERIC ESCAPES",
 };
 
 const SLUG = "dolomites";
