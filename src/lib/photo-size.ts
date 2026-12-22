@@ -83,8 +83,8 @@ export function photoSize(src: string): PhotoSize {
   let size: PhotoSize | null = null;
   if (src.startsWith("/")) {
     try {
-      const file = path.join(process.cwd(), "public", decodeURIComponent(src.split("?")[0]));
-      size = read(fs.readFileSync(/*turbopackIgnore: true*/ file));
+      const file = path.join(/*turbopackIgnore: true*/ process.cwd(), "public", decodeURIComponent(src.split("?")[0]));
+      size = read(fs.readFileSync(file));
     } catch {
       size = null;
     }
@@ -101,7 +101,7 @@ export function samePhoto(a: string, b: string): boolean {
   try {
     const sum = (src: string) =>
       createHash("md5")
-        .update(fs.readFileSync(/*turbopackIgnore: true*/ path.join(process.cwd(), "public", decodeURIComponent(src))))
+        .update(fs.readFileSync(path.join(/*turbopackIgnore: true*/ process.cwd(), "public", decodeURIComponent(src))))
         .digest("hex");
     return sum(a) === sum(b);
   } catch {

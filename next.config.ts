@@ -25,6 +25,13 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Photo shapes are read from public/ while the site is BUILT (lib/photo-size.ts).
+  // Every page is prebuilt, so the server never needs the photos: without this,
+  // the whole library is packed into Netlify's server function and the deploy
+  // fails with "request body too large" (23 Dec 2026).
+  outputFileTracingExcludes: {
+    "/*": ["./public/**/*", "./docs/**/*", "./.git/**/*"],
+  },
   // Do not advertise the framework version to scanners.
   poweredByHeader: false,
   // Only this site may put its pages in a frame (stops a look-alike page laying
