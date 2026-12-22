@@ -14,7 +14,7 @@ import { ear } from "./sound";
  * scrolled to. Every card is in the page's HTML so search engines see all of
  * them; the ones past the fold are only hidden until asked for.
  */
-export type DiaryCard = { slug: string; title: string; day: string; kind: string; excerpt: string; image: string };
+export type DiaryCard = { slug: string; title: string; day: string; kind: string; excerpt: string; image: string; focus?: string };
 
 const BATCH = 12;
 
@@ -72,7 +72,7 @@ export default function DiaryDeck({ cards, kinds }: { cards: DiaryCard[]; kinds?
           <Link key={c.slug} href={`/blog-1/${c.slug}`} className="eg-card" hidden={!visible.has(c.slug)}>
             <span className="eg-ph">
               {c.image ? (
-                <Image src={c.image} alt="" fill sizes="(max-width: 760px) 100vw, 60vw" priority={i === 0} loading={i === 0 ? undefined : "lazy"} />
+                <Image src={c.image} alt="" fill sizes="(max-width: 760px) 100vw, 60vw" style={{ objectPosition: c.focus }} priority={i === 0} loading={i === 0 ? undefined : "lazy"} />
               ) : null}
             </span>
             <span className="eg-card-text">

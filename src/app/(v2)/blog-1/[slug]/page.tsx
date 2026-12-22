@@ -12,7 +12,8 @@ import { segmentArticle } from "@/lib/article-segments";
 import { describePost, getAllPosts, getAllSlugs, getPostBySlug } from "@/lib/blog";
 import { gearForPost } from "@/lib/gear";
 import { noBreak } from "@/lib/no-break";
-import { photoSize } from "@/lib/photo-size";
+import { coverFocus } from "@/lib/cover-focus";
+import { photoSize, samePhoto } from "@/lib/photo-size";
 import { kindOf, postDay } from "@/lib/post-kind";
 
 type PostPageProps = {
@@ -62,7 +63,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
   // it is not shown twice in a row. Deeper in the article it stays put.
   const firstPhoto = all.findIndex((s) => s.kind === "image");
   const first = all[firstPhoto];
-  const repeats = firstPhoto >= 0 && firstPhoto <= 2 && first?.kind === "image" && first.src === post.featured;
+  const repeats = firstPhoto >= 0 && firstPhoto <= 2 && first?.kind === "image" && !!post.featured && samePhoto(first.src, post.featured);
   const segments = repeats ? all.filter((_, i) => i !== firstPhoto) : all;
 
   const photos = segments.flatMap((s) =>
@@ -128,7 +129,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
         </header>
         {post.featured ? (
           <TearIn now className="eg-cover">
-            <Image src={post.featured} alt={`${post.title}, cover photo`} fill priority sizes="100vw" />
+            <Image src={post.featured} alt={`${post.title}, cover photo`} fill priority sizes="100vw" style={{ objectPosition: coverFocus(post.slug, post.featured) }} />
           </TearIn>
         ) : null}
         <div className="eg-wrap">

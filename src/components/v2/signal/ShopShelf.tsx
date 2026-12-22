@@ -62,9 +62,11 @@ function Detail({ product, on }: { product: Product; on: boolean }) {
         <p className="eg-detail-text">{product.text}</p>
         <div className="eg-buy">
           {button}
-          <span className="eg-m">
-            <b>{product.price}</b>
-          </span>
+          {product.price ? (
+            <span className="eg-m">
+              <b>{product.price}</b>
+            </span>
+          ) : null}
         </div>
       </div>
       {product.looks.length ? (

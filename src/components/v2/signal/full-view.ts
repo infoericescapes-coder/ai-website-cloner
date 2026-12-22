@@ -154,6 +154,7 @@ export function openFullView({ frames, index, label, total, allowed, onClose }: 
   const root = el("div", "eg-fv");
   root.setAttribute("role", "dialog");
   root.setAttribute("aria-modal", "true");
+  root.tabIndex = -1;
   root.setAttribute("aria-label", `${label} photos, full screen`);
   const top = el("div", "eg-fv-row");
   const where = el("span", "eg-fv-pos");
@@ -221,7 +222,7 @@ export function openFullView({ frames, index, label, total, allowed, onClose }: 
     else if (k.key === "Tab") {
       const list = [close, ...(N > 1 ? [prev, next] : [])];
       const i = list.indexOf(document.activeElement as HTMLButtonElement);
-      list[(i + (k.shiftKey ? -1 : 1) + list.length) % list.length].focus();
+      list[i < 0 ? (k.shiftKey ? list.length - 1 : 0) : (i + (k.shiftKey ? -1 : 1) + list.length) % list.length].focus();
     } else return;
     k.stopPropagation();
     k.preventDefault();
@@ -250,7 +251,8 @@ export function openFullView({ frames, index, label, total, allowed, onClose }: 
     sx = null;
   });
   openNow = shut;
-  close.focus({ preventScroll: true });
+  // the dialog itself, not the button: Safari would draw a focus box after a touch
+  root.focus({ preventScroll: true });
   void show(j, 1, true);
   return shut;
 }

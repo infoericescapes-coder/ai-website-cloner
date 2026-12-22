@@ -1,3 +1,4 @@
+import { createHash } from "crypto";
 import fs from "fs";
 import path from "path";
 
@@ -91,4 +92,19 @@ export function photoSize(src: string): PhotoSize {
   const out = size && size.w > 0 && size.h > 0 ? size : FALLBACK;
   cache.set(src, out);
   return out;
+}
+
+/** True when two paths hold the very same picture (many covers are a copy of the post's first photo). */
+export function samePhoto(a: string, b: string): boolean {
+  if (a === b) return true;
+  if (!a.startsWith("/") || !b.startsWith("/")) return false;
+  try {
+    const sum = (src: string) =>
+      createHash("md5")
+        .update(fs.readFileSync(/*turbopackIgnore: true*/ path.join(process.cwd(), "public", decodeURIComponent(src))))
+        .digest("hex");
+    return sum(a) === sum(b);
+  } catch {
+    return false;
+  }
 }

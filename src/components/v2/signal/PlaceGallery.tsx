@@ -1,11 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, type CSSProperties } from "react";
 import { startGalleryRenderIn } from "@/components/v2/intro/gallery-render-in";
 import type { Frame } from "./frame";
 import PhotoRing, { type PhotoRingHandle } from "./PhotoRing";
 import { ear } from "./sound";
+
+/** Puts each photo in the shortest column so far: the page reads left to right and ends level. */
+function columnsFor(frames: Frame[], n: number): number[] {
+  const tall = Array.from({ length: n }, () => 0);
+  return frames.map((f) => {
+    const c = tall.indexOf(Math.min(...tall));
+    tall[c] += f.h / f.w + 0.03;
+    return c + 1;
+  });
+}
 
 /**
  * A place: the ring first, then every frame on one page. The grid keeps the
@@ -28,6 +38,9 @@ export default function PlaceGallery({
   const grid = useRef<HTMLDivElement | null>(null);
   const inRing = useMemo(() => (hidden ? [...frames, hidden] : frames), [frames, hidden]);
 
+  const wide = useMemo(() => columnsFor(frames, columns), [frames, columns]);
+  const slim = useMemo(() => columnsFor(frames, 2), [frames]);
+
   useEffect(() => (grid.current ? startGalleryRenderIn(grid.current) : undefined), []);
 
   return (
@@ -35,12 +48,14 @@ export default function PlaceGallery({
       <PhotoRing ref={ring} frames={inRing} label={place} total={frames.length} slug={hidden ? slug : undefined} />
       <section className="eg-wrap eg-sec" aria-label={`All ${place} frames`}>
         <h2 className="eg-h2">All frames</h2>
-        <div ref={grid} className="ee-masonry eg-grid" data-cols={columns}>
+        <div className="eg-gridbox">
+        <div ref={grid} className="eg-grid" style={{ "--n": columns } as CSSProperties}>
           {frames.map((f, i) => (
             <button
               key={f.src}
               type="button"
               className="ee-frame eg-frame"
+              style={{ "--c": wide[i], "--c2": slim[i], "--r": f.h / f.w } as CSSProperties}
               aria-label={`Open frame ${f.n}: ${f.alt}`}
               onClick={() => {
                 ear("look");
@@ -55,6 +70,7 @@ export default function PlaceGallery({
               </span>
             </button>
           ))}
+        </div>
         </div>
       </section>
     </>

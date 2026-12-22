@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import ArticleViewer from "@/components/v2/signal/ArticleViewer";
+import type { Frame } from "@/components/v2/signal/frame";
 import GearShelf from "@/components/v2/signal/GearShelf";
 import SubscribeBar from "@/components/v2/SubscribeBar";
 import { GEAR, GEAR_INTRO, GEAR_REST } from "@/lib/gear";
@@ -16,6 +18,11 @@ export const metadata: Metadata = {
   description: "The cameras, lenses and travel tech Eric carries: Fujifilm X-T5, the 23mm, 50mm and 90mm f/2 primes, Ricoh GR III, and what else is in the bag.",
 };
 
+/** The photos behind each row of thumbnails, for full screen. */
+const shots: Record<string, Frame[]> = Object.fromEntries(
+  GEAR.map((g) => [g.id, g.samples.map((src, i) => ({ src, alt: `Shot on ${g.short}, photo ${i + 1}`, n: i + 1, ...photoSize(src) }))]),
+);
+
 const Buy = ({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) => (
   <a href={href} target="_blank" rel="sponsored noopener" className={className}>
     {children}
@@ -29,6 +36,7 @@ export default function MyGearPage() {
         <h1 className="eg-h1 is-big">My gear</h1>
         <p className="eg-lead">{GEAR_INTRO}</p>
       </div>
+      <ArticleViewer sets={shots} title="Shot on my gear">
       <GearShelf names={GEAR.map(({ id, name }) => ({ id, name }))}>
         {GEAR.map((g, i) => {
           const size = g.photo ? photoSize(g.photo) : null;
@@ -49,9 +57,9 @@ export default function MyGearPage() {
                 {g.samples.length ? (
                   <div className="eg-minis">
                     {g.samples.slice(0, 4).map((s, n) => (
-                      <span key={s}>
+                      <button key={s} type="button" data-shot={n} data-set={g.id} aria-label={`Open full screen: shot on ${g.short}, photo ${n + 1}`}>
                         <Image src={s} alt={`Shot on ${g.short}, photo ${n + 1}`} fill sizes="(max-width: 760px) 25vw, 11vw" />
-                      </span>
+                      </button>
                     ))}
                   </div>
                 ) : null}
@@ -81,6 +89,7 @@ export default function MyGearPage() {
           );
         })}
       </GearShelf>
+      </ArticleViewer>
       <section className="eg-wrap eg-sec">
         <h2 className="eg-h2">Everything else in the bag</h2>
         <div className="eg-kit">
@@ -90,8 +99,10 @@ export default function MyGearPage() {
               <ul>
                 {r.items.map((it) => (
                   <li key={it.name}>
-                    {it.buy ? <Buy href={it.buy}>{it.name}</Buy> : it.name}
-                    {it.note ? <small>{it.note}</small> : null}
+                    <Buy href={it.buy}>
+                      <span>{it.name}</span>
+                      {it.note ? <small>{it.note}</small> : null}
+                    </Buy>
                   </li>
                 ))}
               </ul>

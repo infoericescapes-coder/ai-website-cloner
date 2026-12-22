@@ -23,7 +23,7 @@ import PresetPackFormV2 from "@/components/v2/PresetPackFormV2";
 export const metadata: Metadata = {
   title: "Visual Diary Collection · ERIC ESCAPES",
   description:
-    "Three looks, built around light. Free. Three film-inspired Lightroom presets — First Light, Quiet Streets, After Dark — with XMP for Lightroom Classic, desktop and Mobile.",
+    "Three looks, built around light. Free. Three film-inspired Lightroom presets, First Light, Quiet Streets and After Dark, with XMP for Lightroom Classic, desktop and Mobile.",
 };
 
 const MUTED = "#8B8F86";
@@ -293,11 +293,11 @@ function BeforeAfter({ look }: { look: Look }) {
                 position: "absolute",
                 top: 14,
                 left: 14,
-                fontSize: 10.5,
-                letterSpacing: "0.2em",
-                padding: "4px 8px",
-                background: "rgba(5,6,5,0.55)",
-                color: cell.accent ? "var(--ee-accent)" : "rgba(242,239,230,0.75)",
+                fontSize: 12,
+                letterSpacing: "0.14em",
+                padding: "5px 10px",
+                background: "#050605",
+                color: "var(--ee-text)",
               }}
             >
               {cell.label}
@@ -332,7 +332,9 @@ export default function VisualDiaryPage() {
             href="/store"
             className="ee-artnav-back"
             style={{
-              display: "inline-block",
+              display: "inline-flex",
+              alignItems: "center",
+              minHeight: 44,
               fontSize: 11.5,
               letterSpacing: "0.16em",
               textTransform: "uppercase",
@@ -382,6 +384,7 @@ export default function VisualDiaryPage() {
               Visual Diary Collection
             </h1>
             <span
+              className="text-left md:text-right"
               style={{
                 fontFamily: MONO,
                 fontSize: 10,
@@ -389,7 +392,6 @@ export default function VisualDiaryPage() {
                 textTransform: "uppercase",
                 color: DIM,
                 lineHeight: 2.1,
-                textAlign: "right",
                 whiteSpace: "nowrap",
                 paddingTop: 6,
               }}
@@ -452,6 +454,7 @@ export default function VisualDiaryPage() {
             See the difference
           </span>
           <span
+            className="hidden md:inline"
             style={{
               fontSize: 11,
               letterSpacing: "0.18em",

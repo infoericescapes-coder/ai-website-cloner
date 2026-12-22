@@ -71,7 +71,7 @@ export default function PhotoRing({
             next
           </button>
           {signposts ? null : (
-            <button type="button" onClick={() => api.current?.full()}>
+            <button type="button" className="eg-full" onClick={() => api.current?.full()}>
               full screen
             </button>
           )}

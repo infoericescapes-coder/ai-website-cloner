@@ -44,7 +44,7 @@
 .eg-tabs { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .eg-tabs button { font: 400 15px/1.2 var(--eg-mono); color: var(--eg-dim); min-height: 44px; }
 .eg-tabs button[aria-pressed="true"] { color: var(--ee-text); box-shadow: inset 0 -2px 0 var(--ee-accent); }
-.eg-tabs button:hover { color: var(--ee-text); }
+@media (hover: hover) { .eg-tabs button:hover { color: var(--ee-text); } }
 
 /* menu */
 .eg-nav { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: clamp(14px, 2.4vw, 34px); height: 60px; padding: 0 var(--eg-g); background: rgba(5, 6, 5, 0.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--eg-line); }
@@ -75,21 +75,26 @@
 .eg-say { display: flex; justify-content: space-between; align-items: center; gap: 0 18px; padding: 8px var(--eg-g); font: 400 13px/1.5 var(--eg-mono); letter-spacing: 0.02em; color: var(--eg-dim); }
 .eg-say b { font-weight: 400; color: var(--ee-text); }
 .eg-say i { font-style: normal; color: var(--ee-accent); }
+.eg-vw[data-signal] .eg-full { visibility: hidden; }
 .eg-pos { white-space: nowrap; }
 .eg-say button { font: 400 15px/1 var(--eg-mono); min-height: 44px; padding-left: 22px; white-space: nowrap; }
-.eg-say button:hover { color: var(--ee-accent); }
-.eg-grid { column-gap: 14px; }
-.eg-frame { display: block; width: 100%; margin: 0 0 14px; padding: 0; break-inside: avoid; text-align: left; }
+@media (hover: hover) { .eg-say button:hover { color: var(--ee-accent); } }
+/* masonry: every photo knows its column and its shape; the row unit is a hundredth of a column */
+.eg-gridbox { container-type: inline-size; }
+.eg-grid { --gap: 14px; --u: calc((100cqw - var(--gap) * (var(--n) - 1)) / var(--n) / 100); display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); grid-auto-rows: var(--u); grid-auto-flow: dense; column-gap: var(--gap); }
+.eg-frame { grid-column: var(--c); grid-row: span calc(var(--r) * 100 + 3); display: block; width: 100%; padding: 0 0 calc(var(--u) * 3); text-align: left; }
+.eg-frame-in { height: 100%; }
 .eg-frame-in { position: relative; display: block; overflow: hidden; background: var(--ee-panel); }
-.eg-frame img { display: block; width: 100%; height: auto; }
+.eg-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .eg-crt { background: rgba(var(--ee-accent-rgb), 0.1); }
 
 /* full view */
 .eg-fv { position: fixed; inset: 0; z-index: 100; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: #030403; color: var(--ee-text); font: 400 13px/1.5 var(--eg-mono); touch-action: none; }
+.eg-fv:focus { outline: 0; }
 .eg-fv-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 56px; padding: 6px var(--eg-g); color: var(--eg-dim); }
 .eg-fv-row b { font-weight: 400; color: var(--ee-text); }
 .eg-fv-btn { min-width: 44px; min-height: 44px; font: 400 15px/1 var(--eg-mono); color: var(--eg-dim); cursor: pointer; }
-.eg-fv-btn:hover { color: var(--ee-text); }
+@media (hover: hover) { .eg-fv-btn:hover { color: var(--ee-text); } }
 .eg-fv-stage { position: relative; overflow: hidden; }
 .eg-fv-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
 .eg-fv-wait { position: absolute; left: 0; right: 0; top: 50%; text-align: center; color: var(--ee-accent); pointer-events: none; }
@@ -121,12 +126,13 @@
   .eg-nav a.eg-l, .eg-nav button { font-size: 13px; }
   .eg-room { height: 60svh; }
   .eg-room.is-flat { perspective: 900px; }
-  .eg-say:has(i) { flex-wrap: wrap; }
-  .eg-say:has(i) .eg-pos { flex: 1 0 100%; }
+  /* the hint drops to a second line inside the same row, so the page never moves */
+  .eg-say { height: 60px; }
+  .eg-say i { display: block; }
   .eg-say button { padding: 0 7px; min-width: 44px; }
   .eg-say-btns { margin-right: -7px; }
-  .eg-grid { column-gap: 8px; }
-  .eg-frame { margin-bottom: 8px; }
+  .eg-grid { --n: 2 !important; --gap: 8px; }
+  .eg-frame { grid-column: var(--c2); padding-bottom: calc(var(--u) * 4); grid-row: span calc(var(--r) * 100 + 4); }
   .eg-clock { margin-left: 0; flex-basis: 100%; }
   .eg-social { gap: 0 24px; }
 }
@@ -206,15 +212,16 @@
 .eg-none { display: grid; place-items: center; aspect-ratio: 3 / 2; background: var(--ee-panel); }
 .eg-thing-name { margin-top: 10px; font-size: clamp(32px, 4.4vw, 66px); }
 .eg-minis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 20px; }
-.eg-minis span { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--ee-panel); }
+.eg-minis button { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--ee-panel); }
 .eg-minis img { object-fit: cover; }
 .eg-page .eg-thing-text { margin-top: 20px; }
 .eg-kit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 44px; }
 .eg-kit h3 { margin-bottom: 12px; }
 .eg-kit ul { list-style: none; margin: 0 0 30px; padding: 0; }
-.eg-kit li { padding: 11px 0; border-top: 1px solid var(--eg-line); font-size: 16px; line-height: 1.4; }
-.eg-kit a { display: block; text-decoration: underline; text-decoration-color: rgba(242, 239, 230, 0.28); text-underline-offset: 4px; }
-.eg-kit a:hover { text-decoration-color: var(--ee-accent); }
+.eg-kit li { padding: 0; border-top: 1px solid var(--eg-line); font-size: 16px; line-height: 1.4; }
+.eg-kit a { display: block; padding: 11px 0; }
+.eg-kit a span { text-decoration: underline; text-decoration-color: rgba(242, 239, 230, 0.28); text-underline-offset: 4px; }
+.eg-kit a:hover span { text-decoration-color: var(--ee-accent); }
 .eg-kit small { display: block; font-size: 14px; color: var(--eg-dim); }
 
 /* shop */
@@ -258,3 +265,19 @@
 
 /* older pages (preset packs, free pack): page titles follow the brand guide too */
 .ee-root main h1:not([class*="eg-"]):not(.ee-hero-statement) { font-weight: 700 !important; text-transform: uppercase; }
+
+/* one page margin everywhere, so the logo, headlines and bars share a left edge */
+.ee-root .ee-gutter, .ee-root .ee-bar { padding-left: var(--eg-g); padding-right: var(--eg-g); }
+.ee-root .ee-hero { padding-left: var(--eg-g); padding-right: var(--eg-g); }
+@media (min-width: 768px) and (max-width: 1180px) { .ee-root .ee-hero-statement { max-width: 60% !important; } }
+@media (max-width: 767px) { .ee-root .ee-tile-name { left: 20px !important; right: 14px !important; } }
+.ee-tile > span[aria-hidden] { text-shadow: 0 0 8px rgba(5, 6, 5, 0.75); }
+
+/* comfortable taps on the older small controls: more room, same look */
+.ee-root .ee-social { display: inline-flex; align-items: center; min-height: 44px; }
+.ee-root p .ee-social, .ee-root span > .ee-social { display: inline; }
+.ee-root .ee-sub-submit { min-height: 44px; }
+.ee-root .ee-sub-input { min-height: 44px; }
+/* under 16px, iPhones zoom the whole page when a field is tapped */
+@media (max-width: 767px) { .ee-root .ee-sub-input { font-size: 16px !important; } .ee-root .ee-sub-input::placeholder { font-size: 13.5px; } }
+.ee-root .ee-sub-submit { align-items: flex-end; }

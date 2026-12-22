@@ -153,6 +153,8 @@ export function startRing(o: RingOptions): RingApi | null {
   let pos = still ? 0 : -2.4;
   let aim = 0;
   let press = false;
+  /** This touch took hold of the hidden frame, so lifting it must not also open the photo. */
+  let took = false;
   let vel = 0;
   let x: number | null = null;
   let sx = 0;
@@ -365,6 +367,7 @@ export function startRing(o: RingOptions): RingApi | null {
   }
   function say() {
     const p = it[cur];
+    room.parentElement?.toggleAttribute("data-signal", hidden(p));
     writePos(posEl, p.f, total, p.f.latent ? (p.dv < 1 ? "hold" : "found") : "");
     cv.setAttribute("aria-label", p.f.name ?? (hidden(p) ? "A hidden photo, shown as a signal. Press and hold to recover it." : p.f.alt));
   }
@@ -407,6 +410,7 @@ export function startRing(o: RingOptions): RingApi | null {
     const Y = (ny * w - m[9] * Z - m[13]) / m[5];
     if (p.dv <= 0) p.dp = [clamp(X / p.w + 0.5), clamp(Y / p.h)];
     press = true;
+    took = true;
     tick = performance.now();
     ear("hop", 1);
     wake();
@@ -481,6 +485,7 @@ export function startRing(o: RingOptions): RingApi | null {
     sp = pos;
     moved = 0;
     vel = 0;
+    took = false;
     if (hit(e.clientX) === cur) grab(e.clientX, e.clientY);
   };
   const move = (e: PointerEvent) => {
@@ -507,8 +512,9 @@ export function startRing(o: RingOptions): RingApi | null {
     wake();
   };
   const up = (e: PointerEvent) => {
-    const held = press;
+    const held = took;
     press = false;
+    took = false;
     if (x === null) return;
     x = null;
     room.classList.remove("is-held");
