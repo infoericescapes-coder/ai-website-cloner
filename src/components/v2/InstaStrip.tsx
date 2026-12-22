@@ -40,6 +40,17 @@ interface BeholdFeedResponse {
   posts: BeholdPost[];
 }
 
+/** The feed comes from another company, so only https links to Instagram, and https images, are used. */
+function isHttps(url: unknown, host?: string): url is string {
+  if (typeof url !== "string") return false;
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" && (!host || u.hostname === host || u.hostname.endsWith(`.${host}`));
+  } catch {
+    return false;
+  }
+}
+
 /** Best displayable thumbnail URL for any media type (image/video/carousel). */
 function pickImageUrl(post: BeholdPost): string | null {
   const s = post.sizes;
@@ -76,7 +87,9 @@ export default function InstaStrip() {
       .then((data) => {
         if (!active) return;
         window.clearTimeout(timeout);
-        const next = Array.isArray(data.posts) ? data.posts.slice(0, 6) : [];
+        const next = (Array.isArray(data?.posts) ? data.posts : [])
+          .filter((p) => isHttps(p?.permalink, "instagram.com") && isHttps(pickImageUrl(p)))
+          .slice(0, 6);
         setPosts(next);
       })
       .catch((err: unknown) => {

@@ -25,6 +25,24 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Do not advertise the framework version to scanners.
+  poweredByHeader: false,
+  // Only this site may put its pages in a frame (stops a look-alike page laying
+  // itself over /admin). netlify.toml repeats these for files Netlify serves
+  // itself, such as /admin and /brand.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       // Legacy Squarespace home alias -> canonical root. The live sitemap

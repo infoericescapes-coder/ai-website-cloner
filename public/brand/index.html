@@ -11,7 +11,7 @@
 <style>
   :root{
     --desk:#060706; --env:#0b0d0b; --tab:#12150f;
-    --ink:#f0efe6; --sub:#cfcec4; --label:#9ba097; --dim:#666b60;
+    --ink:#f0efe6; --sub:#cfcec4; --label:#9ba097; --dim:#8b9085;
     --green:#43d65a; --mat:#e9e7dc; --matink:#44473f; --matdim:#8a897d;
     --hair:rgba(237,237,230,0.13); --hair2:rgba(237,237,230,0.08);
     --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -53,6 +53,7 @@
   .note{font-size:10.5px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase;line-height:2}
 
   .grid{display:grid;gap:14px}
+  @media(max-width:560px){ .annot{text-align:left} }
   @media(min-width:640px){ .g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:1fr 1fr 1fr} }
 
   .cell{border:1px solid var(--hair2);background:var(--desk);padding:22px;display:flex;
@@ -109,7 +110,12 @@
     letter-spacing:.12em;color:var(--ink);text-transform:uppercase;transition:color 140ms ease}
   .reg .pth{font-size:10px;color:var(--dim);letter-spacing:.08em}
   .reg .arw{font-size:12px;color:var(--dim)}
-  @media(hover:hover){ .reg a:hover .nm{color:var(--green)} }
+  .reg summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;
+    padding:14px 2px;border-bottom:1px solid var(--hair2)}
+  .reg summary::-webkit-details-marker{display:none}
+  .reg details[open] summary .arw{color:var(--green)}
+  .reg a.file-l{padding:9px 2px 9px 40px;font-size:11.5px;color:var(--sub);overflow-wrap:anywhere}
+  @media(hover:hover){ .reg a:hover .nm,.reg summary:hover .nm,.reg a.file-l:hover{color:var(--green)} }
 
   .dont li{font-family:-apple-system,sans-serif;font-size:13.5px;color:var(--sub);
     line-height:1.9;list-style:none;padding-left:20px;position:relative}
@@ -201,7 +207,7 @@
           <figcaption class="cap"><span class="no">00</span><span class="nm">The Archivist</span><span class="mk">EE Archive · Specimen</span></figcaption>
         </figure>
         <p class="note">Specimen mat · pale border #e9e7dc · caption printed ON the mat, never on the photo · photos never overlap text</p>
-        <p class="note">Catalogue numbers · FILE EE-nn / CAT. EE-XXX-nn · increment per release · EE-01 Chaos to Calm · EE-02 Visual Diary · EE-03 Sydney Chrome</p>
+        <p class="note">Catalogue numbers · FILE EE-nn / CAT. EE-XXX-nn · increment per release · EE-01 Chaos to Calm · EE-02 Visual Diary · EE-03 Sydney Chrome · EE-04 Simple Social</p>
         <p class="note">Conservation stamps · "Conservation copy / Do not discard" · the archive taking itself seriously so the photos don't have to</p>
       </div>
     </section>
@@ -217,21 +223,33 @@
         <div class="fr"><div class="ph"><img src="photography/05-after-dark.jpg" alt="Chef in a lit window, Tokyo"></div><div class="cap">After Dark</div></div>
         <div class="fr"><div class="ph"><img src="photography/06-neon-grey.jpg" alt="Shinjuku billboards"></div><div class="cap">Neon &amp; Grey</div></div>
       </div>
+      <p class="note" style="margin-top:16px">One exception to "photos never overlap text": the place names on the homepage tiles sit on the photo, over a dark fade. Nowhere else.</p>
     </section>
 
     <section>
       <div class="sec"><span class="no">07</span><h2>Voice</h2></div>
       <p class="lede">Australian, conversational, honest. Short paragraphs. A mate talking over coffee, not a committee. Self-deprecating but confident underneath. Anti-gatekeeping without being angry about it. Published copy never uses em dashes, never uses marketing superlatives, and always grounds ideas in a real place, camera, or moment. The register in one line: <b>"the door, not the destination."</b></p>
+      <p class="note" style="margin-top:16px">Terminal voice · for prompts and status lines only · lowercase, short, always true: "ls hidden", "1 of 6 recovered". A command always sits beside a plain link that says where it goes.</p>
     </section>
 
     <section>
-      <div class="sec"><span class="no">08</span><h2>Registry</h2></div>
+      <div class="sec"><span class="no">08</span><h2>Motion</h2></div>
+      <p class="lede">Motion is a photo arriving, never decoration on top of one. <b>The glitch</b> tears a new photo in as scan lines and is gone in under a second. <b>The code render</b> builds a photo from green characters as you scroll to it, once. <b>The ring</b> stands photos in a dark room with a reflection. When movement stops, all that is left is the photo.</p>
+      <ul class="dont" style="margin-top:20px">
+        <li>Never loop an effect over a photo someone is looking at</li>
+        <li>Never play sound until it is asked for</li>
+        <li>Never ignore reduced motion: show the finished photo straight away</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="sec"><span class="no">09</span><h2>Registry</h2></div>
       <nav class="reg">
-        <a href="logos/"><span class="no">01</span><span class="nm">Logos</span><span class="pth">/brand/logos/</span><span class="arw">↗</span></a>
-        <a href="favicons/"><span class="no">02</span><span class="nm">Favicons</span><span class="pth">/brand/favicons/</span><span class="arw">↗</span></a>
-        <a href="social/"><span class="no">03</span><span class="nm">Social</span><span class="pth">/brand/social/</span><span class="arw">↗</span></a>
-        <a href="covers/"><span class="no">04</span><span class="nm">Product covers</span><span class="pth">/brand/covers/</span><span class="arw">↗</span></a>
-        <a href="photography/"><span class="no">05</span><span class="nm">Photography</span><span class="pth">/brand/photography/</span><span class="arw">↗</span></a>
+        <details><summary><span class="no">01</span><span class="nm">Logos</span><span class="pth">/brand/logos/</span><span class="arw">+</span></summary><a class="file-l" href="logos/ee-favicon.svg">logos/ee-favicon.svg</a><a class="file-l" href="logos/ee-lockup-horizontal.svg">logos/ee-lockup-horizontal.svg</a><a class="file-l" href="logos/ee-monogram-black.svg">logos/ee-monogram-black.svg</a><a class="file-l" href="logos/ee-monogram-green.svg">logos/ee-monogram-green.svg</a><a class="file-l" href="logos/ee-monogram-white.svg">logos/ee-monogram-white.svg</a><a class="file-l" href="logos/ee-registry-plate.svg">logos/ee-registry-plate.svg</a><a class="file-l" href="logos/png/favicon-16.png">logos/png/favicon-16.png</a><a class="file-l" href="logos/png/favicon-180.png">logos/png/favicon-180.png</a><a class="file-l" href="logos/png/favicon-32.png">logos/png/favicon-32.png</a><a class="file-l" href="logos/png/favicon-48.png">logos/png/favicon-48.png</a><a class="file-l" href="logos/png/favicon-512.png">logos/png/favicon-512.png</a><a class="file-l" href="logos/png/monogram-black-128.png">logos/png/monogram-black-128.png</a><a class="file-l" href="logos/png/monogram-black-512.png">logos/png/monogram-black-512.png</a><a class="file-l" href="logos/png/monogram-green-128.png">logos/png/monogram-green-128.png</a><a class="file-l" href="logos/png/monogram-green-512.png">logos/png/monogram-green-512.png</a><a class="file-l" href="logos/png/monogram-white-128.png">logos/png/monogram-white-128.png</a><a class="file-l" href="logos/png/monogram-white-512.png">logos/png/monogram-white-512.png</a><a class="file-l" href="logos/reference/clear-space.png">logos/reference/clear-space.png</a></details>
+        <details><summary><span class="no">02</span><span class="nm">Favicons</span><span class="pth">/brand/favicons/</span><span class="arw">+</span></summary><a class="file-l" href="favicons/ee-favicon.svg">favicons/ee-favicon.svg</a><a class="file-l" href="favicons/favicon-16.png">favicons/favicon-16.png</a><a class="file-l" href="favicons/favicon-180.png">favicons/favicon-180.png</a><a class="file-l" href="favicons/favicon-32.png">favicons/favicon-32.png</a><a class="file-l" href="favicons/favicon-48.png">favicons/favicon-48.png</a><a class="file-l" href="favicons/favicon-512.png">favicons/favicon-512.png</a></details>
+        <details><summary><span class="no">03</span><span class="nm">Social</span><span class="pth">/brand/social/</span><span class="arw">+</span></summary><a class="file-l" href="social/01-board.png">social/01-board.png</a><a class="file-l" href="social/02-board.png">social/02-board.png</a><a class="file-l" href="social/03-board.png">social/03-board.png</a><a class="file-l" href="social/ig-story-1080x1920.png">social/ig-story-1080x1920.png</a><a class="file-l" href="social/og-image-1200x630.png">social/og-image-1200x630.png</a><a class="file-l" href="social/substack-header-1200x300.png">social/substack-header-1200x300.png</a></details>
+        <details><summary><span class="no">04</span><span class="nm">Product covers</span><span class="pth">/brand/covers/</span><span class="arw">+</span></summary><a class="file-l" href="covers/ee-01-chaos-to-calm.jpg">covers/ee-01-chaos-to-calm.jpg</a><a class="file-l" href="covers/ee-02-visual-diary.jpg">covers/ee-02-visual-diary.jpg</a><a class="file-l" href="covers/ee-03-sydney-chrome.jpg">covers/ee-03-sydney-chrome.jpg</a></details>
+        <details><summary><span class="no">05</span><span class="nm">Photography</span><span class="pth">/brand/photography/</span><span class="arw">+</span></summary><a class="file-l" href="photography/01-the-archivist.jpg">photography/01-the-archivist.jpg</a><a class="file-l" href="photography/02-neon-face.jpg">photography/02-neon-face.jpg</a><a class="file-l" href="photography/03-first-light.jpg">photography/03-first-light.jpg</a><a class="file-l" href="photography/04-quiet-streets.jpg">photography/04-quiet-streets.jpg</a><a class="file-l" href="photography/05-after-dark.jpg">photography/05-after-dark.jpg</a><a class="file-l" href="photography/06-neon-grey.jpg">photography/06-neon-grey.jpg</a></details>
         <a href="tokens/ericescapes-brand.css"><span class="no">06</span><span class="nm">Tokens · CSS</span><span class="pth">/brand/tokens/ericescapes-brand.css</span><span class="arw">↗</span></a>
         <a href="tokens/ericescapes-brand.json"><span class="no">07</span><span class="nm">Tokens · JSON</span><span class="pth">/brand/tokens/ericescapes-brand.json</span><span class="arw">↗</span></a>
         <a href="README.md"><span class="no">08</span><span class="nm">Readme for humans + agents</span><span class="pth">/brand/README.md</span><span class="arw">↗</span></a>

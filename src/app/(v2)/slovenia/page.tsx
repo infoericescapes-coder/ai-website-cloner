@@ -4,7 +4,7 @@ import { resolveGalleryMeta } from "@/lib/gallery-meta";
 import { designConfig } from "@/lib/design-config";
 
 export const metadata: Metadata = {
-  title: "Slovenia — ERIC ESCAPES",
+  title: "Slovenia · ERIC ESCAPES",
   description: "Street and travel photography from Slovenia.",
 };
 

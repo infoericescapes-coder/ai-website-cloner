@@ -43,7 +43,7 @@ export default function GearRow({ kicker, name, image, href }: GearRowProps) {
           alt={name}
           fill
           sizes="64px"
-          style={{ objectFit: "contain", padding: 6 }}
+          style={{ objectFit: "cover" }}
         />
       </div>
       <div className="flex flex-1 flex-col" style={{ gap: 5 }}>

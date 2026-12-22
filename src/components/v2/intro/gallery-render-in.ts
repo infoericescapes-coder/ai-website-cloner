@@ -28,8 +28,8 @@ import { renderIns, warmRenderIn, type RenderInTarget } from "./render-in";
 
 const PANEL = "#0B0D0B"; // --ee-panel, the homepage tiles' panel
 
-/** Starts the render-in for every `.ee-frame` photo under `root`; returns stop(). */
-export function startGalleryRenderIn(root: Element): () => void {
+/** Starts the render-in for every photo under `root` (gallery frames unless told otherwise); returns stop(). */
+export function startGalleryRenderIn(root: Element, selector = ".ee-frame"): () => void {
   if (reducedMotion()) return () => {};
   let stop: (() => void) | null = null;
   let r1 = 0;
@@ -37,7 +37,7 @@ export function startGalleryRenderIn(root: Element): () => void {
   r1 = requestAnimationFrame(() => {
     r2 = requestAnimationFrame(() => {
       const targets: RenderInTarget[] = [];
-      root.querySelectorAll(".ee-frame").forEach((frame, index) => {
+      root.querySelectorAll(selector).forEach((frame, index) => {
         const img = frame.querySelector("img");
         const host = img ? img.parentElement : null;
         if (img && host) targets.push({ host, img, index });
@@ -50,7 +50,7 @@ export function startGalleryRenderIn(root: Element): () => void {
           renderIns(targets, {
             seed: 2026,
             panel: (host) => {
-              const bg = getComputedStyle(host.closest(".ee-frame") || host).backgroundColor;
+              const bg = getComputedStyle(host.closest(selector) || host).backgroundColor;
               return bg && bg !== "transparent" && !/rgba\(.*,\s*0\)$/.test(bg) ? bg : PANEL;
             },
             skipUndecoded: true,

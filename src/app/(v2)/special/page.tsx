@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/v2/chrome/Reveal";
 import GearRow from "@/components/v2/GearRow";
+import { GEAR as KIT } from "@/lib/gear";
 import InstaStrip from "@/components/v2/InstaStrip";
 
 /**
@@ -14,7 +15,7 @@ import InstaStrip from "@/components/v2/InstaStrip";
  * free-1's — kept exactly). Only the presentation is re-skinned to v2.
  */
 export const metadata: Metadata = {
-  title: "Special — ERIC ESCAPES",
+  title: "Special · ERIC ESCAPES",
 };
 
 const MUTED = "#8B8F86";
@@ -22,26 +23,8 @@ const TEXT = "#F2EFE6";
 
 const GUMROAD_PRESET_PACK_URL = "https://ericescape.gumroad.com/l/jetyik";
 
-const GEAR = [
-  {
-    kicker: "EDC Camera",
-    name: "Fujifilm X-T5",
-    image: "/images/home/camera-xt5.jpg",
-    href: "https://amzn.to/3GWNkoC",
-  },
-  {
-    kicker: "Establishing Lens",
-    name: "Fujifilm XF 23mm f/2",
-    image: "/images/home/lens-23mm.jpg",
-    href: "https://amzn.to/48wjm6A",
-  },
-  {
-    kicker: "Detail Lens",
-    name: "Fujifilm XF 50mm f/2",
-    image: "/images/home/lens-50f2.jpg",
-    href: "https://amzn.to/47hZT8w",
-  },
-] as const;
+// The everyday three, straight from content/gear.json.
+const GEAR = KIT.filter((g) => ["xt5", "23", "50"].includes(g.id)).map((g) => ({ kicker: g.role, name: g.name, image: g.photo, href: g.buy }));
 
 export default function SpecialPage() {
   return (

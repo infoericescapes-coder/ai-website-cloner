@@ -34,3 +34,18 @@ export const spaceGrotesk = localFont({
   display: "swap",
   preload: false,
 });
+
+/**
+ * IBM Plex Mono: the brand guide's data and label face (Eric's ruling, 4 Dec
+ * 2026: the guide wins over the old site). Self-hosted, latin subset, 15 KB a
+ * weight, never preloaded for the same reason as Space Grotesk above.
+ */
+export const plexMono = localFont({
+  src: [
+    { path: "../../public/fonts/IBMPlexMono-Regular.woff2", weight: "400", style: "normal" },
+    { path: "../../public/fonts/IBMPlexMono-Medium.woff2", weight: "500", style: "normal" },
+  ],
+  variable: "--font-plex-mono",
+  display: "swap",
+  preload: false,
+});

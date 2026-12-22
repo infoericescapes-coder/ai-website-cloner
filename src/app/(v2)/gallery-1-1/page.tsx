@@ -13,7 +13,7 @@ import Reveal from "@/components/v2/chrome/Reveal";
  * re-language'd to v2 (mono kicker, Space Grotesk display, clean photo).
  */
 export const metadata: Metadata = {
-  title: "Gallery 1 — ERIC ESCAPES",
+  title: "Gallery 1 · ERIC ESCAPES",
   description:
     "It all begins with an idea. Maybe you want to launch a business. Maybe you want to turn a hobby into something more.",
   // Placeholder stub with no real gallery content — stays reachable by URL but

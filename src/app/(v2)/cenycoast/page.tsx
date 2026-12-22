@@ -4,7 +4,7 @@ import { resolveGalleryMeta } from "@/lib/gallery-meta";
 import { designConfig } from "@/lib/design-config";
 
 export const metadata: Metadata = {
-  title: "Central Coast — ERIC ESCAPES",
+  title: "Central Coast · ERIC ESCAPES",
   description: "Street and travel photography from the Central Coast, NSW.",
 };
 
