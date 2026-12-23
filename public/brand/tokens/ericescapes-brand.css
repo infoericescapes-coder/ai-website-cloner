@@ -44,7 +44,7 @@
   /* Museum mat: the pale conservation board the photo sits behind. */
   --ee-archive-mat:        #e9e7dc;   /* mat board */
   --ee-archive-mat-ink:    #44473f;   /* letterpressed look name */
-  --ee-archive-mat-dim:    #8a897d;   /* right mark, EE ARCHIVE / SPECIMEN */
+  --ee-archive-mat-dim:    #8a897d;   /* right mark, EE ARCHIVE · SPECIMEN */
 
   /* Accent. See THE GREEN LAW below before using this. */
   --ee-archive-green:      #43d65a;
@@ -100,13 +100,14 @@
    -------------------------------------------------------------------------- */
 :root {
   /* DISPLAY. Space Grotesk. Titles only, uppercase, tight tracking.
-     700 on covers, 400/500/600 on the site shell. Self-hosted woff2 on the
+     700 for titles, on covers and on the site. 500 and 600 for the site's
+     buttons, footer and article headings. Self-hosted woff2 on the
      site (src/lib/fonts.ts). Never centred: titles are left aligned. */
-  --ee-font-display: var(--font-space-grotesk), "Space Grotesk",
+  --ee-font-display: var(--font-space-grotesk, "Space Grotesk"), "Space Grotesk",
                      "Helvetica Neue", Arial, sans-serif;
 
   /* METADATA. IBM Plex Mono. Labels, file
-     numbers, catalogue numbers, captions, conservation stamps, footers.
+     numbers, catalogue numbers, captions, conservation stamps, cover footers.
      Uppercase, wide tracking, 400/500 only. This is the machine voice
      against the human photograph. */
   --ee-font-mono: "IBM Plex Mono", "SF Mono", ui-monospace,
@@ -130,6 +131,12 @@
   --ee-leading-label:      1.5;
   --ee-leading-footer:     1.9;
   --ee-measure:            720px;   /* widest reading column */
+
+  /* SMALLEST LOGO SIZES on screen. Under the monogram's, use the favicon mark. */
+  --ee-min-monogram:       32px;
+  --ee-min-favicon:        16px;
+  --ee-min-lockup:         180px;   /* width */
+  --ee-min-registry-plate: 320px;   /* width */
 
   /* Tracking scale for the mono voice. Wider = quieter and more official. */
   --ee-track-tight:  0.02em;   /* display titles */

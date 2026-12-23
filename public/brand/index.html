@@ -54,6 +54,9 @@
 
   .grid{display:grid;gap:14px}
   @media(max-width:560px){ .annot{text-align:left} }
+  @media(max-width:560px){ .chips{grid-template-columns:1fr 1fr} .cell{padding-left:8px;padding-right:8px} }
+  .cell .plate{max-width:none;margin:0 -30px}
+  .ex{font-family:var(--mono);font-size:.9em;color:var(--ink)}
   @media(min-width:640px){ .g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:1fr 1fr 1fr} }
 
   .cell{border:1px solid var(--hair2);background:var(--desk);padding:22px;display:flex;
@@ -63,7 +66,8 @@
   .cell .cap{font-size:9.5px;letter-spacing:.22em;color:var(--dim);text-transform:uppercase;text-align:center}
   .cell.light .cap{color:var(--matdim)}
 
-  .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .chips{display:grid;gap:10px}
+  @media(min-width:561px){ .chips{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))} }
   .chip{border:1px solid var(--hair2);padding:0 0 10px;overflow:hidden}
   .chip .sw{height:64px}
   .chip .nm{padding:10px 12px 2px;font-size:10px;letter-spacing:.16em;color:var(--sub);text-transform:uppercase}
@@ -161,10 +165,10 @@
       <div class="grid g3">
         <div class="cell"><img src="logos/ee-monogram-white.svg" width="72" height="72" alt="E-bracket monogram, white"><span class="cap">Monogram · white on desk</span></div>
         <div class="cell light"><img src="logos/ee-monogram-black.svg" width="72" height="72" alt="E-bracket monogram, black"><span class="cap">Monogram · black on mat</span></div>
-        <div class="cell"><img src="logos/ee-monogram-green.svg" width="72" height="72" alt="E-bracket monogram, green"><span class="cap">Monogram · green (signal only)</span></div>
+        <div class="cell"><img src="logos/ee-monogram-green.svg" width="72" height="72" alt="E-bracket monogram, green"><span class="cap">Monogram · accent green (signal only)</span></div>
       </div>
       <div class="grid g2" style="margin-top:14px">
-        <div class="cell"><img src="logos/ee-registry-plate.svg" alt="Registry plate lockup"><span class="cap">Registry plate · full lockup</span></div>
+        <div class="cell"><img class="plate" src="logos/ee-registry-plate.svg" width="320" alt="Registry plate lockup"><span class="cap">Registry plate · full lockup</span></div>
         <div class="cell"><img src="logos/reference/clear-space.png" alt="Clear space: one monogram width"><span class="cap">Clear space · 1× monogram width</span></div>
       </div>
       <ul class="dont" style="margin-top:20px">
@@ -177,9 +181,9 @@
         <div><img src="logos/ee-monogram-white.svg" width="32" height="32" alt="Monogram at 32 pixels"><span class="t-tag">Monogram · 32 px · 10 mm</span></div>
         <div><img src="logos/ee-favicon.svg" width="16" height="16" alt="Favicon mark at 16 pixels"><span class="t-tag">Favicon mark · 16 px · 5 mm</span></div>
         <div><img src="logos/ee-lockup-horizontal.svg" width="180" alt="Horizontal lockup at 180 pixels wide"><span class="t-tag">Lockup · 180 px · 40 mm wide</span></div>
-        <div><img class="plate" src="logos/ee-registry-plate.svg" width="320" alt="Registry plate at 320 pixels wide"><span class="t-tag">Registry plate · 320 px · 70 mm wide</span></div>
+        <div><img class="plate" src="logos/ee-registry-plate.svg" width="320" alt="Registry plate at 320 pixels wide"><span class="t-tag">Registry plate · 320 px · 80 mm wide</span></div>
       </div>
-      <p class="lede" style="margin-top:20px">Under 32 px the monogram's lines get too thin to hold. Switch to the favicon mark: same drawing, twice the weight.</p>
+      <p class="lede" style="margin-top:20px">Under 32 px the monogram's lines get too thin to hold. Switch to the favicon mark: same drawing, twice the weight. It sits on its own black tile, so it is for dark surfaces; on a pale one, keep the black monogram at 32 px or more. The print sizes are starting points: test on the real paper.</p>
     </section>
 
     <section>
@@ -226,10 +230,10 @@
           <tr><th scope="row">Small title</th><td>20 to 26 px · Space Grotesk 700</td><td>1.02</td></tr>
           <tr><th scope="row">Body</th><td>16.5 to 17 px · system sans 400</td><td>1.7</td></tr>
           <tr><th scope="row">Labels and captions</th><td>13 px · IBM Plex Mono 400</td><td>1.5</td></tr>
-          <tr><th scope="row">Footer</th><td>12 px · IBM Plex Mono 500</td><td>1.9</td></tr>
+          <tr><th scope="row">Footer</th><td>12 px · Space Grotesk 500</td><td>1.9</td></tr>
         </tbody>
       </table>
-      <p class="lede" style="margin-top:20px">Reading columns stop at 720 px. Covers have their own fixed sizes in the cover spec.</p>
+      <p class="lede" style="margin-top:20px">Reading columns stop at 720 px. Covers have their own fixed sizes.</p>
     </section>
 
     <section>
@@ -259,13 +263,13 @@
         <div class="fr"><div class="ph"><img src="photography/05-after-dark.jpg" alt="Chef in a lit window, Tokyo"></div><div class="cap">After Dark</div></div>
         <div class="fr"><div class="ph"><img src="photography/06-neon-grey.jpg" alt="Shinjuku billboards"></div><div class="cap">Neon &amp; Grey</div></div>
       </div>
-      <p class="note" style="margin-top:16px">One exception to "photos never overlap text": the place names on the homepage tiles sit on the photo, over a dark fade. Nowhere else.</p>
+      <p class="lede" style="margin-top:20px">One exception to "photos never overlap text": the place names on the homepage tiles sit on the photo, over a dark fade. Nowhere else.</p>
     </section>
 
     <section>
       <div class="sec"><span class="no">07</span><h2>Voice</h2></div>
       <p class="lede">Australian, conversational, honest. Short paragraphs. A mate talking over coffee, not a committee. Self-deprecating but confident underneath. Anti-gatekeeping without being angry about it. Published copy never uses em dashes, never uses marketing superlatives, and always grounds ideas in a real place, camera, or moment. The register in one line: <b>"the door, not the destination."</b></p>
-      <p class="note" style="margin-top:16px">Terminal voice · for prompts and status lines only · lowercase, short, always true: "ls hidden", "1 of 6 recovered". A command always sits beside a plain link that says where it goes.</p>
+      <p class="lede" style="margin-top:20px"><b>Terminal voice:</b> for prompts and status lines only. Lowercase, short, always true: <span class="ex">ls hidden</span>, <span class="ex">1 of 6 recovered</span>. A command always sits beside a plain link that says where it goes.</p>
     </section>
 
     <section>
@@ -291,7 +295,7 @@
         <a href="README.md"><span class="no">08</span><span class="nm">Readme for humans + agents</span><span class="pth">/brand/README.md</span><span class="arw">↗</span></a>
         <a href="brand-kit.zip"><span class="no">09</span><span class="nm">Download the kit</span><span class="pth">/brand/brand-kit.zip</span><span class="arw">↗</span></a>
       </nav>
-      <p class="note" style="margin-top:16px">Deep spec for rebuilding any surface: archive-cover-design.md (in the kit README) · Everything on this page is served from www.ericescapes.com/brand/</p>
+      <p class="note" style="margin-top:16px">Cover rules and crop law: in the kit README · Everything on this page is served from www.ericescapes.com/brand/</p>
     </section>
 
     <div class="foot"><span class="l">Eric Escapes</span><span class="r">Archive Envelope / EE-BRAND-00</span></div>

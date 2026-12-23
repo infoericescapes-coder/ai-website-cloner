@@ -1,5 +1,7 @@
 # Eric Escapes Brand Kit
 
+Updated December 2026.
+
 Every Eric Escapes product is a file pulled from an archive, not a boxed product: a dark folder holds
 museum-style window mounts, and the photograph is the artefact the folder merely sleeves.
 Machine-set monospace metadata sits against warm human photography, which is the whole idea: ghost in the machine.
@@ -32,7 +34,7 @@ public/brand/
 │   ├── og-image-1200x630.png     Open Graph card
 │   ├── ig-story-1080x1920.png    Instagram story
 │   ├── substack-header-1200x300.png
-│   └── 01-board.png, 02-board.png, 03-board.png
+│   └── 01-board.png, 02-board.png, 03-board.png   cropped layout references, not for posting
 ├── covers/                       3 jpg, 700x1050, q85
 │   ├── ee-01-chaos-to-calm.jpg   CAT. EE-CTC-01, 2 looks
 │   ├── ee-02-visual-diary.jpg    CAT. EE-VDC-02, 3 looks, free
@@ -83,8 +85,8 @@ artwork: covers, mounts, exports. SITE UI (`--ee-*`) is the ericescapes.com shel
 As small text on a web page it is too dark to read, so use `#8b9085` (`--ee-archive-dim-screen`) there.
 
 **Type roles.** Space Grotesk for titles only, uppercase, tight tracking, always left aligned and never centred.
-IBM Plex Mono for labels, file and catalogue numbers, captions, conservation stamps and footers, uppercase with
-wide tracking at 400/500. Those two are the whole of a cover. The website and documents add one more, for anything
+IBM Plex Mono for labels, file and catalogue numbers, captions, conservation stamps and cover footers, uppercase
+with wide tracking at 400/500. Those two are the whole of a cover. The website and documents add one more, for anything
 read as sentences, the reader's own system font:
 
 ```
@@ -93,7 +95,7 @@ read as sentences, the reader's own system font:
 
 Space Grotesk and IBM Plex Mono are free from Google Fonts. The font files are not in this kit.
 
-**Website sizes.** These mirror `src/app/signal.css`. Covers have their own fixed sizes in the cover spec.
+**Website sizes.** These mirror `src/app/signal.css`. Covers have their own fixed sizes.
 
 | Used for | Phone to desktop | Line height |
 |---|---|---|
@@ -102,7 +104,7 @@ Space Grotesk and IBM Plex Mono are free from Google Fonts. The font files are n
 | Small title | 20 to 26 px, Space Grotesk 700 | 1.02 |
 | Body | 16.5 to 17 px, system sans 400 | 1.7 |
 | Labels and captions | 13 px, IBM Plex Mono 400 | 1.5 |
-| Footer | 12 px, IBM Plex Mono 500 | 1.9 |
+| Footer | 12 px, Space Grotesk 500 | 1.9 |
 
 Reading columns stop at 720 px.
 
@@ -113,6 +115,19 @@ must be the only saturated, living element on the page.
 
 **No text over a photo.** Captions live on the mat, never on the image. One exception: the place names on the
 homepage tiles sit on the photo, over a dark fade. Nowhere else.
+
+**The vocabulary.** Five elements build every surface. Use two or three, never all five at once.
+
+- Folder tab: slanted right edge, names the file
+- Corner brackets: frame a panel like a viewfinder
+- Specimen mat: pale border `#e9e7dc`, caption printed on the mat
+- Catalogue numbers: `FILE · EE-nn` and `CAT. EE-XXX-nn`
+- Conservation stamps: "Conservation copy", "Do not discard"
+
+**Voice.** Australian, conversational, honest. Short paragraphs. A mate talking over coffee, not a committee.
+Self-deprecating but confident underneath. Anti-gatekeeping without being angry about it. Never marketing
+superlatives; always ground an idea in a real place, camera or moment. The register in one line: "the door, not
+the destination."
 
 **Terminal voice.** For prompts and status lines only. Lowercase, short, always true: `ls hidden`,
 `1 of 6 recovered`. A command always sits beside a plain link that says where it goes.
@@ -125,38 +140,42 @@ looking at, never play sound until it is asked for, and with reduced motion show
 **Em dash ban.** No em dashes in published copy. Use colons, commas, semicolons or separate sentences.
 Australian English spelling throughout: favourite, colour, realised, organised.
 
-**Catalogue numbering.** Tab reads `FILE / EE-nn`, incrementing per release. Header right reads
+**Catalogue numbering.** Tab reads `FILE · EE-nn`, incrementing per release. Header right reads
 `CAT. EE-{PRODUCT INITIALS}-nn`, for example Chaos to Calm becomes `CAT. EE-CTC-01`. Footer right reads
 `ARCHIVE ENVELOPE / EE-nn`. Used so far: EE-01 Chaos to Calm, EE-02 Visual Diary, EE-03 Sydney Chrome,
 EE-04 Simple Social. The kit holds covers for the first three.
 
 ## Using the marks
 
+- Never rotate, skew, outline, or add effects to any mark
+- Never recolour beyond the three colourways: white, black and accent green
+- Never set the monogram over a photograph's subject
+
 **Clear space.** One monogram width on every side of the mark. See `logos/reference/clear-space.png`.
 
 **Smallest sizes.** Under 32 px the monogram's lines get too thin to hold. Switch to the favicon mark: same drawing,
-twice the weight.
+twice the weight. It sits on its own black tile, so it is for dark surfaces; on a pale one, keep the black monogram
+at 32 px or more. The print sizes are starting points: test on the real paper.
 
 | Mark | Screen | Print |
 |---|---|---|
 | Monogram | 32 px | 10 mm |
 | Favicon mark | 16 px | 5 mm |
 | Horizontal lockup | 180 px wide | 40 mm wide |
-| Registry plate | 320 px wide | 70 mm wide |
+| Registry plate | 320 px wide | 80 mm wide |
 
 **Colours in the files.** The logo files carry the site palette (`#F2EFE6`, `#050605`, `#5FB53C`). Use them as they
 are. The lettering in the lockup and the registry plate is drawn as shapes, so neither needs a font.
 
 ---
 
-## Deep spec
+## Covers
 
-Full cover system, canvas geometry, folder frame coordinates and mount layout live in
-`archive-cover-design.md` (Design Folder, Digital Products Refined / Import Designs).
-Locked by Eric on 12 July 2026. The two sections below are copied from it verbatim, because they are the
-sections that get broken most often.
+The full cover layout, with canvas coordinates and mount positions, is in `archive-cover-design.md`. That file is not
+in this kit: ask Eric for it before building a cover. It was locked on 12 July 2026. The two sections below come from
+it, because they get broken most often, and they apply to covers.
 
-### Rules
+### Cover rules
 
 - Photography must be the only saturated, living element; folder and desk stay near-black and quiet
 - **No photo over text, ever.** Captions live on the mat, never on the image

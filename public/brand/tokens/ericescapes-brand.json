@@ -18,7 +18,7 @@
     "mat": {
       "board": { "$type": "color", "$value": "#e9e7dc", "$description": "Museum conservation mat" },
       "ink": { "$type": "color", "$value": "#44473f", "$description": "Letterpressed look name on the mat" },
-      "dim": { "$type": "color", "$value": "#8a897d", "$description": "Right mark, EE ARCHIVE / SPECIMEN" }
+      "dim": { "$type": "color", "$value": "#8a897d", "$description": "Right mark, EE ARCHIVE · SPECIMEN" }
     },
     "accent": {
       "green": { "$type": "color", "$value": "#43d65a", "$description": "Bound by the green law. At most two roles per surface. On a cover those roles are fixed: payline rule and payload text." }
@@ -72,12 +72,12 @@
       "display": {
         "$type": "fontFamily",
         "$value": ["Space Grotesk", "Helvetica Neue", "Arial", "sans-serif"],
-        "$description": "Titles only, uppercase, tight tracking. 700 on covers, 400/500/600 on the site shell. Self-hosted woff2 on the site. Titles are left aligned, never centred."
+        "$description": "Titles only, uppercase, tight tracking. 700 for titles, on covers and on the site. 500 and 600 for the site's buttons, footer and article headings. Self-hosted woff2 on the site. Titles are left aligned, never centred."
       },
       "mono": {
         "$type": "fontFamily",
         "$value": ["IBM Plex Mono", "SF Mono", "ui-monospace", "Menlo", "Consolas", "monospace"],
-        "$description": "Labels, file and catalogue numbers, captions, conservation stamps, footers. Uppercase, wide tracking, 400/500 only. The machine voice against the human photograph."
+        "$description": "Labels, file and catalogue numbers, captions, conservation stamps, cover footers. Uppercase, wide tracking, 400/500 only. The machine voice against the human photograph."
       },
       "body": {
         "$type": "fontFamily",
@@ -122,7 +122,7 @@
   },
   "mark": {
     "$description": "Smallest screen sizes. Print equivalents are in README.md.",
-    "min-monogram": { "$type": "dimension", "$value": "32px", "$description": "Below this use the favicon mark" },
+    "min-monogram": { "$type": "dimension", "$value": "32px", "$description": "Below this use the favicon mark, on dark surfaces only" },
     "min-favicon": { "$type": "dimension", "$value": "16px" },
     "min-lockup-width": { "$type": "dimension", "$value": "180px" },
     "min-registry-plate-width": { "$type": "dimension", "$value": "320px" }
@@ -133,7 +133,10 @@
     "no-text-over-photo": { "$type": "string", "$value": "No text over a photo. Captions live on the mat, never on the image. One exception: the place names on the homepage tiles, over a dark fade." },
     "no-ornament": { "$type": "string", "$value": "No 3D boxes, spines, rotation on mounts, icons, emoji or rounded accent cards." },
     "em-dash-ban": { "$type": "string", "$value": "No em dashes in published copy. Use colons, commas, semicolons or separate sentences." },
-    "catalogue-numbering": { "$type": "string", "$value": "Tab is FILE / EE-nn. Header right is CAT. EE-{PRODUCT INITIALS}-nn. Footer right is ARCHIVE ENVELOPE / EE-nn." },
+    "catalogue-numbering": { "$type": "string", "$value": "Tab is FILE · EE-nn. Header right is CAT. EE-{PRODUCT INITIALS}-nn. Footer right is ARCHIVE ENVELOPE / EE-nn." },
+    "marks": { "$type": "string", "$value": "Never rotate, skew, outline or add effects to a mark. Never recolour beyond white, black and accent green. Never set the monogram over a photograph's subject." },
+    "vocabulary": { "$type": "string", "$value": "Five elements: folder tab, corner brackets, specimen mat, catalogue numbers, conservation stamps. Use two or three on a surface, never all five." },
+    "voice": { "$type": "string", "$value": "Australian, conversational, honest. Short paragraphs. Self-deprecating but confident underneath. No marketing superlatives. Ground every idea in a real place, camera or moment." },
     "terminal-voice": { "$type": "string", "$value": "For prompts and status lines only. Lowercase, short, always true. A command always sits beside a plain link that says where it goes." },
     "motion": { "$type": "string", "$value": "Motion is a photo arriving, never decoration on top of one. Never loop an effect over a photo someone is looking at, never play sound until it is asked for, and with reduced motion show the finished photo straight away." }
   }

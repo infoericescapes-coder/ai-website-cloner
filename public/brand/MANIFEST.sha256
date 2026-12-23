@@ -1,4 +1,4 @@
-04c03ede6836e5f95e5da4e4814050397b348de8b40e56eef6c00caf37a4dd44  ./README.md
+6705ab377243ae7e442c8bba86f7c63e43250aa615c08a582cbf40cbf8d23e43  ./README.md
 6dd1f4aadaee5685f397bd5b6b59c3c3bbf16e6cc0bdcf40e878374feb6e1839  ./covers/ee-01-chaos-to-calm.jpg
 b1017d4101382b4be3819b2c7aa954d6fbb30a33785f90dcdd8a6777108c3167  ./covers/ee-02-visual-diary.jpg
 1a88e5b5eb72dbb0c61d99ae6891dc11416f513e4cfab12fb36174f5aecd3f1c  ./covers/ee-03-sydney-chrome.jpg
@@ -13,7 +13,7 @@ a073a732602de9d91b7e8e20545dfaea1565628a1b30040f49d7032148b61bb1  ./favicons/fav
 096c44ee3602f13db3b7a5d33bd71a2324f1fbbc9ee8619e57b4231198791a6c  ./logos/ee-monogram-black.svg
 5bb40deb11f79e536f6c5fd684147fb16a2903b10dfbe801a2920dfbeb41868d  ./logos/ee-monogram-green.svg
 7ca05237a29dd21588212111bbf672c5e357f5a53069726d0b7b5914bbdf4b9a  ./logos/ee-monogram-white.svg
-c049aa1d509b829c88e233556dd729f661ee13d8fa570cbde1402030bd4435df  ./logos/ee-registry-plate.svg
+337ad64c63ab5e0ba38f7ea8e7d06dbddaacc4ca1120f2b7b2cf961a6b1b23af  ./logos/ee-registry-plate.svg
 231bb5879ae5efee47566c0c73e4bdd456ed216ab96a80fcf78466fb4b6ab502  ./logos/png/favicon-16.png
 6aef5f02d81e765d2bcbde6ab9a30c56cb402d464c97222c078f73c070391590  ./logos/png/favicon-180.png
 ef59fb37f29cad19b1ab9d87dfb146b2a7ec6bc0cd077640710b58706ceba2b7  ./logos/png/favicon-32.png
@@ -38,5 +38,5 @@ a47d14f4e173b3a002450f877eb3589664012e8011af242bdb1b385b485d08e6  ./social/03-bo
 ccca22cf8ceadc38d7318a7188e28c8826bfb1b06ba32465235fcf22b8fe812e  ./social/ig-story-1080x1920.png
 c55f2be8f11a03e0af915a3a6689380baf0d76d924658d047f4f967b39b95666  ./social/og-image-1200x630.png
 226fe32ca3ccd522d25625b2253fd59acadb00c61f2fff4222b239c81d8e6c30  ./social/substack-header-1200x300.png
-1dda846d4313d6348530939ddef32b540d75900f980e9d51295670f899546467  ./tokens/ericescapes-brand.css
-64e463f7ff30a724b319c95e86449aee8e60ef53f578f9ce0e5887499e648b24  ./tokens/ericescapes-brand.json
+90f36db07187a7f253a162394c7c7ca02150f4f02aef3639c2cd13a2d9a34890  ./tokens/ericescapes-brand.css
+34e69cdf87cdaa4b2372415b5de7efdf142b70d786e7ffafecc74a5938b78cb5  ./tokens/ericescapes-brand.json
