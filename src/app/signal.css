@@ -27,6 +27,11 @@
 .eg-h3 { font-size: clamp(20px, 2vw, 26px); }
 .eg-m, .eg-page .eg-m { margin: 0; font: 400 13px/1.5 var(--eg-mono); letter-spacing: 0.02em; color: var(--eg-dim); }
 .eg-m b { font-weight: 400; color: var(--ee-text); }
+/* preset pages: reading text and titles set to the brand guide */
+.eg-read { font-family: var(--eg-text); font-size: 17px; line-height: 1.7; }
+.eg-pack-h { letter-spacing: 0.02em; }
+@media (min-width: 768px) { h1.eg-pack-h { flex: 1; } }
+@media (max-width: 760px) { .eg-read { font-size: 16.5px; } }
 .eg-wrap { max-width: 1560px; margin: 0 auto; padding-left: var(--eg-g); padding-right: var(--eg-g); }
 .eg-top { padding-top: clamp(28px, 4vw, 60px); }
 .eg-sec { padding-top: clamp(56px, 8vw, 100px); }
@@ -50,7 +55,7 @@
 .eg-nav { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: clamp(14px, 2.4vw, 34px); height: 60px; padding: 0 var(--eg-g); background: rgba(5, 6, 5, 0.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--eg-line); }
 .eg-logo { display: flex; align-items: center; min-height: 44px; margin-right: auto; font: 700 14px/1 var(--eg-disp); letter-spacing: 0.14em; white-space: nowrap; color: var(--ee-text); }
 .eg-logo > span { display: flex; align-items: center; gap: 11px; }
-.eg-logo svg { width: 28px; height: 28px; flex: none; stroke: var(--ee-text); transition: stroke 0.12s; }
+.eg-logo svg { width: 32px; height: 32px; flex: none; stroke: var(--ee-text); transition: stroke 0.12s; }
 .eg-logo:hover svg { stroke: var(--ee-accent); }
 .eg-nav a.eg-l, .eg-nav button { display: inline-flex; align-items: center; min-height: 44px; font: 400 14px/1 var(--eg-mono); color: var(--eg-dim); white-space: nowrap; transition: color 0.12s; }
 .eg-nav a.eg-l:hover, .eg-nav button:hover { color: var(--ee-text); }

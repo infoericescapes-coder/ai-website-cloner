@@ -131,7 +131,7 @@
   },
   "rules": {
     "$description": "Non-negotiable usage law. Read these before shipping any surface.",
-    "green-law": { "$type": "string", "$value": "Green appears in at most two roles per surface, never a third. On an archive cover the two roles are fixed: the payline rule and the payload text. Photography must be the only saturated, living element." },
+    "green-law": { "$type": "string", "$value": "Green appears in at most two roles per surface, never a third. On an archive cover the two roles are fixed: the payline rule and the payload text. On the website the two roles are the main button and live signals, like the blinking dot. Four more things keep their green there: the footer icons, terminal prompts, the line under the current menu item or tab, and hover effects. Photography must be the only saturated, living element." },
     "no-text-over-photo": { "$type": "string", "$value": "No text over a photo. Captions live on the mat, never on the image. One exception: the place names on the homepage tiles, over a dark fade." },
     "no-ornament": { "$type": "string", "$value": "No 3D boxes, spines, rotation on mounts, icons, emoji or rounded accent cards." },
     "em-dash-ban": { "$type": "string", "$value": "No em dashes in published copy. Use colons, commas, semicolons or separate sentences." },

@@ -11,7 +11,7 @@
      to system stacks so the shadcn font-sans / font-mono utilities stay valid;
      no v2 surface consumes them (v2 text is Space Grotesk via .ee-root). */
   --font-sans: ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-heading: ui-sans-serif, system-ui, sans-serif;
   --font-body: ui-sans-serif, system-ui, sans-serif;
   --font-nav: ui-sans-serif, system-ui, sans-serif;
@@ -634,7 +634,7 @@
 }
 @media (min-width: 768px) {
   .ee-hero-statement {
-    font-size: 44px;
+    font-size: clamp(38px, 3.9vw, 60px);
   }
   .ee-tile-name {
     font-size: 44px;

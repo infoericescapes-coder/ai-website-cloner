@@ -116,6 +116,10 @@ roles are fixed by the spec: the payline rule and the payload text. If a third g
 first two was decoration and belongs in `--ee-muted` or a hairline. The reason is the whole brand: photography
 must be the only saturated, living element on the page.
 
+On the website the two roles are the main button and live signals, like the blinking dot. Four more things keep
+their green there: the footer icons, terminal prompts, the line under the current menu item or tab, and hover
+effects.
+
 **No text over a photo.** Captions live on the mat, never on the image. One exception: the place names on the
 homepage tiles sit on the photo, over a dark fade. Nowhere else.
 

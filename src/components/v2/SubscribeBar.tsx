@@ -85,8 +85,7 @@ export default function SubscribeBar() {
           <span
             style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.24em", color: "var(--ee-text)" }}
           >
-            JOURNAL UPDATES{" "}
-            <span style={{ color: "var(--ee-accent)" }}>+ FREE PRESET PACK</span>
+            JOURNAL UPDATES + FREE PRESET PACK
           </span>
           <span
             style={{ fontSize: 12.5, letterSpacing: "0.06em", lineHeight: 1.75, color: "var(--ee-muted)" }}

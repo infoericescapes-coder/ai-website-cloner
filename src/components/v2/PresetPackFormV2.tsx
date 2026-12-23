@@ -144,9 +144,9 @@ export default function PresetPackFormV2() {
           style={{
             marginTop: 6,
             gap: 9,
-            fontSize: 12,
+            fontSize: 16,
             fontWeight: 600,
-            letterSpacing: "0.22em",
+            letterSpacing: "0.02em",
             color: "var(--ee-accent)",
             background: "transparent",
             border: "none",
@@ -155,7 +155,7 @@ export default function PresetPackFormV2() {
             transition: "filter 120ms ease",
           }}
         >
-          GET THE PRESETS →
+          Get the presets →
         </button>
       </form>
     </>

@@ -82,10 +82,11 @@ export default function Home() {
             position: "relative",
             zIndex: 1,
             marginTop: 12,
-            fontWeight: 500,
-            lineHeight: 1.16,
-            letterSpacing: "-0.015em",
-            maxWidth: 920,
+            fontWeight: 700,
+            lineHeight: 1.04,
+            letterSpacing: "0.02em",
+            textTransform: "uppercase",
+            maxWidth: 720,
             textWrap: "pretty",
           }}
         >
@@ -116,7 +117,7 @@ export default function Home() {
             font: "400 13px/1 var(--eg-mono)",
           }}
         >
-          <span style={{ color: "var(--ee-accent)" }}>001</span>
+          <span style={{ color: "var(--eg-dim)" }}>001</span>
           <span className="flex items-center" style={{ gap: 8 }} aria-hidden>
             {[0.35, 0.18, 0.18, 0.18].map((a, i) => (
               <span

@@ -159,9 +159,11 @@
    (58 x 4px) and the payload text next to it. That is the entire green budget
    for the piece.
 
-   On a site surface pick two and stop, for example accent links plus the live
-   dot. If a third green thing appears, one of the first two was decorative and
-   should be --ee-muted or a hairline instead.
+   On the website the two roles are the main button and live signals, like the
+   blinking dot. Four more things keep their green there: the footer icons,
+   terminal prompts, the line under the current menu item or tab, and hover
+   effects. If anything else turns green, make it --ee-muted, --ee-label or a
+   hairline instead.
 
    The reason is the whole brand: photography must be the only saturated,
    living element on the page. Green is a system signal, not decoration. The

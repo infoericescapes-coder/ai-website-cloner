@@ -176,15 +176,7 @@ function ArchiveBanner({ file, cat }: { file: string; cat: string }) {
         }}
       >
         <span
-          style={{
-            fontFamily: MONO,
-            fontSize: 10,
-            letterSpacing: "0.26em",
-            textTransform: "uppercase",
-            color: "rgba(242,239,230,0.6)",
-            whiteSpace: "nowrap",
-          }}
-        >
+          style={{ fontFamily: MONO, fontSize: 12, letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(242,239,230,0.6)", whiteSpace: "nowrap" }}>
           {file}
         </span>
       </div>
@@ -201,25 +193,11 @@ function ArchiveBanner({ file, cat }: { file: string; cat: string }) {
         }}
       >
         <span
-          style={{
-            fontFamily: MONO,
-            fontSize: 10.5,
-            letterSpacing: "0.24em",
-            textTransform: "uppercase",
-            color: MUTED,
-          }}
-        >
+          style={{ fontFamily: MONO, fontSize: 12, letterSpacing: "0.2em", textTransform: "uppercase", color: MUTED }}>
           Eric Escapes Archive
         </span>
         <span
-          style={{
-            fontFamily: MONO,
-            fontSize: 10.5,
-            letterSpacing: "0.2em",
-            textTransform: "uppercase",
-            color: DIM,
-          }}
-        >
+          style={{ fontFamily: MONO, fontSize: 12, letterSpacing: "0.2em", textTransform: "uppercase", color: DIM }}>
           {cat}
         </span>
       </div>
@@ -242,25 +220,11 @@ function ArchiveEnvelope({ envelope }: { envelope: string }) {
         }}
       >
         <span
-          style={{
-            fontFamily: MONO,
-            fontSize: 10.5,
-            letterSpacing: "0.2em",
-            textTransform: "uppercase",
-            color: MUTED,
-          }}
-        >
+          style={{ fontFamily: MONO, fontSize: 12, letterSpacing: "0.2em", textTransform: "uppercase", color: MUTED }}>
           Eric Escapes
         </span>
         <span
-          style={{
-            fontFamily: MONO,
-            fontSize: 10.5,
-            letterSpacing: "0.2em",
-            textTransform: "uppercase",
-            color: DIM,
-          }}
-        >
+          style={{ fontFamily: MONO, fontSize: 12, letterSpacing: "0.2em", textTransform: "uppercase", color: DIM }}>
           {envelope}
         </span>
       </div>
@@ -271,8 +235,8 @@ function ArchiveEnvelope({ envelope }: { envelope: string }) {
 /** Before/after pair — text-column width (Eric override), clean images. */
 function BeforeAfter({ look }: { look: Look }) {
   const cells = [
-    { label: "BEFORE", img: look.before, accent: false },
-    { label: "AFTER", img: look.after, accent: true },
+    { label: "Before", img: look.before, accent: false },
+    { label: "After", img: look.after, accent: true },
   ] as const;
   return (
     <div style={{ marginTop: 36 }}>
@@ -288,34 +252,15 @@ function BeforeAfter({ look }: { look: Look }) {
                 style={{ objectFit: "cover", objectPosition: look.objectPosition }}
               />
             </div>
-            <span
-              style={{
-                position: "absolute",
-                top: 14,
-                left: 14,
-                fontSize: 12,
-                letterSpacing: "0.14em",
-                padding: "5px 10px",
-                background: "#050605",
-                color: "var(--ee-text)",
-              }}
-            >
+            <span className="eg-m"
+              style={{ position: "absolute", top: 14, left: 14, padding: "5px 10px", background: "#050605", color: "var(--ee-text)" }}>
               {cell.label}
             </span>
           </div>
         ))}
       </div>
-      <p
-        style={{
-          marginTop: 13,
-          marginBottom: 0,
-          textAlign: "center",
-          fontSize: 11,
-          letterSpacing: "0.18em",
-          textTransform: "uppercase",
-          color: MUTED,
-        }}
-      >
+      <p className="eg-m"
+        style={{ marginTop: 13, marginBottom: 0, textAlign: "center" }}>
         {look.caption}
       </p>
     </div>
@@ -330,72 +275,29 @@ export default function VisualDiaryPage() {
         <Reveal>
           <Link
             href="/store"
-            className="ee-artnav-back"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              minHeight: 44,
-              fontSize: 11.5,
-              letterSpacing: "0.16em",
-              textTransform: "uppercase",
-              color: MUTED,
-              textDecoration: "none",
-              transition: "color 120ms ease",
-            }}
-          >
+            className="eg-m ee-artnav-back"
+            style={{ display: "inline-flex", alignItems: "center", minHeight: 44, textDecoration: "none", transition: "color 120ms ease" }}>
             ← Shop
           </Link>
 
           {/* Archive banner — frames the title. */}
           <ArchiveBanner file="FILE · EE-02" cat="CAT. EE-VDC-02" />
 
-          <div
-            style={{
-              marginTop: 26,
-              fontSize: 12,
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
-              color: MUTED,
-            }}
-          >
+          <div className="eg-m"
+            style={{ marginTop: 26 }}>
             Lightroom preset pack · 3 looks · free
           </div>
 
           <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "flex-start",
-              gap: 24,
-              flexWrap: "wrap",
-              marginTop: 18,
-            }}
+            className="flex flex-wrap items-start justify-between md:flex-nowrap" style={{ gap: 24, marginTop: 18 }}
           >
-            <h1
-              className="text-[34px] md:text-[56px]"
-              style={{
-                margin: 0,
-                fontWeight: 600,
-                lineHeight: 1.02,
-                letterSpacing: "-0.01em",
-                maxWidth: "12ch",
-              }}
-            >
+            <h1 className="eg-h1 eg-pack-h"
+              style={{ margin: 0, maxWidth: "12em" }}>
               Visual Diary Collection
             </h1>
             <span
               className="text-left md:text-right"
-              style={{
-                fontFamily: MONO,
-                fontSize: 10,
-                letterSpacing: "0.22em",
-                textTransform: "uppercase",
-                color: DIM,
-                lineHeight: 2.1,
-                whiteSpace: "nowrap",
-                paddingTop: 6,
-              }}
-            >
+              style={{ fontFamily: MONO, fontSize: 12, letterSpacing: "0.2em", textTransform: "uppercase", color: DIM, lineHeight: 2.1, whiteSpace: "nowrap", paddingTop: 6 }}>
               Conservation copy
               <br />
               Free release
@@ -404,26 +306,12 @@ export default function VisualDiaryPage() {
             </span>
           </div>
 
-          <p
-            style={{
-              margin: "26px 0 0",
-              fontSize: 17.5,
-              lineHeight: 1.75,
-              color: INK,
-              maxWidth: "62ch",
-            }}
-          >
+          <p className="eg-read"
+            style={{ margin: "26px 0 0", color: INK, maxWidth: "62ch" }}>
             Three looks, built around light. Free.
           </p>
-          <p
-            style={{
-              margin: "14px 0 0",
-              fontSize: 17.5,
-              lineHeight: 1.75,
-              color: MUTED,
-              maxWidth: "62ch",
-            }}
-          >
+          <p className="eg-read"
+            style={{ margin: "14px 0 0", color: MUTED, maxWidth: "62ch" }}>
             The three presets I keep coming back to. Soft, honest, a touch of
             grain. The everyday looks, not the show-off ones. Each one came out
             of a real place.
@@ -443,25 +331,11 @@ export default function VisualDiaryPage() {
             paddingBottom: 14,
           }}
         >
-          <span
-            style={{
-              fontSize: 12,
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
-              color: MUTED,
-            }}
-          >
+          <span className="eg-m">
             See the difference
           </span>
           <span
-            className="hidden md:inline"
-            style={{
-              fontSize: 11,
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
-              color: MUTED,
-            }}
-          >
+            className="eg-m hidden md:inline">
             Drag nothing, just look
           </span>
         </Reveal>
@@ -480,27 +354,13 @@ export default function VisualDiaryPage() {
                 flexWrap: "wrap",
               }}
             >
-              <h2 style={{ margin: 0, fontSize: 24, fontWeight: 500 }}>{look.name}</h2>
-              <span
-                style={{
-                  fontSize: 11.5,
-                  letterSpacing: "0.16em",
-                  textTransform: "uppercase",
-                  color: "var(--ee-accent)",
-                }}
-              >
+              <h2 className="eg-h2 eg-pack-h" style={{ margin: 0 }}>{look.name}</h2>
+              <span className="eg-m">
                 {look.tag}
               </span>
             </div>
-            <p
-              style={{
-                margin: "16px 0 0",
-                fontSize: 16,
-                lineHeight: 1.7,
-                color: MUTED,
-                maxWidth: "66ch",
-              }}
-            >
+            <p className="eg-read"
+              style={{ margin: "16px 0 0", color: MUTED, maxWidth: "66ch" }}>
               {look.description}
             </p>
             {/* Text-column-width before/after (Eric override: never wide) */}
@@ -525,14 +385,7 @@ export default function VisualDiaryPage() {
             <Bracket corner="bl" />
             <Bracket corner="br" />
 
-            <div
-              style={{
-                fontSize: 12,
-                letterSpacing: "0.18em",
-                textTransform: "uppercase",
-                color: MUTED,
-              }}
-            >
+            <div className="eg-m">
               The pack · 3 presets
             </div>
 
@@ -546,30 +399,17 @@ export default function VisualDiaryPage() {
                 flexWrap: "wrap",
               }}
             >
-              <h2
-                style={{
-                  margin: 0,
-                  fontSize: 34,
-                  fontWeight: 600,
-                  letterSpacing: "-0.01em",
-                }}
-              >
+              <h2 className="eg-h2 eg-pack-h"
+                style={{ margin: 0 }}>
                 Visual Diary Collection
               </h2>
-              <span style={{ fontSize: 14, letterSpacing: "0.08em", color: INK }}>
-                3 LOOKS · <span style={{ color: "var(--ee-accent)" }}>FREE</span>
+              <span className="eg-m" style={{ color: INK }}>
+                3 looks · free
               </span>
             </div>
 
-            <p
-              style={{
-                margin: "22px 0 0",
-                fontSize: 16,
-                lineHeight: 1.7,
-                color: INK,
-                maxWidth: "64ch",
-              }}
-            >
+            <p className="eg-read"
+              style={{ margin: "22px 0 0", color: INK, maxWidth: "64ch" }}>
               Three presets, on me. Drop your email and they land in your inbox.
               They are a starting point, not a one-tap miracle. Set your exposure
               first, then let the look do the rest.
@@ -588,37 +428,23 @@ export default function VisualDiaryPage() {
                   key={bullet}
                   style={{ display: "flex", gap: 12, alignItems: "baseline" }}
                 >
-                  <span style={{ color: "var(--ee-accent)", fontSize: 11 }}>→</span>
-                  <span style={{ fontSize: 15, color: INK }}>{bullet}</span>
+                  <span style={{ color: MUTED, fontSize: 13 }} aria-hidden>→</span>
+                  <span className="eg-read" style={{ color: INK }}>{bullet}</span>
                 </div>
               ))}
             </div>
 
             {/* Send-me-the-pack capture (MailerLite → Gumroad delivery). */}
-            <div
-              style={{
-                marginTop: 34,
-                fontSize: 12,
-                letterSpacing: "0.2em",
-                textTransform: "uppercase",
-                color: MUTED,
-              }}
-            >
+            <div className="eg-m"
+              style={{ marginTop: 34 }}>
               Send me the pack
             </div>
             <div style={{ marginTop: 18, maxWidth: 420 }}>
               <PresetPackFormV2 />
             </div>
 
-            <p
-              style={{
-                margin: "26px 0 0",
-                fontSize: 11.5,
-                letterSpacing: "0.1em",
-                lineHeight: 1.7,
-                color: MUTED,
-              }}
-            >
+            <p className="eg-read"
+              style={{ margin: "26px 0 0", color: MUTED }}>
               No thanks? No worries. Have a look around first. Works with
               Lightroom Classic, Lightroom CC desktop, and Lightroom Mobile.
               Built for RAW, fine on any camera brand.
@@ -630,42 +456,20 @@ export default function VisualDiaryPage() {
       {/* ── 5. About these ──────────────────────────────────────────────── */}
       <Column style={{ marginTop: 76 }}>
         <Reveal>
-          <div
-            style={{
-              fontSize: 12,
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
-              color: MUTED,
-              borderBottom: HAIRLINE,
-              paddingBottom: 14,
-            }}
-          >
+          <div className="eg-m"
+            style={{ borderBottom: HAIRLINE, paddingBottom: 14 }}>
             About these
           </div>
-          <p
-            style={{
-              margin: "24px 0 0",
-              fontSize: 16.5,
-              lineHeight: 1.75,
-              color: INK,
-              maxWidth: "66ch",
-            }}
-          >
+          <p className="eg-read"
+            style={{ margin: "24px 0 0", color: INK, maxWidth: "66ch" }}>
             I am a street and travel photographer based in Sydney. I shoot Fuji
             mostly, Sony occasionally, a Ricoh in the pocket, sometimes just the
             phone. These three started as adjustments I kept making without
             thinking, the same moves on the same kinds of light, until they
             settled into looks worth keeping.
           </p>
-          <p
-            style={{
-              margin: "14px 0 0",
-              fontSize: 16.5,
-              lineHeight: 1.75,
-              color: MUTED,
-              maxWidth: "66ch",
-            }}
-          >
+          <p className="eg-read"
+            style={{ margin: "14px 0 0", color: MUTED, maxWidth: "66ch" }}>
             They are a starting point. The whole idea is that you make them
             yours.
           </p>
@@ -675,16 +479,8 @@ export default function VisualDiaryPage() {
       {/* ── 6. FAQ ──────────────────────────────────────────────────────── */}
       <Column style={{ marginTop: 76, paddingBottom: 120 }}>
         <Reveal>
-          <div
-            style={{
-              fontSize: 12,
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
-              color: MUTED,
-              borderBottom: HAIRLINE,
-              paddingBottom: 14,
-            }}
-          >
+          <div className="eg-m"
+            style={{ borderBottom: HAIRLINE, paddingBottom: 14 }}>
             A few questions
           </div>
 
@@ -696,35 +492,20 @@ export default function VisualDiaryPage() {
                 borderBottom: "1px solid rgba(242,239,230,0.09)",
               }}
             >
-              <h3 style={{ margin: 0, fontSize: 18, fontWeight: 500 }}>{item.q}</h3>
-              <p
-                style={{
-                  margin: "12px 0 0",
-                  fontSize: 15.5,
-                  lineHeight: 1.7,
-                  color: MUTED,
-                  maxWidth: "66ch",
-                }}
-              >
+              <h3 style={{ margin: 0, fontSize: 20, fontWeight: 600, lineHeight: 1.3 }}>{item.q}</h3>
+              <p className="eg-read"
+                style={{ margin: "12px 0 0", color: MUTED, maxWidth: "66ch" }}>
                 {item.a}
               </p>
             </div>
           ))}
 
-          <p
-            style={{
-              margin: "30px 0 0",
-              fontSize: 11.5,
-              letterSpacing: "0.16em",
-              textTransform: "uppercase",
-              color: MUTED,
-            }}
-          >
+          <p className="eg-m"
+            style={{ margin: "30px 0 0" }}>
             Questions?{" "}
             <a
               href="mailto:info.ericescapes@gmail.com"
-              className="transition-[filter] duration-[120ms] hover:brightness-[1.4]"
-              style={{ color: "var(--ee-accent)", textDecoration: "none" }}
+              className="eg-link"
             >
               info.ericescapes@gmail.com ↗
             </a>
