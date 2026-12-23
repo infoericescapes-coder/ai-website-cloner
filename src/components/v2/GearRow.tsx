@@ -47,21 +47,14 @@ export default function GearRow({ kicker, name, image, href }: GearRowProps) {
         />
       </div>
       <div className="flex flex-1 flex-col" style={{ gap: 5 }}>
-        <span
-          style={{
-            fontSize: 10.5,
-            letterSpacing: "0.16em",
-            textTransform: "uppercase",
-            color: "var(--ee-muted)",
-          }}
-        >
+        <span className="eg-m">
           {kicker}
         </span>
         <span
           className="transition-opacity duration-[120ms] group-hover:opacity-70"
           style={{
-            fontSize: 14,
-            fontWeight: 500,
+            fontSize: 17,
+            fontWeight: 600,
             letterSpacing: "0.01em",
             color: "var(--ee-text)",
           }}
@@ -69,7 +62,10 @@ export default function GearRow({ kicker, name, image, href }: GearRowProps) {
           {name}
         </span>
       </div>
-      <span aria-hidden style={{ flexShrink: 0, color: "var(--ee-accent)" }}>
+      <span
+        aria-hidden
+        className="shrink-0 text-[var(--ee-muted)] transition-colors duration-[120ms] group-hover:text-[var(--ee-accent)]"
+      >
         ↗
       </span>
     </a>

@@ -146,20 +146,11 @@ export default function SpecialPage() {
       >
         <Reveal>
           <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              gap: 16,
-              paddingBottom: 16,
-              borderBottom: "1px solid var(--ee-hairline-strong)",
-              fontSize: 11.5,
-              letterSpacing: "0.16em",
-              textTransform: "uppercase",
-              color: MUTED,
-            }}
+            className="eg-m flex justify-between"
+            style={{ gap: 16, paddingBottom: 16, borderBottom: "1px solid var(--ee-hairline-strong)" }}
           >
-            <span>Currently Shooting With</span>
-            <span style={{ fontSize: 10.5 }}>KIT</span>
+            <span>Currently shooting with</span>
+            <span>Kit</span>
           </div>
           <div style={{ marginTop: 8 }}>
             {GEAR.map((g) => (
@@ -168,19 +159,10 @@ export default function SpecialPage() {
           </div>
           <Link
             href="/my-gear"
-            className="ee-social"
-            style={{
-              display: "inline-block",
-              marginTop: 26,
-              fontSize: 11.5,
-              letterSpacing: "0.16em",
-              textTransform: "uppercase",
-              color: MUTED,
-              textDecoration: "none",
-              transition: "color 120ms ease",
-            }}
+            className="eg-m ee-social"
+            style={{ display: "inline-flex", alignItems: "center", minHeight: 44, marginTop: 14, textDecoration: "none", transition: "color 120ms ease" }}
           >
-            Full Kit →
+            Full kit →
           </Link>
         </Reveal>
       </section>

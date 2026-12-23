@@ -72,40 +72,16 @@ export default function FreePage() {
             >
               <div className="flex items-center" style={{ gap: 10, marginBottom: 22 }}>
                 <LedDot size={6} />
-                <span
-                  style={{
-                    fontSize: 11.5,
-                    letterSpacing: "0.18em",
-                    textTransform: "uppercase",
-                    color: MUTED,
-                  }}
-                >
-                  Free · Lightroom + Mobile
-                </span>
+                <span className="eg-m">Free · Lightroom + Mobile</span>
               </div>
-              <h1
-                style={{
-                  fontSize: 30,
-                  fontWeight: 600,
-                  lineHeight: 1.1,
-                  letterSpacing: "-0.01em",
-                }}
-              >
+              <h1 className="eg-h2" style={{ fontSize: "clamp(28px, 3vw, 38px)", letterSpacing: "0.02em" }}>
                 Free Visual Diary Preset Pack
               </h1>
-              <p style={{ margin: "16px 0 30px", fontSize: 15, lineHeight: 1.6, color: MUTED }}>
+              <p className="eg-read" style={{ margin: "16px 0 30px", color: MUTED }}>
                 Drop your email and get the Visual Diary Collection free.
               </p>
               <PresetPackFormV2 />
-              <p
-                style={{
-                  marginTop: 22,
-                  fontSize: 11,
-                  letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                  color: MUTED,
-                }}
-              >
+              <p className="eg-m" style={{ marginTop: 22 }}>
                 No spam. Just photography.
               </p>
             </div>
@@ -123,20 +99,11 @@ export default function FreePage() {
       >
         <Reveal>
           <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              gap: 16,
-              paddingBottom: 16,
-              borderBottom: "1px solid var(--ee-hairline-strong)",
-              fontSize: 11.5,
-              letterSpacing: "0.16em",
-              textTransform: "uppercase",
-              color: MUTED,
-            }}
+            className="eg-m flex justify-between"
+            style={{ gap: 16, paddingBottom: 16, borderBottom: "1px solid var(--ee-hairline-strong)" }}
           >
-            <span>Currently Shooting With</span>
-            <span style={{ fontSize: 10.5 }}>KIT</span>
+            <span>Currently shooting with</span>
+            <span>Kit</span>
           </div>
           <div style={{ marginTop: 8 }}>
             {GEAR.map((g) => (
@@ -145,19 +112,10 @@ export default function FreePage() {
           </div>
           <Link
             href="/my-gear"
-            className="ee-social"
-            style={{
-              display: "inline-block",
-              marginTop: 26,
-              fontSize: 11.5,
-              letterSpacing: "0.16em",
-              textTransform: "uppercase",
-              color: MUTED,
-              textDecoration: "none",
-              transition: "color 120ms ease",
-            }}
+            className="eg-m ee-social"
+            style={{ display: "inline-flex", alignItems: "center", minHeight: 44, marginTop: 14, textDecoration: "none", transition: "color 120ms ease" }}
           >
-            Full Kit →
+            Full kit →
           </Link>
         </Reveal>
       </section>
