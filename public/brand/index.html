@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ERIC ESCAPES · Brand File EE-BRAND-00</title>
-<meta name="description" content="The Eric Escapes brand kit: marks, colour, type, vocabulary, photography, voice, and every asset as a live URL.">
+<meta name="description" content="The Eric Escapes brand kit: marks, colour, type, vocabulary, photography, voice, motion, and every asset as a live URL.">
 <link rel="icon" type="image/svg+xml" href="favicons/ee-favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -121,6 +121,17 @@
     line-height:1.9;list-style:none;padding-left:20px;position:relative}
   .dont li::before{content:"✕";position:absolute;left:0;color:var(--dim);font-size:11px}
 
+  .sizes{display:flex;flex-wrap:wrap;align-items:flex-end;gap:26px 34px;border:1px solid var(--hair2);
+    background:var(--desk);padding:24px;margin-top:14px}
+  .sizes img{display:block;margin-bottom:12px}
+  .sizes .plate{margin-left:-30px} /* the file has 30px of empty space on its left */
+  @media(max-width:560px){ .sizes{border:0;background:none;padding:8px 0 0} }
+  .spec{width:100%;border-collapse:collapse;margin-top:14px}
+  .spec th,.spec td{text-align:left;vertical-align:baseline;padding:12px 14px 12px 0;border-bottom:1px solid var(--hair2)}
+  .spec thead th{font-weight:400;font-size:12px;color:var(--dim)}
+  .spec tbody th{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-weight:600;font-size:14.5px;color:var(--ink)}
+  .spec td{font-size:12.5px;line-height:1.6;color:var(--sub)}
+
   .foot{margin-top:70px;display:flex;justify-content:space-between;font-size:10px;
     letter-spacing:.24em;text-transform:uppercase}
   .foot .l{color:var(--sub)} .foot .r{color:var(--dim)}
@@ -138,7 +149,7 @@
       <h1>The Brand File</h1>
       <div class="annot">Conservation copy<br>Est. 2019 · Sydney, AUS<br>Do not discard</div>
     </div>
-    <div class="payline"><span class="grule"></span><span class="pay">Marks · Colour · Type · Vocabulary · Photography · Voice</span></div>
+    <div class="payline"><span class="grule"></span><span class="pay">Marks · Colour · Type · Vocabulary · Photography · Voice · Motion</span></div>
 
     <section>
       <div class="sec"><span class="no">01</span><h2>The idea</h2></div>
@@ -161,6 +172,14 @@
         <li>Never recolour beyond the three colourways above</li>
         <li>Never set the monogram over a photograph's subject</li>
       </ul>
+      <p class="note" style="margin:26px 0 0">Smallest sizes · each mark at its limit</p>
+      <div class="sizes">
+        <div><img src="logos/ee-monogram-white.svg" width="32" height="32" alt="Monogram at 32 pixels"><span class="t-tag">Monogram · 32 px · 10 mm</span></div>
+        <div><img src="logos/ee-favicon.svg" width="16" height="16" alt="Favicon mark at 16 pixels"><span class="t-tag">Favicon mark · 16 px · 5 mm</span></div>
+        <div><img src="logos/ee-lockup-horizontal.svg" width="180" alt="Horizontal lockup at 180 pixels wide"><span class="t-tag">Lockup · 180 px · 40 mm wide</span></div>
+        <div><img class="plate" src="logos/ee-registry-plate.svg" width="320" alt="Registry plate at 320 pixels wide"><span class="t-tag">Registry plate · 320 px · 70 mm wide</span></div>
+      </div>
+      <p class="lede" style="margin-top:20px">Under 32 px the monogram's lines get too thin to hold. Switch to the favicon mark: same drawing, twice the weight.</p>
     </section>
 
     <section>
@@ -172,6 +191,8 @@
         <div class="chip"><div class="sw" style="background:#12150f"></div><div class="nm">Tab</div><div class="hx">#12150f</div></div>
         <div class="chip"><div class="sw" style="background:#f0efe6"></div><div class="nm">Ink</div><div class="hx">#f0efe6</div></div>
         <div class="chip"><div class="sw" style="background:#9ba097"></div><div class="nm">Label</div><div class="hx">#9ba097</div></div>
+        <div class="chip"><div class="sw" style="background:#666b60"></div><div class="nm">Dim · artwork</div><div class="hx">#666b60</div></div>
+        <div class="chip"><div class="sw" style="background:#8b9085"></div><div class="nm">Dim · on screen</div><div class="hx">#8b9085</div></div>
         <div class="chip"><div class="sw" style="background:#e9e7dc"></div><div class="nm">Mat</div><div class="hx">#e9e7dc</div></div>
         <div class="chip"><div class="sw" style="background:#43d65a"></div><div class="nm">Signal green</div><div class="hx">#43d65a</div></div>
       </div>
@@ -192,8 +213,23 @@
       <div class="type-run">
         <div><div class="t-disp">Space Grotesk 700</div><div class="t-tag" style="margin-top:6px">Display · titles · uppercase · letter-spacing 0.02–0.14em</div></div>
         <div><div class="t-mono">IBM Plex Mono · The machine voice</div><div class="t-tag" style="margin-top:6px">Metadata · labels · captions · uppercase · tracking 0.2–0.36em</div></div>
-        <div><div class="t-body">System sans for body copy. Warm, readable, never the star. The mono carries the archive's voice; the display carries its name; the body just talks like Eric does.</div><div class="t-tag" style="margin-top:6px">Body · -apple-system stack · 1.7 line height</div></div>
+        <div><div class="t-body">System sans for body copy. Warm, readable, never the star. The mono carries the archive's voice; the display carries its name; the body just talks like Eric does.</div><div class="t-tag" style="margin-top:6px">Body · system sans · 1.7 line height</div></div>
       </div>
+      <p class="note" style="margin:26px 0 0">Body font list · in this order</p>
+      <p class="lede" style="margin-top:8px;font-family:var(--mono);font-size:12.5px">-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif</p>
+      <p class="note" style="margin:26px 0 0">Website sizes · ericescapes.com</p>
+      <table class="spec">
+        <thead><tr><th scope="col">Used for</th><th scope="col">Phone to desktop</th><th scope="col">Line height</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Page title</th><td>38 to 92 px · Space Grotesk 700</td><td>1.02</td></tr>
+          <tr><th scope="row">Section title</th><td>26 to 44 px · Space Grotesk 700</td><td>1.02</td></tr>
+          <tr><th scope="row">Small title</th><td>20 to 26 px · Space Grotesk 700</td><td>1.02</td></tr>
+          <tr><th scope="row">Body</th><td>16.5 to 17 px · system sans 400</td><td>1.7</td></tr>
+          <tr><th scope="row">Labels and captions</th><td>13 px · IBM Plex Mono 400</td><td>1.5</td></tr>
+          <tr><th scope="row">Footer</th><td>12 px · IBM Plex Mono 500</td><td>1.9</td></tr>
+        </tbody>
+      </table>
+      <p class="lede" style="margin-top:20px">Reading columns stop at 720 px. Covers have their own fixed sizes in the cover spec.</p>
     </section>
 
     <section>

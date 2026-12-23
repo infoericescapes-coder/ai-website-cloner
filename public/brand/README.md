@@ -79,27 +79,73 @@ artwork: covers, mounts, exports. SITE UI (`--ee-*`) is the ericescapes.com shel
 `src/app/globals.css` exactly. A cover using `--ee-canvas` reads wrong next to the mats; a page using
 `--ee-archive-desk` reads muddy next to real photographs.
 
-**Type roles.** Two families, two jobs, nothing else. Space Grotesk for titles only, uppercase, tight tracking,
-always left aligned and never centred. IBM Plex Mono for everything else: labels, file and catalogue numbers,
-captions, conservation stamps, footers, uppercase with wide tracking at 400/500.
+**One role, two greys.** The dimmest print grey is `#666b60` (`--ee-archive-dim`) and stays that way on artwork.
+As small text on a web page it is too dark to read, so use `#8b9085` (`--ee-archive-dim-screen`) there.
+
+**Type roles.** Space Grotesk for titles only, uppercase, tight tracking, always left aligned and never centred.
+IBM Plex Mono for labels, file and catalogue numbers, captions, conservation stamps and footers, uppercase with
+wide tracking at 400/500. Those two are the whole of a cover. The website and documents add one more, for anything
+read as sentences, the reader's own system font:
+
+```
+-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif
+```
+
+Space Grotesk and IBM Plex Mono are free from Google Fonts. The font files are not in this kit.
+
+**Website sizes.** These mirror `src/app/signal.css`. Covers have their own fixed sizes in the cover spec.
+
+| Used for | Phone to desktop | Line height |
+|---|---|---|
+| Page title | 38 to 92 px, Space Grotesk 700 | 1.02 |
+| Section title | 26 to 44 px, Space Grotesk 700 | 1.02 |
+| Small title | 20 to 26 px, Space Grotesk 700 | 1.02 |
+| Body | 16.5 to 17 px, system sans 400 | 1.7 |
+| Labels and captions | 13 px, IBM Plex Mono 400 | 1.5 |
+| Footer | 12 px, IBM Plex Mono 500 | 1.9 |
+
+Reading columns stop at 720 px.
 
 **The green law.** Green appears in at most two roles per surface, never a third. On an archive cover those two
 roles are fixed by the spec: the payline rule and the payload text. If a third green thing appears, one of the
 first two was decoration and belongs in `--ee-muted` or a hairline. The reason is the whole brand: photography
 must be the only saturated, living element on the page.
 
-**No photo over text, ever.** Captions live on the mat, never on the image.
+**No text over a photo.** Captions live on the mat, never on the image. One exception: the place names on the
+homepage tiles sit on the photo, over a dark fade. Nowhere else.
+
+**Terminal voice.** For prompts and status lines only. Lowercase, short, always true: `ls hidden`,
+`1 of 6 recovered`. A command always sits beside a plain link that says where it goes.
+
+**Motion.** Motion is a photo arriving, never decoration on top of one. The glitch tears a new photo in as scan
+lines and is gone in under a second. The code render builds a photo from green characters as you scroll to it,
+once. The ring stands photos in a dark room with a reflection. Never loop an effect over a photo someone is
+looking at, never play sound until it is asked for, and with reduced motion show the finished photo straight away.
 
 **Em dash ban.** No em dashes in published copy. Use colons, commas, semicolons or separate sentences.
 Australian English spelling throughout: favourite, colour, realised, organised.
 
 **Catalogue numbering.** Tab reads `FILE / EE-nn`, incrementing per release. Header right reads
 `CAT. EE-{PRODUCT INITIALS}-nn`, for example Chaos to Calm becomes `CAT. EE-CTC-01`. Footer right reads
-`ARCHIVE ENVELOPE / EE-nn`.
+`ARCHIVE ENVELOPE / EE-nn`. Used so far: EE-01 Chaos to Calm, EE-02 Visual Diary, EE-03 Sydney Chrome,
+EE-04 Simple Social. The kit holds covers for the first three.
 
-## Clear space
+## Using the marks
 
-One monogram width of clear space on every side of the mark. See `logos/reference/clear-space.png`.
+**Clear space.** One monogram width on every side of the mark. See `logos/reference/clear-space.png`.
+
+**Smallest sizes.** Under 32 px the monogram's lines get too thin to hold. Switch to the favicon mark: same drawing,
+twice the weight.
+
+| Mark | Screen | Print |
+|---|---|---|
+| Monogram | 32 px | 10 mm |
+| Favicon mark | 16 px | 5 mm |
+| Horizontal lockup | 180 px wide | 40 mm wide |
+| Registry plate | 320 px wide | 70 mm wide |
+
+**Colours in the files.** The logo files carry the site palette (`#F2EFE6`, `#050605`, `#5FB53C`). Use them as they
+are. The lettering in the lockup and the registry plate is drawn as shapes, so neither needs a font.
 
 ---
 

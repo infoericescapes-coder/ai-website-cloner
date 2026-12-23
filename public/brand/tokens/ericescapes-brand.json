@@ -11,7 +11,8 @@
       "ink": { "$type": "color", "$value": "#f0efe6", "$description": "Titles" },
       "sub": { "$type": "color", "$value": "#cfcec4", "$description": "Subtitles" },
       "label": { "$type": "color", "$value": "#9ba097", "$description": "Mono labels, header left" },
-      "dim": { "$type": "color", "$value": "#666b60", "$description": "Conservation notes, footer right" },
+      "dim": { "$type": "color", "$value": "#666b60", "$description": "Conservation notes, footer right. Artwork only" },
+      "dim-screen": { "$type": "color", "$value": "#8b9085", "$description": "The same role as small text on a web page, where #666b60 is too dark to read" },
       "credit": { "$type": "color", "$value": "#e6e5db", "$description": "Footer left signature" }
     },
     "mat": {
@@ -66,7 +67,7 @@
     }
   },
   "typography": {
-    "$description": "Two families, two jobs. Nothing else is ever introduced.",
+    "$description": "Artwork uses two families: display and mono. The website and documents add the system sans for body copy. Nothing else is ever introduced.",
     "family": {
       "display": {
         "$type": "fontFamily",
@@ -76,8 +77,41 @@
       "mono": {
         "$type": "fontFamily",
         "$value": ["IBM Plex Mono", "SF Mono", "ui-monospace", "Menlo", "Consolas", "monospace"],
-        "$description": "Everything that is not a title: labels, file and catalogue numbers, captions, conservation stamps, footers. Uppercase, wide tracking, 400/500 only. The machine voice against the human photograph."
+        "$description": "Labels, file and catalogue numbers, captions, conservation stamps, footers. Uppercase, wide tracking, 400/500 only. The machine voice against the human photograph."
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": ["-apple-system", "BlinkMacSystemFont", "Segoe UI", "system-ui", "sans-serif"],
+        "$description": "Anything read as sentences on the website and in documents. Never on a cover."
       }
+    },
+    "size": {
+      "$description": "Website sizes, mirrors src/app/signal.css. min applies on phones, max on wide screens. Covers have their own fixed sizes in archive-cover-design.md.",
+      "page-title": {
+        "min": { "$type": "dimension", "$value": "38px" },
+        "max": { "$type": "dimension", "$value": "92px" }
+      },
+      "section-title": {
+        "min": { "$type": "dimension", "$value": "26px" },
+        "max": { "$type": "dimension", "$value": "44px" }
+      },
+      "small-title": {
+        "min": { "$type": "dimension", "$value": "20px" },
+        "max": { "$type": "dimension", "$value": "26px" }
+      },
+      "body": {
+        "min": { "$type": "dimension", "$value": "16.5px" },
+        "max": { "$type": "dimension", "$value": "17px" }
+      },
+      "label": { "$type": "dimension", "$value": "13px" },
+      "footer": { "$type": "dimension", "$value": "12px" },
+      "measure": { "$type": "dimension", "$value": "720px", "$description": "Widest reading column" }
+    },
+    "leading": {
+      "title": { "$type": "number", "$value": 1.02 },
+      "body": { "$type": "number", "$value": 1.7 },
+      "label": { "$type": "number", "$value": 1.5 },
+      "footer": { "$type": "number", "$value": 1.9 }
     },
     "tracking": {
       "tight": { "$type": "dimension", "$value": "0.02em", "$description": "Display titles" },
@@ -86,12 +120,21 @@
       "wide": { "$type": "dimension", "$value": "0.36em", "$description": "Payload line, the widest we go" }
     }
   },
+  "mark": {
+    "$description": "Smallest screen sizes. Print equivalents are in README.md.",
+    "min-monogram": { "$type": "dimension", "$value": "32px", "$description": "Below this use the favicon mark" },
+    "min-favicon": { "$type": "dimension", "$value": "16px" },
+    "min-lockup-width": { "$type": "dimension", "$value": "180px" },
+    "min-registry-plate-width": { "$type": "dimension", "$value": "320px" }
+  },
   "rules": {
     "$description": "Non-negotiable usage law. Read these before shipping any surface.",
     "green-law": { "$type": "string", "$value": "Green appears in at most two roles per surface, never a third. On an archive cover the two roles are fixed: the payline rule and the payload text. Photography must be the only saturated, living element." },
-    "no-photo-over-text": { "$type": "string", "$value": "No photo over text, ever. Captions live on the mat, never on the image." },
+    "no-text-over-photo": { "$type": "string", "$value": "No text over a photo. Captions live on the mat, never on the image. One exception: the place names on the homepage tiles, over a dark fade." },
     "no-ornament": { "$type": "string", "$value": "No 3D boxes, spines, rotation on mounts, icons, emoji or rounded accent cards." },
     "em-dash-ban": { "$type": "string", "$value": "No em dashes in published copy. Use colons, commas, semicolons or separate sentences." },
-    "catalogue-numbering": { "$type": "string", "$value": "Tab is FILE / EE-nn. Header right is CAT. EE-{PRODUCT INITIALS}-nn. Footer right is ARCHIVE ENVELOPE / EE-nn." }
+    "catalogue-numbering": { "$type": "string", "$value": "Tab is FILE / EE-nn. Header right is CAT. EE-{PRODUCT INITIALS}-nn. Footer right is ARCHIVE ENVELOPE / EE-nn." },
+    "terminal-voice": { "$type": "string", "$value": "For prompts and status lines only. Lowercase, short, always true. A command always sits beside a plain link that says where it goes." },
+    "motion": { "$type": "string", "$value": "Motion is a photo arriving, never decoration on top of one. Never loop an effect over a photo someone is looking at, never play sound until it is asked for, and with reduced motion show the finished photo straight away." }
   }
 }
