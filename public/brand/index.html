@@ -11,7 +11,7 @@
 <style>
   :root{
     --desk:#060706; --env:#0b0d0b; --tab:#12150f;
-    --ink:#f0efe6; --sub:#cfcec4; --label:#9ba097; --dim:#8b9085;
+    --ink:#f0efe6; --sub:#cfcec4; --label:#9ba097; --dim:#8b9085; --lab:#a3a79c;
     --green:#43d65a; --mat:#e9e7dc; --matink:#44473f; --matdim:#8a897d;
     --hair:rgba(237,237,230,0.13); --hair2:rgba(237,237,230,0.08);
     --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -23,39 +23,41 @@
     display:flex;justify-content:center;padding:40px 16px 80px;-webkit-font-smoothing:antialiased}
   .file{width:100%;max-width:880px}
 
-  .tab{height:48px;width:min(340px,80%);background:var(--tab);
+  .tab{height:48px;width:min(390px,100%);background:var(--tab);
     clip-path:polygon(0 0,84% 0,100% 100%,0 100%);
     border-top:1px solid rgba(255,255,255,0.13);
     display:flex;align-items:center;padding-left:22px}
-  .tab span{font-size:11px;letter-spacing:.3em;color:var(--label);text-transform:uppercase}
+  .tab span{font-size:12px;letter-spacing:.2em;color:var(--label);text-transform:uppercase}
   .env{background:var(--env);border:1px solid var(--hair);border-top:1px solid rgba(255,255,255,0.15);
     padding:28px 26px 40px}
   @media(min-width:700px){ .env{padding:36px 44px 56px} }
 
-  .hrow{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase}
+  .hrow{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
   .hrow .l{color:var(--label)} .hrow .r{color:var(--dim);letter-spacing:.2em}
   .rule{border-top:1px solid var(--hair2);margin:16px 0 0}
 
   .masthead{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-top:30px;flex-wrap:wrap}
   h1{font-family:var(--disp);font-weight:700;font-size:clamp(34px,7vw,58px);
     letter-spacing:.06em;text-transform:uppercase;line-height:1.05}
-  .annot{text-align:right;font-size:10.5px;line-height:2.1;letter-spacing:.24em;color:var(--dim);text-transform:uppercase}
-  .payline{display:flex;align-items:center;gap:16px;margin-top:20px}
-  .grule{width:44px;height:3px;background:var(--green)}
-  .pay{font-size:12px;letter-spacing:.32em;color:var(--green);text-transform:uppercase}
+  .annot{text-align:right;font-size:12px;line-height:2;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+  .payline{display:flex;align-items:baseline;gap:16px;margin-top:20px}
+  .grule{flex:none;width:44px;height:3px;transform:translateY(-3px);background:var(--green)}
+  .pay{font-size:12px;line-height:1.8;letter-spacing:.2em;color:var(--green);text-transform:uppercase}
 
   section{margin-top:64px}
   .sec{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}
-  .sec .no{font-size:11px;color:var(--dim);letter-spacing:.1em}
+  .sec .no{font-size:12px;color:var(--dim);letter-spacing:.1em}
   .sec h2{font-family:var(--disp);font-weight:600;font-size:19px;letter-spacing:.14em;text-transform:uppercase}
   .lede{font-family:-apple-system,sans-serif;font-size:15px;line-height:1.75;color:var(--sub);max-width:640px}
   .lede b{color:var(--ink);font-weight:600}
-  .note{font-size:10.5px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase;line-height:2}
+  .note{font-size:13px;letter-spacing:.02em;color:var(--lab);line-height:1.7;max-width:640px}
 
   .grid{display:grid;gap:14px}
   @media(max-width:860px){ .annot{text-align:left} }
-  @media(max-width:560px){ .chips{grid-template-columns:1fr 1fr} .cell{padding-left:8px;padding-right:8px} }
+  @media(max-width:560px){ .chips{grid-template-columns:1fr 1fr} .cell.cell{padding-left:8px;padding-right:8px} }
   .cell .plate{max-width:none;margin:0 -30px}
+  .cell,.sizes{overflow:hidden} /* the plate's file has empty space at both ends */
+  .mail{color:var(--ink);text-underline-offset:4px;overflow-wrap:anywhere}
   .ex{font-family:var(--mono);font-size:.9em;color:var(--ink)}
   @media(min-width:640px){ .g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:1fr 1fr 1fr} }
 
@@ -63,29 +65,30 @@
     flex-direction:column;align-items:center;gap:14px}
   .cell img{max-width:100%;display:block}
   .cell.light{background:var(--mat)}
-  .cell .cap{font-size:9.5px;letter-spacing:.22em;color:var(--dim);text-transform:uppercase;text-align:center}
-  .cell.light .cap{color:var(--matdim)}
+  .cell .cap{font-size:13px;letter-spacing:.02em;line-height:1.5;color:var(--lab);text-align:center}
+  .clear{width:300px;height:300px;max-width:100%;background:url(logos/reference/clear-space.png) center -12px/600px auto no-repeat}
+  .cell.light .cap{color:var(--matink)}
 
   .chips{display:grid;gap:10px}
   @media(min-width:561px){ .chips{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))} }
   .chip{border:1px solid var(--hair2);padding:0 0 10px;overflow:hidden}
   .chip .sw{height:64px}
-  .chip .nm{padding:10px 12px 2px;font-size:10px;letter-spacing:.16em;color:var(--sub);text-transform:uppercase}
-  .chip .hx{padding:0 12px;font-size:10.5px;color:var(--dim)}
+  .chip .nm{padding:10px 12px 2px;font-size:13px;letter-spacing:.02em;color:var(--sub)}
+  .chip .hx{padding:0 12px;font-size:12.5px;color:var(--lab)}
 
   .type-run{border:1px solid var(--hair2);padding:24px;display:flex;flex-direction:column;gap:18px}
   .t-disp{font-family:var(--disp);font-weight:700;font-size:34px;letter-spacing:.06em;text-transform:uppercase;line-height:1.08}
-  .t-mono{font-size:11.5px;letter-spacing:.28em;color:var(--label);text-transform:uppercase}
+  .t-mono{font-size:13px;line-height:1.6;letter-spacing:.22em;color:var(--label);text-transform:uppercase}
   .t-body{font-family:-apple-system,sans-serif;font-size:14.5px;line-height:1.75;color:var(--sub);max-width:560px}
-  .t-tag{font-size:9.5px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+  .t-tag{font-size:13px;letter-spacing:.02em;line-height:1.6;color:var(--lab)}
 
   .vocab{display:flex;flex-direction:column;gap:26px}
   .demo-tab{height:40px;width:min(240px,70%);background:var(--tab);
     clip-path:polygon(0 0,82% 0,100% 100%,0 100%);border-top:1px solid rgba(255,255,255,0.13);
     display:flex;align-items:center;padding-left:16px}
-  .demo-tab span{font-size:10px;letter-spacing:.28em;color:var(--label);text-transform:uppercase}
-  .demo-brackets{position:relative;border:1px solid var(--hair);padding:22px;font-size:11px;
-    letter-spacing:.2em;color:var(--sub);text-transform:uppercase}
+  .demo-tab span{font-size:12px;letter-spacing:.24em;color:var(--label);text-transform:uppercase}
+  .demo-brackets{position:relative;border:1px solid var(--hair);padding:22px;font-size:13px;
+    letter-spacing:.02em;line-height:1.6;color:var(--sub)}
   .demo-brackets::before{content:"";position:absolute;top:-1px;left:-1px;width:14px;height:14px;
     border-top:1px solid rgba(242,239,230,0.45);border-left:1px solid rgba(242,239,230,0.45)}
   .demo-brackets::after{content:"";position:absolute;bottom:-1px;right:-1px;width:14px;height:14px;
@@ -93,37 +96,39 @@
   .demo-mat{background:var(--mat);padding:10px 10px 0;max-width:460px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
   .demo-mat .ph{height:150px;overflow:hidden;border:1px solid rgba(0,0,0,.18)}
   .demo-mat img{width:100%;height:100%;object-fit:cover;display:block}
-  .demo-mat .cap{display:flex;align-items:center;height:34px;font-size:9px;
-    letter-spacing:.22em;text-transform:uppercase;color:var(--matink)}
+  .demo-mat .cap{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;min-height:40px;padding:8px 0;font-size:12px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--matink)}
   .demo-mat .cap .no{font-weight:500;width:34px}
   .demo-mat .cap .nm{flex:1}
-  .demo-mat .cap .mk{color:var(--matdim);font-size:8.5px}
+  .demo-mat .cap .mk{color:var(--matink)}
 
-  .strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+  .strip{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(min-width:640px){ .strip{grid-template-columns:1fr 1fr 1fr} }
   .strip .fr{background:var(--mat);padding:6px 6px 0}
-  .strip .fr .ph{height:110px;overflow:hidden;border:1px solid rgba(0,0,0,.18)}
+  .strip .fr .ph{aspect-ratio:5/4;overflow:hidden;border:1px solid rgba(0,0,0,.18)}
   .strip .fr img{width:100%;height:100%;object-fit:cover;display:block}
-  .strip .fr .cap{height:22px;display:flex;align-items:center;font-size:7.5px;
-    letter-spacing:.18em;color:var(--matdim);text-transform:uppercase}
+  .strip .fr .cap{height:34px;display:flex;align-items:center;white-space:nowrap;font-size:12px;
+    letter-spacing:.1em;color:var(--matink);text-transform:uppercase}
 
   .reg{border-top:1px solid var(--hair2)}
   .reg a{display:flex;align-items:center;gap:14px;text-decoration:none;
     padding:14px 2px;border-bottom:1px solid var(--hair2)}
-  .reg .no{font-size:10px;color:var(--dim);width:24px}
+  .reg .no{font-size:12px;color:var(--dim);width:24px}
   .reg .nm{flex:1;font-family:var(--disp);font-weight:600;font-size:13.5px;
     letter-spacing:.12em;color:var(--ink);text-transform:uppercase;transition:color 140ms ease}
-  .reg .pth{font-size:10px;color:var(--dim);letter-spacing:.08em}
+  .reg .pth{font-size:12px;color:var(--lab)}
+  @media(max-width:700px){ .reg .pth{display:none} }
   .reg .arw{font-size:12px;color:var(--dim)}
   .reg summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;
     padding:14px 2px;border-bottom:1px solid var(--hair2)}
   .reg summary::-webkit-details-marker{display:none}
   .reg details[open] summary .arw{color:var(--green)}
-  .reg a.file-l{padding:9px 2px 9px 40px;font-size:11.5px;color:var(--sub);overflow-wrap:anywhere}
+  .reg a.file-l{padding:10px 2px 10px 40px;font-size:13px;color:var(--sub);overflow-wrap:anywhere}
   @media(hover:hover){ .reg a:hover .nm,.reg summary:hover .nm,.reg a.file-l:hover{color:var(--green)} }
 
   .dont li{font-family:-apple-system,sans-serif;font-size:13.5px;color:var(--sub);
     line-height:1.9;list-style:none;padding-left:20px;position:relative}
-  .dont li::before{content:"✕";position:absolute;left:0;color:var(--dim);font-size:11px}
+  .dont li::before{content:"✕";position:absolute;left:0;color:var(--dim);font-size:12px}
 
   .sizes{display:flex;flex-wrap:wrap;align-items:flex-end;gap:26px 34px;border:1px solid var(--hair2);
     background:var(--desk);padding:24px;margin-top:14px}
@@ -132,14 +137,15 @@
   @media(max-width:560px){ .sizes{border:0;background:none;padding:8px 0 0} }
   .spec{width:100%;border-collapse:collapse;margin-top:14px}
   .spec th,.spec td{text-align:left;vertical-align:baseline;padding:12px 14px 12px 0;border-bottom:1px solid var(--hair2)}
-  .spec thead th{font-weight:400;font-size:12px;color:var(--dim)}
+  .spec thead th{font-weight:400;font-size:13px;color:var(--lab)}
   .spec tbody th{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-weight:600;font-size:14.5px;color:var(--ink)}
-  .spec td{font-size:12.5px;line-height:1.6;color:var(--sub)}
+  .spec td{font-size:13px;line-height:1.6;color:var(--sub)}
 
-  .foot{margin-top:70px;display:flex;justify-content:space-between;font-size:10px;
-    letter-spacing:.24em;text-transform:uppercase}
+  .foot{margin-top:70px;display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;font-size:12px;
+    letter-spacing:.2em;text-transform:uppercase}
+  @media(max-width:560px){ .discard{text-align:left} }
   .foot .l{color:var(--sub)} .foot .r{color:var(--dim)}
-  .discard{margin-top:8px;text-align:right;font-size:9px;letter-spacing:.3em;color:var(--dim);text-transform:uppercase}
+  .discard{margin-top:8px;text-align:right;font-size:12px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -169,7 +175,7 @@
       </div>
       <div class="grid g2" style="margin-top:14px">
         <div class="cell"><img class="plate" src="logos/ee-registry-plate.svg" width="320" alt="Registry plate lockup"><span class="cap">Registry plate · full lockup</span></div>
-        <div class="cell"><img src="logos/reference/clear-space.png" alt="Clear space: one monogram width"><span class="cap">Clear space · 1× monogram width</span></div>
+        <div class="cell"><div class="clear" role="img" aria-label="Clear space: one monogram width on every side"></div><span class="cap">Clear space · 1× monogram width</span></div>
       </div>
       <ul class="dont" style="margin-top:20px">
         <li>Never rotate, skew, outline, or add effects to any mark</li>
@@ -206,6 +212,7 @@
         <div class="chip"><div class="sw" style="background:#0b0d0b"></div><div class="nm">Panel</div><div class="hx">#0b0d0b</div></div>
         <div class="chip"><div class="sw" style="background:#f2efe6"></div><div class="nm">Text</div><div class="hx">#f2efe6</div></div>
         <div class="chip"><div class="sw" style="background:#8b8f86"></div><div class="nm">Muted</div><div class="hx">#8b8f86</div></div>
+        <div class="chip"><div class="sw" style="background:#a3a79c"></div><div class="nm">Label</div><div class="hx">#a3a79c</div></div>
         <div class="chip"><div class="sw" style="background:#5fb53c"></div><div class="nm">Accent</div><div class="hx">#5fb53c</div></div>
         <div class="chip"><div class="sw" style="background:#6bff4a"></div><div class="nm">Live</div><div class="hx">#6bff4a</div></div>
       </div>
@@ -216,7 +223,8 @@
       <div class="sec"><span class="no">04</span><h2>Type</h2></div>
       <div class="type-run">
         <div><div class="t-disp">Space Grotesk 700</div><div class="t-tag" style="margin-top:6px">Display · titles · uppercase · letter-spacing 0.02–0.14em</div></div>
-        <div><div class="t-mono">IBM Plex Mono · The machine voice</div><div class="t-tag" style="margin-top:6px">Metadata · labels · captions · uppercase · tracking 0.2–0.36em</div></div>
+        <div><div class="t-mono">IBM Plex Mono · The machine voice</div><div class="t-tag" style="margin-top:6px">On covers and archive pieces: uppercase, letter-spacing 0.2–0.36em</div></div>
+        <div><p class="note">Labels on the website stay in sentence case, like this one.</p><div class="t-tag" style="margin-top:6px">On the website: 13 px, letter-spacing 0.02em, #a3a79c</div></div>
         <div><div class="t-body">System sans for body copy. Warm, readable, never the star. The mono carries the archive's voice; the display carries its name; the body just talks like Eric does.</div><div class="t-tag" style="margin-top:6px">Body · system sans · 1.7 line height</div></div>
       </div>
       <p class="note" style="margin:26px 0 0">Body font list · in this order</p>
@@ -246,7 +254,7 @@
           <div class="ph"><img src="photography/01-the-archivist.jpg" alt="Specimen mat example: The Archivist"></div>
           <figcaption class="cap"><span class="no">00</span><span class="nm">The Archivist</span><span class="mk">EE Archive · Specimen</span></figcaption>
         </figure>
-        <p class="note">Specimen mat · pale border #e9e7dc · caption printed ON the mat, never on the photo · photos never overlap text</p>
+        <p class="note">Specimen mat · pale border #e9e7dc · caption printed on the mat, never on the photo · photos never overlap text</p>
         <p class="note">Catalogue numbers · FILE EE-nn / CAT. EE-XXX-nn · increment per release · EE-01 Chaos to Calm · EE-02 Visual Diary · EE-03 Sydney Chrome · EE-04 Simple Social</p>
         <p class="note">Conservation stamps · "Conservation copy / Do not discard" · the archive taking itself seriously so the photos don't have to</p>
       </div>
@@ -283,7 +291,13 @@
     </section>
 
     <section>
-      <div class="sec"><span class="no">09</span><h2>Registry</h2></div>
+      <div class="sec"><span class="no">09</span><h2>Using the kit</h2></div>
+      <p class="lede">Use the logos to link to Eric Escapes or to write about it, and keep them as they are.</p>
+      <p class="lede" style="margin-top:14px">The photos, product covers included, are Eric's. Ask before you use one: <a class="mail" href="mailto:info.ericescapes@gmail.com">info.ericescapes@gmail.com</a></p>
+    </section>
+
+    <section>
+      <div class="sec"><span class="no">10</span><h2>Registry</h2></div>
       <nav class="reg">
         <details><summary><span class="no">01</span><span class="nm">Logos</span><span class="pth">/brand/logos/</span><span class="arw">+</span></summary><a class="file-l" href="logos/ee-favicon.svg">logos/ee-favicon.svg</a><a class="file-l" href="logos/ee-lockup-horizontal.svg">logos/ee-lockup-horizontal.svg</a><a class="file-l" href="logos/ee-monogram-black.svg">logos/ee-monogram-black.svg</a><a class="file-l" href="logos/ee-monogram-green.svg">logos/ee-monogram-green.svg</a><a class="file-l" href="logos/ee-monogram-white.svg">logos/ee-monogram-white.svg</a><a class="file-l" href="logos/ee-registry-plate.svg">logos/ee-registry-plate.svg</a><a class="file-l" href="logos/png/favicon-16.png">logos/png/favicon-16.png</a><a class="file-l" href="logos/png/favicon-180.png">logos/png/favicon-180.png</a><a class="file-l" href="logos/png/favicon-32.png">logos/png/favicon-32.png</a><a class="file-l" href="logos/png/favicon-48.png">logos/png/favicon-48.png</a><a class="file-l" href="logos/png/favicon-512.png">logos/png/favicon-512.png</a><a class="file-l" href="logos/png/monogram-black-128.png">logos/png/monogram-black-128.png</a><a class="file-l" href="logos/png/monogram-black-512.png">logos/png/monogram-black-512.png</a><a class="file-l" href="logos/png/monogram-green-128.png">logos/png/monogram-green-128.png</a><a class="file-l" href="logos/png/monogram-green-512.png">logos/png/monogram-green-512.png</a><a class="file-l" href="logos/png/monogram-white-128.png">logos/png/monogram-white-128.png</a><a class="file-l" href="logos/png/monogram-white-512.png">logos/png/monogram-white-512.png</a><a class="file-l" href="logos/reference/clear-space.png">logos/reference/clear-space.png</a></details>
         <details><summary><span class="no">02</span><span class="nm">Favicons</span><span class="pth">/brand/favicons/</span><span class="arw">+</span></summary><a class="file-l" href="favicons/ee-favicon.svg">favicons/ee-favicon.svg</a><a class="file-l" href="favicons/favicon-16.png">favicons/favicon-16.png</a><a class="file-l" href="favicons/favicon-180.png">favicons/favicon-180.png</a><a class="file-l" href="favicons/favicon-32.png">favicons/favicon-32.png</a><a class="file-l" href="favicons/favicon-48.png">favicons/favicon-48.png</a><a class="file-l" href="favicons/favicon-512.png">favicons/favicon-512.png</a></details>

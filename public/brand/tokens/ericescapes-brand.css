@@ -71,7 +71,8 @@
   --ee-black:    #000;      /* true black, image letterboxing only */
 
   --ee-text:     #f2efe6;   /* body and headings */
-  --ee-muted:    #8b8f86;   /* secondary text, metadata */
+  --ee-muted:    #8b8f86;   /* secondary text */
+  --ee-label:    #a3a79c;   /* labels and captions. src/app/signal.css calls it --eg-dim */
 
   --ee-accent:   #5fb53c;   /* interactive accent, links, active state */
   --ee-live:     #6bff4a;   /* live indicator only, the pulsing dot */
@@ -108,7 +109,8 @@
 
   /* METADATA. IBM Plex Mono. Labels, file
      numbers, catalogue numbers, captions, conservation stamps, cover footers.
-     Uppercase, wide tracking, 400/500 only. This is the machine voice
+     On covers and archive pieces: uppercase, wide tracking, 400/500 only.
+     On the website: sentence case, --ee-size-label, --ee-track-site, --ee-label. This is the machine voice
      against the human photograph. */
   --ee-font-mono: "IBM Plex Mono", "SF Mono", ui-monospace,
                   Menlo, Consolas, monospace;
@@ -140,7 +142,8 @@
 
   /* Tracking scale for the mono voice. Wider = quieter and more official. */
   --ee-track-tight:  0.02em;   /* display titles */
-  --ee-track-mono:   0.22em;   /* mono default */
+  --ee-track-site:   0.02em;   /* website labels, sentence case */
+  --ee-track-mono:   0.22em;   /* mono default on covers */
   --ee-track-label:  0.28em;   /* header labels */
   --ee-track-wide:   0.36em;   /* payload line, the widest we go */
 }

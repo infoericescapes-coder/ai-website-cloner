@@ -85,8 +85,8 @@ artwork: covers, mounts, exports. SITE UI (`--ee-*`) is the ericescapes.com shel
 As small text on a web page it is too dark to read, so use `#8b9085` (`--ee-archive-dim-screen`) there.
 
 **Type roles.** Space Grotesk for titles only, uppercase, tight tracking, always left aligned and never centred.
-IBM Plex Mono for labels, file and catalogue numbers, captions, conservation stamps and cover footers, uppercase
-with wide tracking at 400/500. Those two are the whole of a cover. The website and documents add one more, for anything
+IBM Plex Mono for labels, file and catalogue numbers, captions, conservation stamps and cover footers. On covers and
+archive pieces it is uppercase with wide tracking at 400/500. Those two are the whole of a cover. The website and documents add one more, for anything
 read as sentences, the reader's own system font:
 
 ```
@@ -107,6 +107,9 @@ Space Grotesk and IBM Plex Mono are free from Google Fonts. The font files are n
 | Footer | 12 px, Space Grotesk 500 | 1.9 |
 
 Reading columns stop at 720 px.
+
+**Website labels.** On the website, labels and captions stay in sentence case: 13 px, letter-spacing 0.02em,
+`#a3a79c` (`--ee-label`). Spaced capitals belong to covers and archive pieces.
 
 **The green law.** Green appears in at most two roles per surface, never a third. On an archive cover those two
 roles are fixed by the spec: the payline rule and the payload text. If a third green thing appears, one of the
@@ -144,6 +147,11 @@ Australian English spelling throughout: favourite, colour, realised, organised.
 `CAT. EE-{PRODUCT INITIALS}-nn`, for example Chaos to Calm becomes `CAT. EE-CTC-01`. Footer right reads
 `ARCHIVE ENVELOPE / EE-nn`. Used so far: EE-01 Chaos to Calm, EE-02 Visual Diary, EE-03 Sydney Chrome,
 EE-04 Simple Social. The kit holds covers for the first three.
+
+## Using the kit
+
+Use the logos to link to Eric Escapes or to write about it, and keep them as they are.
+The photos, product covers included, are Eric's. Ask before you use one: info.ericescapes@gmail.com
 
 ## Using the marks
 
