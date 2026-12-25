@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import type { Look, Product } from "@/data/shop";
+import { readEntry, useEntryState, writeEntry } from "@/lib/entry-state";
 import { tear } from "./glitch";
 import { ear } from "./sound";
 
@@ -11,10 +12,21 @@ import { ear } from "./sound";
  * The shop shelf: three covers in a dark room, the chosen one at the front,
  * with its looks below as before and after comparisons. All three products are
  * in the page's HTML; choosing one only changes which is on show.
+ *
+ * The chosen product, look and divider position are kept on the history entry,
+ * so Back from a product page returns to the same comparison.
  */
-function Compare({ look, on }: { look: Look; on: boolean }) {
+function Compare({ look, on, id }: { look: Look; on: boolean; id: string }) {
   const box = useRef<HTMLDivElement | null>(null);
+  const slider = useRef<HTMLInputElement | null>(null);
   const was = useRef(on);
+  const key = `eeShopX:${id}:${look.name}`;
+  useEffect(() => {
+    const x = readEntry<number>(key);
+    if (typeof x !== "number" || !(x >= 0 && x <= 100) || !slider.current) return;
+    slider.current.value = String(x);
+    box.current?.style.setProperty("--x", String(x / 100));
+  }, [key]);
   useEffect(() => {
     if (on && !was.current) box.current?.querySelectorAll("img").forEach((i) => tear(i));
     was.current = on;
@@ -30,8 +42,12 @@ function Compare({ look, on }: { look: Look; on: boolean }) {
           min={0}
           max={100}
           defaultValue={50}
+          ref={slider}
           aria-label={`Compare before and after ${look.name}`}
           onInput={(e) => box.current?.style.setProperty("--x", String(Number(e.currentTarget.value) / 100))}
+          // saved when the drag or key press ends, not on every step
+          onPointerUp={(e) => writeEntry(key, Number(e.currentTarget.value))}
+          onKeyUp={(e) => writeEntry(key, Number(e.currentTarget.value))}
         />
       </div>
       <p className="eg-m eg-cap">
@@ -43,7 +59,7 @@ function Compare({ look, on }: { look: Look; on: boolean }) {
 }
 
 function Detail({ product, on }: { product: Product; on: boolean }) {
-  const [k, setK] = useState(0);
+  const [k, setK] = useEntryState<number>(`eeShopLook:${product.id}`, 0, (v) => typeof v === "number" && Number.isInteger(v) && v >= 0 && v < product.looks.length);
   const button = product.href.startsWith("/") ? (
     <Link className="eg-btn" href={product.href}>
       {product.button}
@@ -87,7 +103,7 @@ function Detail({ product, on }: { product: Product; on: boolean }) {
             ))}
           </div>
           {product.looks.map((l, i) => (
-            <Compare key={l.name} look={l} on={i === k} />
+            <Compare key={l.name} look={l} on={i === k} id={product.id} />
           ))}
         </div>
       ) : (
@@ -102,7 +118,7 @@ function Detail({ product, on }: { product: Product; on: boolean }) {
 }
 
 export default function ShopShelf({ products }: { products: Product[] }) {
-  const [c, setC] = useState(0);
+  const [c, setC] = useEntryState<number>("eeShopProduct", 0, (v) => typeof v === "number" && Number.isInteger(v) && v >= 0 && v < products.length);
   const from = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
   const N = products.length;
