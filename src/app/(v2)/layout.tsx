@@ -78,7 +78,7 @@ export const viewport: Viewport = {
 
 export default function V2Layout({ children }: { children: React.ReactNode }) {
   // Cloudflare Web Analytics beacon — env-gated so localhost / dev stays clean.
-  // The token arrives in S4; until NEXT_PUBLIC_CF_BEACON_TOKEN is set, no beacon
+  // Until NEXT_PUBLIC_CF_BEACON_TOKEN is set in Netlify (production only), no beacon
   // renders (and no analytics request fires). `afterInteractive` is the Next 16
   // strategy for third-party beacons: loads after hydration, off the critical path.
   const cfBeaconToken = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN;

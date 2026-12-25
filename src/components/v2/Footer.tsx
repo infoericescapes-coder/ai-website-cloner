@@ -18,6 +18,7 @@ export default function Footer() {
         </span>
         <span className="eg-social">
           <Link href="/my-gear">My gear</Link>
+          <Link href="/privacy">Privacy</Link>
           <a href="https://www.instagram.com/ericescapes" target="_blank" rel="noopener noreferrer">
             <svg width={15} height={15} viewBox="0 0 24 24" fill="none" aria-hidden>
               <rect x={3} y={3} width={18} height={18} rx={5} stroke="var(--ee-accent)" strokeWidth={1.6} />
