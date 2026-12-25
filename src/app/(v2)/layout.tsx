@@ -6,7 +6,6 @@ import Footer from "@/components/v2/Footer";
 import ScrollProgress from "@/components/v2/chrome/ScrollProgress";
 import GrainOverlay from "@/components/v2/chrome/GrainOverlay";
 import BackdropDust from "@/components/v2/chrome/BackdropDust";
-import GoogleAnalytics from "@/components/v2/chrome/GoogleAnalytics";
 
 /**
  * design-v2 route-group layout — the DARK SHELL for the ericescapes.com
@@ -83,8 +82,6 @@ export default function V2Layout({ children }: { children: React.ReactNode }) {
   // renders (and no analytics request fires). `afterInteractive` is the Next 16
   // strategy for third-party beacons: loads after hydration, off the critical path.
   const cfBeaconToken = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN;
-  // Google Analytics works the same way: no ID, no Google request.
-  const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
   return (
     <div className="ee-root">
@@ -97,7 +94,6 @@ export default function V2Layout({ children }: { children: React.ReactNode }) {
           data-cf-beacon={JSON.stringify({ token: cfBeaconToken, spa: true })}
         />
       )}
-      {gaId && <GoogleAnalytics id={gaId} />}
       {/* Backdrop canvas z-0 (gated: mobile + reduced-motion static) */}
       <BackdropDust mode={designConfig.backdrop} atmosphere={designConfig.atmosphere} />
       {/* Scroll progress z-45 */}
