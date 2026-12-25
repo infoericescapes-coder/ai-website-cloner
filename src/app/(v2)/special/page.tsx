@@ -29,89 +29,52 @@ const GEAR = KIT.filter((g) => ["xt5", "23", "50"].includes(g.id)).map((g) => ({
 export default function SpecialPage() {
   return (
     <>
-      {/* ── 1. Thank-you note over the dusk frame ───────────────────────── */}
+      {/* ── 1. Thank-you note beside the photo, never on it (brand guide) ── */}
       <section
         className="ee-gutter"
-        style={{ maxWidth: 1120, margin: "0 auto", paddingTop: 72, paddingBottom: 40 }}
+        style={{ maxWidth: 1120, margin: "0 auto", paddingTop: "clamp(28px, 5vw, 72px)", paddingBottom: 40 }}
       >
         <Reveal>
-          <div
-            style={{
-              position: "relative",
-              overflow: "hidden",
-              minHeight: 560,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <Image
-              src="/images/special/hero-preset-pack.jpg"
-              alt="Street photography scene at dusk"
-              fill
-              priority
-              sizes="1120px"
-              style={{ objectFit: "cover", opacity: 0.6 }}
-            />
-            <div
-              className="ee-gutter"
-              style={{
-                position: "relative",
-                zIndex: 1,
-                width: "100%",
-                maxWidth: 560,
-                margin: "56px auto",
-                textAlign: "center",
-                color: TEXT,
-              }}
-            >
-              <p style={{ fontSize: 18, lineHeight: 1.7, fontWeight: 600 }}>Hey!</p>
-              <p style={{ margin: "20px 0 0", fontSize: 18, lineHeight: 1.7, fontWeight: 600 }}>
+          <div className="eg-about">
+            <div className="eg-bag-ph">
+              <Image
+                src="/images/special/hero-preset-pack.jpg"
+                alt="Rocky mountain peaks above a winding road"
+                fill
+                priority
+                sizes="(max-width: 760px) 100vw, 600px"
+              />
+            </div>
+            <div className="eg-read" style={{ color: TEXT }}>
+              <p>Hey!</p>
+              <p style={{ marginTop: "1.2em" }}>
                 Thank you for your continued support. Below you will find a link
                 to some Lightroom presets I have put together. Hit me up over on
                 Instagram if you have any questions or general feedback.
               </p>
-              <p style={{ margin: "20px 0 0", fontSize: 18, lineHeight: 1.7, fontWeight: 600 }}>
-                Cheers,
-              </p>
-              <p style={{ margin: "20px 0 0", fontSize: 18, lineHeight: 1.7, fontWeight: 600 }}>
-                Eric
-              </p>
+              <p style={{ marginTop: "1.2em" }}>Cheers,</p>
+              <p style={{ marginTop: "1.2em" }}>Eric</p>
 
               <a
                 href={GUMROAD_PRESET_PACK_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors duration-[120ms] hover:bg-[var(--ee-text)] hover:text-black"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  height: 52,
-                  marginTop: 34,
-                  padding: "0 34px",
-                  border: "1px solid var(--ee-text)",
-                  fontSize: 12,
-                  fontWeight: 600,
-                  letterSpacing: "0.18em",
-                  textTransform: "uppercase",
-                  color: TEXT,
-                  textDecoration: "none",
-                }}
+                className="eg-btn"
+                style={{ marginTop: 28 }}
               >
                 Download Free Presets
               </a>
 
               <nav
-                className="flex items-center justify-center"
-                style={{ gap: 24, marginTop: 30 }}
+                className="flex items-center"
+                style={{ gap: 4, marginTop: 14, marginLeft: -11 }}
               >
                 <a
                   href="https://www.instagram.com/ericescapes"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
-                  className="transition-colors duration-[120ms] hover:text-[var(--ee-accent)]"
+                  className="flex h-11 w-11 items-center justify-center transition-colors duration-[120ms] hover:text-[var(--ee-accent)]"
                   style={{ color: MUTED }}
                 >
                   <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
@@ -123,7 +86,7 @@ export default function SpecialPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Substack"
-                  className="transition-colors duration-[120ms] hover:text-[var(--ee-accent)]"
+                  className="flex h-11 w-11 items-center justify-center transition-colors duration-[120ms] hover:text-[var(--ee-accent)]"
                   style={{ color: MUTED }}
                 >
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
