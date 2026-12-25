@@ -34,7 +34,7 @@ export const SYDNEY_CHROME: SignupPack = {
   gumroadLabel: "get it on Gumroad",
   button: "Get Sydney Chrome →",
   promise: "Sydney Chrome is yours",
-  after: "Sydney Chrome first, then stories from the road now and then.",
+  after: "One email from me, with Sydney Chrome and the guide.",
 };
 
 const TIMEOUT_MS = 12000;
