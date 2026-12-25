@@ -84,6 +84,13 @@ export default function FreePage() {
               <p className="eg-m" style={{ marginTop: 22 }}>
                 No spam. Just photography.
               </p>
+              <Link
+                href="/visualdiary"
+                className="eg-m ee-social"
+                style={{ display: "inline-flex", alignItems: "center", minHeight: 44, marginTop: 6, textDecoration: "underline", textUnderlineOffset: 4, transition: "color 120ms ease" }}
+              >
+                See the three looks →
+              </Link>
             </div>
           </div>
         </Reveal>
