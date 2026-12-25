@@ -12,8 +12,8 @@ import InstaStrip from "@/components/v2/InstaStrip";
  * Free (`/free-1`) — migrated into the (v2) dark shell.
  *
  * CONTENT + WIRING LOCK: the signup keeps the EXACT MailerLite/Gumroad wiring
- * via PresetPackFormV2 (same form id + Gumroad redirect as the retired v1
- * page). Gear comes from content/gear.json; the IG feed is unchanged. Only the skin is
+ * via PresetPackFormV2 (same form id as the retired v1, now "check your inbox"
+ * instead of a Gumroad redirect). Gear comes from content/gear.json; the IG feed is unchanged. Only the skin is
  * re-language'd to v2: mono kickers, hairlines, Space Grotesk, clean photos.
  */
 export const metadata: Metadata = {

@@ -3,57 +3,33 @@
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import Reveal from "@/components/v2/chrome/Reveal";
-import LedDot from "@/components/v2/chrome/LedDot";
+import { SignupFailed, SignupSent } from "@/components/v2/SignupNotice";
+import { MAILERLITE_ACTION, sendSignup } from "@/lib/preset-signup";
 
 /**
  * Subscribe bar (home-archive.md §7 → shell.md §4). Dark panel with 4 accent
  * corner brackets, left copy block + right email field. Wired to the SAME
- * MailerLite form as PresetPackForm (form 188824634630604255, acct 2376297):
- * native POST to a hidden iframe (avoids CORS on fetch), then redirect to the
- * Gumroad preset pack. On submit → the subscribed state (LED dot + confirmation
- * line) per §4 before the redirect fires.
+ * MailerLite form as PresetPackFormV2 (see lib/preset-signup.ts). On submit the
+ * form swaps for a "check your inbox" note, because the list is double opt-in.
  */
 
-const MAILERLITE_ACTION =
-  "https://assets.mailerlite.com/jsonp/2376297/forms/188824634630604255/subscribe";
-const GUMROAD_REDIRECT_URL = "https://ericescape.gumroad.com/l/jetyik";
 const IFRAME_TARGET = "ml-sink-subscribe";
-const REDIRECT_DELAY_MS = 1800;
 
 export default function SubscribeBar() {
   const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   // Synchronous re-entrancy guard: state updates are async, so a fast second
-  // submit (Enter + click) could fire the native POST twice before `submitted`
-  // flips. The ref is set inline and blocks the second pass immediately.
+  // submit (Enter + click) could post twice before `status` flips.
   const submittingRef = useRef(false);
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    // Always intercept: the old native-POST-to-hidden-iframe path silently
-    // dropped every submission (flipping to the subscribed state unmounted
-    // the target iframe before the browser dispatched the POST). fetch with
-    // keepalive survives both the re-render and the Gumroad navigation; the
-    // ML jsonp endpoint takes a urlencoded body and no-cors is fine because
-    // the response is never read.
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!email || submittingRef.current) return;
     submittingRef.current = true;
-    const body = new URLSearchParams({
-      "fields[email]": email,
-      "ml-submit": "1",
-      anticsrf: "true",
-    });
-    void fetch(MAILERLITE_ACTION, {
-      method: "POST",
-      mode: "no-cors",
-      keepalive: true,
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: body.toString(),
-    });
-    setSubmitted(true);
-    window.setTimeout(() => {
-      window.location.href = GUMROAD_REDIRECT_URL;
-    }, REDIRECT_DELAY_MS);
+    setStatus("sending");
+    const sent = await sendSignup({ email });
+    submittingRef.current = false;
+    setStatus(sent ? "sent" : "failed");
   }
 
   const bracket = { position: "absolute" as const, width: 14, height: 14 };
@@ -105,14 +81,9 @@ export default function SubscribeBar() {
         </div>
 
         {/* Right — form or subscribed state */}
-        {submitted ? (
-          <div className="flex items-center" style={{ gap: 12, flex: 1, minWidth: "min(340px, 100%)" }}>
-            <LedDot size={5} />
-            <span
-              style={{ fontSize: 12, fontWeight: 500, letterSpacing: "0.2em", color: "var(--ee-text)" }}
-            >
-              SUBSCRIBED · PRESET PACK ON ITS WAY
-            </span>
+        {status === "sent" ? (
+          <div style={{ flex: 1, minWidth: "min(340px, 100%)" }}>
+            <SignupSent />
           </div>
         ) : (
           <>
@@ -155,7 +126,7 @@ export default function SubscribeBar() {
               />
               <button
                 type="submit"
-                disabled={submitted}
+                disabled={status === "sending"}
                 className="ee-sub-submit flex items-center"
                 style={{
                   paddingBottom: 9,
@@ -166,14 +137,15 @@ export default function SubscribeBar() {
                   color: "var(--ee-accent)",
                   background: "transparent",
                   border: "none",
-                  cursor: submitted ? "default" : "pointer",
-                  opacity: submitted ? 0.5 : 1,
+                  cursor: status === "sending" ? "default" : "pointer",
+                  opacity: status === "sending" ? 0.5 : 1,
                   transition: "filter 120ms ease",
                 }}
               >
                 SUBSCRIBE →
               </button>
             </form>
+            {status === "failed" && <SignupFailed />}
           </>
         )}
       </div>
