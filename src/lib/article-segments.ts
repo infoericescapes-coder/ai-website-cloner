@@ -18,15 +18,28 @@
 
 export type ArticleSegment =
   | { kind: "prose"; markdown: string }
-  | { kind: "image"; src: string; alt: string; index: number };
+  | { kind: "image"; src: string; alt: string; caption: string; index: number };
 
 /**
  * Matches a whole line that is exactly a single markdown image:
- * `![alt](src)` with optional surrounding whitespace. Title syntax
- * `![alt](src "title")` is tolerated (src is captured up to the first space
- * or paren). No post uses inline images, so this line-level test is safe.
+ * `![description](src)` or `![description](src "caption")`, with optional
+ * surrounding whitespace. No post uses inline images, so this line-level test
+ * is safe.
+ *
+ * The description is for Google and screen readers and never shows on the page.
+ * Only the words in quotes do (Eric, 25 December 2026: "Hidden"). Escape Plan
+ * reads the same line, so change both together.
  */
-const IMAGE_LINE = /^\s*!\[([^\]]*)\]\(([^)\s]+)(?:\s+[^)]*)?\)\s*$/;
+const IMAGE_LINE = /^\s*!\[([^\]]*)\]\(([^)\s]+)(?:\s+(?:"((?:\\.|[^"\\])*)"\s*|[^)]*))?\)\s*$/;
+
+/** A file name says nothing about the photo, so it doesn't count as a description. */
+const FILE_NAME = /\.(?:jpe?g|png|gif|webp|avif|heic|tiff?)$/i;
+
+/** What a screen reader hears for a photo. */
+export function photoAlt(photo: { alt: string; index: number }, title: string): string {
+  const words = photo.alt.trim();
+  return words && !FILE_NAME.test(words) ? words : `${title}, photo ${photo.index}`;
+}
 
 export function segmentArticle(markdown: string): ArticleSegment[] {
   const lines = markdown.split(/\r?\n/);
@@ -52,6 +65,7 @@ export function segmentArticle(markdown: string): ArticleSegment[] {
         kind: "image",
         alt: match[1] ?? "",
         src: match[2],
+        caption: (match[3] ?? "").replace(/\\(["\\])/g, "$1").trim(),
         index: imageIndex,
       });
     } else {

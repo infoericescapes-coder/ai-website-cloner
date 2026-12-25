@@ -8,7 +8,7 @@ import PhotoRing from "@/components/v2/signal/PhotoRing";
 import TearIn from "@/components/v2/signal/TearIn";
 import type { Frame } from "@/components/v2/signal/frame";
 import SubscribeBar from "@/components/v2/SubscribeBar";
-import { segmentArticle } from "@/lib/article-segments";
+import { photoAlt, segmentArticle } from "@/lib/article-segments";
 import { describePost, getAllPosts, getAllSlugs, getPostBySlug } from "@/lib/blog";
 import { gearForPost } from "@/lib/gear";
 import { noBreak } from "@/lib/no-break";
@@ -72,7 +72,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
 
   const photos = segments.flatMap((s) =>
     s.kind === "image" && s.src.startsWith("/") && !isGif(s.src)
-      ? [{ src: s.src, alt: s.alt.trim() || `${post.title}, photo ${s.index}`, index: s.index }]
+      ? [{ src: s.src, alt: photoAlt(s, post.title), index: s.index }]
       : [],
   );
   const shotOf = new Map(photos.map((p, i) => [p.index, i]));

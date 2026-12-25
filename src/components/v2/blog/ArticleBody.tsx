@@ -2,7 +2,7 @@ import Image from "next/image";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import Reveal from "@/components/v2/chrome/Reveal";
-import type { ArticleSegment } from "@/lib/article-segments";
+import { photoAlt, type ArticleSegment } from "@/lib/article-segments";
 import { photoSize } from "@/lib/photo-size";
 
 /**
@@ -12,8 +12,8 @@ import { photoSize } from "@/lib/photo-size";
  *
  * Photos go through the image optimiser at their true shape, so a 10 MB
  * original reaches a phone as a few hundred KB and the page does not jump while
- * it loads. GIFs are left alone so they keep moving. A caption shows only when
- * the author wrote alt text.
+ * it loads. GIFs are left alone so they keep moving. A photo's description never
+ * shows; a caption does, when one was written.
  */
 const isGif = (src: string) => /\.gif($|\?)/i.test(src);
 
@@ -40,8 +40,7 @@ export default function ArticleBody({ segments, title, shotOf }: { segments: Art
             </Reveal>
           );
         }
-        const label = seg.alt.trim();
-        const alt = label || `${title}, photo ${seg.index}`;
+        const alt = photoAlt(seg, title);
         const { w, h } = photoSize(seg.src);
         const shot = shotOf.get(seg.index);
         return (
@@ -54,7 +53,7 @@ export default function ArticleBody({ segments, title, shotOf }: { segments: Art
                 <Image src={seg.src} alt={alt} width={w} height={h} loading="lazy" sizes="(max-width: 760px) 100vw, 720px" className="eg-photo" />
               </button>
             )}
-            {label ? <figcaption className="eg-m">{label}</figcaption> : null}
+            {seg.caption ? <figcaption className="eg-m">{seg.caption}</figcaption> : null}
           </Reveal>
         );
       })}
