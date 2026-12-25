@@ -14,6 +14,8 @@ export type SignupPack = {
   button: string;
   /** Finishes "I've sent you an email, so click the link in it and ...". */
   promise: string;
+  /** Shown under the form before signing up: which emails follow. */
+  after: string;
 };
 
 export const VISUAL_DIARY: SignupPack = {
@@ -22,6 +24,7 @@ export const VISUAL_DIARY: SignupPack = {
   gumroadLabel: "get the presets on Gumroad",
   button: "Get the presets →",
   promise: "your presets will follow",
+  after: "The presets first, then stories from the road now and then.",
 };
 
 /** Confirming lands on /sydneychrome/download (set on the MailerLite form). */
@@ -31,6 +34,7 @@ export const SYDNEY_CHROME: SignupPack = {
   gumroadLabel: "get it on Gumroad",
   button: "Get Sydney Chrome →",
   promise: "Sydney Chrome is yours",
+  after: "Sydney Chrome first, then stories from the road now and then.",
 };
 
 const TIMEOUT_MS = 12000;

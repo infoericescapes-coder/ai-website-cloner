@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { SignupFailed, SignupSent } from "@/components/v2/SignupNotice";
 import { sendSignup, VISUAL_DIARY, type SignupPack } from "@/lib/preset-signup";
@@ -47,7 +48,7 @@ export default function PresetPackFormV2({ pack = VISUAL_DIARY }: { pack?: Signu
         <input type="hidden" name="anticsrf" value="true" />
 
         <label htmlFor="preset-name" className="sr-only">
-          Name
+          Name (optional)
         </label>
         <input
           id="preset-name"
@@ -55,7 +56,7 @@ export default function PresetPackFormV2({ pack = VISUAL_DIARY }: { pack?: Signu
           name="fields[name]"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Name"
+          placeholder="Name (optional)"
           className="ee-sub-input"
           style={{
             background: "transparent",
@@ -115,6 +116,12 @@ export default function PresetPackFormV2({ pack = VISUAL_DIARY }: { pack?: Signu
         >
           {pack.button}
         </button>
+        <p className="eg-m" style={{ margin: 0, textTransform: "none", letterSpacing: "0.04em", lineHeight: 1.7 }}>
+          {pack.after}{" "}
+          <Link href="/privacy" className="ee-social" style={{ display: "inline-block", padding: "10px 0", textDecoration: "underline", textUnderlineOffset: 3 }}>
+            Privacy
+          </Link>
+        </p>
         {status === "failed" && <SignupFailed pack={pack} />}
       </form>
     </>

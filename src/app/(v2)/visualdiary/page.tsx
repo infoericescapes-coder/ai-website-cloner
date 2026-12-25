@@ -316,6 +316,13 @@ export default function VisualDiaryPage() {
             grain. The everyday looks, not the show-off ones. Each one came out
             of a real place.
           </p>
+          <a
+            href="#get-the-pack"
+            className="eg-m ee-social"
+            style={{ display: "inline-flex", alignItems: "center", minHeight: 44, marginTop: 14, textDecoration: "underline", textUnderlineOffset: 4, transition: "color 120ms ease" }}
+          >
+            Go to the free pack ↓
+          </a>
         </Reveal>
       </Column>
 
@@ -435,8 +442,8 @@ export default function VisualDiaryPage() {
             </div>
 
             {/* Send-me-the-pack capture (MailerLite → Gumroad delivery). */}
-            <div className="eg-m"
-              style={{ marginTop: 34 }}>
+            <div id="get-the-pack" className="eg-m"
+              style={{ marginTop: 34, scrollMarginTop: 110 }}>
               Send me the pack
             </div>
             <div style={{ marginTop: 18, maxWidth: 420 }}>
