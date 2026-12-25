@@ -132,8 +132,19 @@ export type FullViewOptions = {
   onClose?: (i: number) => void;
 };
 
-let openNow: (() => void) | null = null;
+let openNow: ((keepEntry?: boolean) => void) | null = null;
 export const fullViewOpen = () => openNow !== null;
+
+/**
+ * The full view owns one history entry, so the browser's Back closes the photo
+ * instead of changing the page underneath it. The entry is a copy of the
+ * current one (same address, same router state) with this mark added.
+ */
+const MARK = "eeFullView";
+const marked = () => {
+  const s: unknown = history.state;
+  return typeof s === "object" && s !== null && MARK in s;
+};
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "") => {
   const e = document.createElement(tag);
@@ -144,7 +155,8 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "
 
 /** Opens the full view. Returns a function that closes it. */
 export function openFullView({ frames, index, label, total, allowed, onClose }: FullViewOptions): () => void {
-  if (openNow) openNow();
+  // swapping one photo set for another keeps the history entry already in place
+  if (openNow) openNow(true);
   const N = frames.length;
   if (!N) return () => {};
   const back = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -205,16 +217,21 @@ export function openFullView({ frames, index, label, total, allowed, onClose }: 
   };
   wait.hidden = true;
 
-  const shut = () => {
+  const shut = (keepEntry = false) => {
     if (openNow !== shut) return;
     openNow = null;
     rx.stop();
     root.remove();
     html.style.overflow = wasOverflow;
     removeEventListener("keydown", key, true);
+    removeEventListener("popstate", onPop);
     onClose?.(j);
     if (back?.isConnected) back.focus({ preventScroll: true });
+    // closed by hand: step off our own entry, so Back still means "the page before"
+    if (keepEntry !== true && marked()) history.back();
   };
+  // Back (or Forward) while a photo is open: the browser has already left our entry
+  const onPop = () => shut(true);
   const key = (k: KeyboardEvent) => {
     if (k.key === "Escape") shut();
     else if (k.key === "ArrowLeft") void show(j - 1, -1);
@@ -228,7 +245,9 @@ export function openFullView({ frames, index, label, total, allowed, onClose }: 
     k.preventDefault();
   };
   addEventListener("keydown", key, true);
-  close.onclick = shut;
+  addEventListener("popstate", onPop);
+  if (!marked()) history.pushState({ ...(history.state as Record<string, unknown> | null), [MARK]: 1 }, "");
+  close.onclick = () => shut();
   prev.onclick = () => void show(j - 1, -1);
   next.onclick = () => void show(j + 1, 1);
 
@@ -254,5 +273,5 @@ export function openFullView({ frames, index, label, total, allowed, onClose }: 
   // the dialog itself, not the button: Safari would draw a focus box after a touch
   root.focus({ preventScroll: true });
   void show(j, 1, true);
-  return shut;
+  return () => shut();
 }
