@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import Reveal from "@/components/v2/chrome/Reveal";
 import { SignupFailed, SignupSent } from "@/components/v2/SignupNotice";
-import { MAILERLITE_ACTION, sendSignup } from "@/lib/preset-signup";
+import { sendSignup, VISUAL_DIARY } from "@/lib/preset-signup";
 
 /**
  * Subscribe bar (home-archive.md §7 → shell.md §4). Dark panel with 4 accent
@@ -27,7 +27,7 @@ export default function SubscribeBar() {
     if (!email || submittingRef.current) return;
     submittingRef.current = true;
     setStatus("sending");
-    const sent = await sendSignup({ email });
+    const sent = await sendSignup(VISUAL_DIARY, { email });
     submittingRef.current = false;
     setStatus(sent ? "sent" : "failed");
   }
@@ -83,13 +83,13 @@ export default function SubscribeBar() {
         {/* Right — form or subscribed state */}
         {status === "sent" ? (
           <div style={{ flex: 1, minWidth: "min(340px, 100%)" }}>
-            <SignupSent />
+            <SignupSent pack={VISUAL_DIARY} />
           </div>
         ) : (
           <>
             <iframe name={IFRAME_TARGET} className="hidden" title="MailerLite subscribe target" />
             <form
-              action={MAILERLITE_ACTION}
+              action={VISUAL_DIARY.action}
               method="post"
               target={IFRAME_TARGET}
               onSubmit={handleSubmit}
@@ -145,7 +145,7 @@ export default function SubscribeBar() {
                 SUBSCRIBE →
               </button>
             </form>
-            {status === "failed" && <SignupFailed />}
+            {status === "failed" && <SignupFailed pack={VISUAL_DIARY} />}
           </>
         )}
       </div>

@@ -34,6 +34,7 @@ const STATIC_ROUTES = [
   // /store/p/visual-diary-collection-lightroom-presets 301s to /store
   // (next.config.ts) — redirecting URLs stay out of the sitemap.
   "/sydney2",
+  "/sydneychrome",
   "/vietnam",
   "/visualdiary",
 ] as const;
