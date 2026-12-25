@@ -1,3 +1,5 @@
+import { trackSignup } from "@/lib/analytics";
+
 /**
  * Free preset signups, shared by PresetPackFormV2 and SubscribeBar.
  *
@@ -6,6 +8,8 @@
  * site must send people to their inbox, not straight to a download.
  */
 export type SignupPack = {
+  /** Short name used to count signups in Google Analytics. */
+  id: string;
   /** MailerLite form endpoint. The form decides the group and confirmation email. */
   action: string;
   /** Where to send people if the signup can't be sent. */
@@ -17,6 +21,7 @@ export type SignupPack = {
 };
 
 export const VISUAL_DIARY: SignupPack = {
+  id: "visual-diary",
   action: "https://assets.mailerlite.com/jsonp/2376297/forms/188824634630604255/subscribe",
   gumroadUrl: "https://ericescape.gumroad.com/l/jetyik",
   gumroadLabel: "get the presets on Gumroad",
@@ -26,6 +31,7 @@ export const VISUAL_DIARY: SignupPack = {
 
 /** Confirming lands on /sydneychrome/download (set on the MailerLite form). */
 export const SYDNEY_CHROME: SignupPack = {
+  id: "sydney-chrome",
   action: "https://assets.mailerlite.com/jsonp/2376297/forms/207806142840047185/subscribe",
   gumroadUrl: "https://ericescape.gumroad.com/l/oilgyg",
   gumroadLabel: "get it on Gumroad",
@@ -60,6 +66,7 @@ export async function sendSignup(
       body: body.toString(),
       signal: controller.signal,
     });
+    trackSignup(pack.id);
     return true;
   } catch {
     return false;
