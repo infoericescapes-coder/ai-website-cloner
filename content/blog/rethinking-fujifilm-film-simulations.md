@@ -50,7 +50,7 @@ I made a free preset called Sydney Chrome. It's my version of that honest, docum
 It's free on purpose. It isn't the destination. It's the door. Load it onto one of your photos, see what it does, then start pushing sliders and watch what moves. That's the whole lesson. The preset just gets you in the room.
 
   
-[**Download Sydney Chrome, free →**](https://ericescape.gumroad.com/l/oilgyg)
+[**Download Sydney Chrome, free →**](/sydneychrome)
 
 ![](/images/blog/rethinking-fujifilm-film-simulations/04.jpg)
 

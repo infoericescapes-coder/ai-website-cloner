@@ -21,7 +21,7 @@ const LINKS = [
 
 function isActive(href: string, pathname: string): boolean {
   if (href === "/") return pathname === "/";
-  if (href === "/store") return /^\/(store|chaostocalm|visualdiary)(\/|$)/.test(pathname);
+  if (href === "/store") return /^\/(store|chaostocalm|visualdiary|sydneychrome)(\/|$)/.test(pathname);
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 

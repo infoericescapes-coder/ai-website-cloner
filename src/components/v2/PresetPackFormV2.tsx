@@ -2,17 +2,17 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { SignupFailed, SignupSent } from "@/components/v2/SignupNotice";
-import { MAILERLITE_ACTION, sendSignup } from "@/lib/preset-signup";
+import { sendSignup, VISUAL_DIARY, type SignupPack } from "@/lib/preset-signup";
 
 /**
  * Preset-pack signup, v2 dark skin. Posts name + required email to
- * the MailerLite form (see lib/preset-signup.ts), then swaps for a "check your
+ * the pack's MailerLite form (see lib/preset-signup.ts), then swaps for a "check your
  * inbox" note, because the list is double opt-in.
  */
 
 const IFRAME_TARGET = "ml-sink-preset";
 
-export default function PresetPackFormV2() {
+export default function PresetPackFormV2({ pack = VISUAL_DIARY }: { pack?: SignupPack }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
@@ -25,18 +25,18 @@ export default function PresetPackFormV2() {
     if (!email || submittingRef.current) return;
     submittingRef.current = true;
     setStatus("sending");
-    const sent = await sendSignup({ email, name });
+    const sent = await sendSignup(pack, { email, name });
     submittingRef.current = false;
     setStatus(sent ? "sent" : "failed");
   }
 
-  if (status === "sent") return <SignupSent />;
+  if (status === "sent") return <SignupSent pack={pack} />;
 
   return (
     <>
       <iframe name={IFRAME_TARGET} className="hidden" title="MailerLite subscribe target" />
       <form
-        action={MAILERLITE_ACTION}
+        action={pack.action}
         method="post"
         target={IFRAME_TARGET}
         onSubmit={handleSubmit}
@@ -113,9 +113,9 @@ export default function PresetPackFormV2() {
             transition: "filter 120ms ease",
           }}
         >
-          Get the presets →
+          {pack.button}
         </button>
-        {status === "failed" && <SignupFailed />}
+        {status === "failed" && <SignupFailed pack={pack} />}
       </form>
     </>
   );
