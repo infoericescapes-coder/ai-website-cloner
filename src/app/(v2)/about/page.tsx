@@ -46,6 +46,16 @@ export default function AboutPage() {
               upside down, and it hasn’t been put down since. No chasing perfection or trends, just what it actually feels like to be in a
               place.
             </p>
+            <figure className="eg-aboutself">
+              <Image
+                src="/images/about/mirror-japan.jpg"
+                alt="Eric photographing his own reflection in a round street mirror in Japan"
+                width={750}
+                height={499}
+                sizes="(max-width: 760px) 100vw, 380px"
+              />
+              <figcaption className="eg-m">Self-portrait, Japan</figcaption>
+            </figure>
             <p className="eg-aboutlinks">
               <a className="eg-link" href="https://www.instagram.com/ericescapes" target="_blank" rel="noopener noreferrer">
                 Instagram
