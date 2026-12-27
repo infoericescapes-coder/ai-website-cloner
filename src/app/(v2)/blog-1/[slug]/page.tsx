@@ -15,6 +15,7 @@ import { noBreak } from "@/lib/no-break";
 import { coverFocus } from "@/lib/cover-focus";
 import { photoSize, samePhoto } from "@/lib/photo-size";
 import { kindOf, postDay } from "@/lib/post-kind";
+import { postLayout } from "@/lib/post-layout";
 
 type PostPageProps = {
   params: Promise<{ slug: string }>;
@@ -83,7 +84,10 @@ export default async function BlogPostPage({ params }: PostPageProps) {
   const gear = kind === "Gear" ? gearForPost(post.slug) : undefined;
   const taken = gear?.samples.length ? toFrames(gear.samples.map((src, i) => ({ src, alt: `Shot on ${gear.short}, photo ${i + 1}` }))) : null;
   const ring = kind === "Gear" ? (taken ?? (body.length >= 5 ? body : null)) : null;
-  const top = ring?.slice(0, 4) ?? null;
+  // One post can leave the strip off, or show its cover whole (content/post-layout.json).
+  const layout = postLayout(post.slug);
+  const top = layout.topStrip === false ? null : (ring?.slice(0, 4) ?? null);
+  const whole = layout.wholeCover && post.featured ? photoSize(post.featured) : null;
   const set = taken ? "taken" : "body";
 
   // Newest first, so the older neighbour is the next one along.
@@ -132,7 +136,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
           ) : null}
         </header>
         {post.featured ? (
-          <TearIn now className="eg-cover">
+          <TearIn now className={whole ? "eg-cover is-whole" : "eg-cover"} style={whole ? { aspectRatio: `${whole.w} / ${whole.h}` } : undefined}>
             <Image src={post.featured} alt={`${post.title}, cover photo`} fill priority sizes="100vw" style={{ objectPosition: coverFocus(post.slug, post.featured) }} />
           </TearIn>
         ) : null}
