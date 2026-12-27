@@ -170,6 +170,9 @@
 .eg-page .eg-shotline { margin: 12px 0 0; }
 .eg-cover { position: relative; height: min(58vh, 600px); margin: 40px 0 48px; overflow: hidden; background: #030403; }
 .eg-cover img { object-fit: cover; }
+/* a cover shown whole (content/post-layout.json): as tall as the photo needs, up to the usual height */
+.eg-cover.is-whole { height: auto; max-height: min(58vh, 600px); }
+.eg-cover.is-whole img { object-fit: contain; }
 .eg-tear { z-index: 1; }
 .eg-art { max-width: 720px; margin: 0 auto; }
 .eg-art.ee-article-panel p, .eg-art.ee-article-panel ul, .eg-art.ee-article-panel ol { font-size: inherit; line-height: inherit; margin-bottom: 1.2em; }
